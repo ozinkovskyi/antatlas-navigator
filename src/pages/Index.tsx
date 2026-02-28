@@ -10,7 +10,13 @@ import PilotOffer from "@/components/landing/PilotOffer";
 import FAQ from "@/components/landing/FAQ";
 import FooterCTA from "@/components/landing/FooterCTA";
 
-const Index = () => (
+const Index = () => {
+  // Force dark mode
+  if (typeof document !== 'undefined' && !document.documentElement.classList.contains('dark')) {
+    document.documentElement.classList.add('dark');
+  }
+
+  return (
   <div className="min-h-screen bg-background">
     <Navbar />
     <Hero />
@@ -24,6 +30,7 @@ const Index = () => (
     <FAQ />
     <FooterCTA />
   </div>
-);
+  );
+};
 
 export default Index;
