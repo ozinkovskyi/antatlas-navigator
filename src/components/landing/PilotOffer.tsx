@@ -60,27 +60,23 @@ const PilotOffer = () => {
                   <div className="w-12 h-12 rounded-full bg-accent/10 text-accent flex items-center justify-center mx-auto mb-4">
                     <Check className="h-6 w-6" />
                   </div>
-                  <h3 className="heading-md mb-2">Application received</h3>
+                  <h3 className="heading-md mb-2">Demo request received</h3>
                   <p className="text-sm text-muted-foreground">
-                    We'll review your application and reach out within 2 business days.
+                    We'll review your request and reach out within 2 business days.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="w-full space-y-4">
-                  <h3 className="heading-md mb-2">Apply for the pilot</h3>
+                  <h3 className="heading-md mb-2">Request a demo</h3>
                   <p className="text-sm text-muted-foreground mb-6">
-                    Or{" "}
-                    <a href="#" className="text-accent underline underline-offset-2 font-medium">
-                      book a 20-min call
-                    </a>{" "}
-                    to learn more first.
+                    Tell us a bit about your setup. We'll get back within 2 business days.
                   </p>
                   <Input placeholder="Work email" type="email" required />
                   <Input placeholder="Company name" required />
                   <Input placeholder="Number of apps / services" />
                   <Input placeholder="Primary stack (e.g. Node, Java, React)" />
                   <Button variant="accent" className="w-full" size="lg" type="submit">
-                    Apply for Pilot
+                    Request Demo
                   </Button>
                   <p className="text-xs text-muted-foreground text-center">
                     No credit card required. Read-only repo access.

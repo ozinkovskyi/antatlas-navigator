@@ -28,10 +28,7 @@ const Hero = () => (
           style={{ animationDelay: "0.3s" }}
         >
           <Button variant="hero-primary" asChild>
-            <a href="#pilot">Apply for Pilot</a>
-          </Button>
-          <Button variant="hero-secondary" asChild>
-            <a href="#pilot">Book a 20-min call →</a>
+            <a href="#pilot">Request Demo</a>
           </Button>
         </div>
 

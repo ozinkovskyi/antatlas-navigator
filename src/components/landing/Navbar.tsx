@@ -36,11 +36,8 @@ const Navbar = () => {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
-          <Button variant="ghost" size="sm" asChild>
-            <a href="#pilot">Book a call</a>
-          </Button>
           <Button variant="accent" size="sm" asChild>
-            <a href="#pilot">Apply for Pilot</a>
+            <a href="#pilot">Request Demo</a>
           </Button>
         </div>
 
@@ -69,11 +66,8 @@ const Navbar = () => {
               </a>
             ))}
             <div className="flex gap-3 pt-4">
-              <Button variant="hero-secondary" className="flex-1 !text-sm !px-4 !py-2" asChild>
-                <a href="#pilot">Book a call</a>
-              </Button>
               <Button variant="accent" className="flex-1" asChild>
-                <a href="#pilot">Apply for Pilot</a>
+                <a href="#pilot" onClick={() => setMobileOpen(false)}>Request Demo</a>
               </Button>
             </div>
           </div>
