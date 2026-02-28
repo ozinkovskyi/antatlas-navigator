@@ -1,0 +1,36 @@
+import { ShieldCheck, Eye, ClipboardCheck, Lock } from "lucide-react";
+
+const items = [
+  { icon: Eye, title: "Read-only access", desc: "AntAtlas only reads your repos and specs. No write access, no runtime agents." },
+  { icon: Lock, title: "Least privilege", desc: "Fine-grained permissions per repo. You control exactly what we can see." },
+  { icon: ClipboardCheck, title: "Approval-based updates", desc: "Every documentation change goes through a PR. Nothing is published without your review." },
+  { icon: ShieldCheck, title: "Audit trail", desc: "Full history of what was detected, proposed, and published — linked to source commits." },
+];
+
+const SecurityTrust = () => (
+  <section className="section-padding bg-surface-subtle" id="security">
+    <div className="container-wide">
+      <div className="text-center max-w-2xl mx-auto mb-16">
+        <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
+          Security & trust
+        </p>
+        <h2 className="heading-lg mb-4">Enterprise-ready by design</h2>
+        <p className="body-md text-muted-foreground">
+          No hidden changes. No hallucinated docs. Every update is traceable, reviewable, and linked to sources.
+        </p>
+      </div>
+
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {items.map((item) => (
+          <div key={item.title} className="surface-card p-6 text-center">
+            <item.icon className="h-6 w-6 text-accent mx-auto mb-4" />
+            <h3 className="font-semibold mb-2 text-sm">{item.title}</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
+
+export default SecurityTrust;
