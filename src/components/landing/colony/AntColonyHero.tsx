@@ -465,13 +465,21 @@ const AntColonyHero = () => {
       ctx.lineWidth = isHov || isTrail ? 1.8 : 1;
       ctx.stroke();
 
-      // Label
-      const fontSize = Math.max(8, (mobile ? 8 : 10) * zoom);
+      // Label (clipped to node bounds)
+      const fontSize = Math.max(7, (mobile ? 7 : 9) * zoom);
       ctx.font = `500 ${fontSize}px "Space Grotesk", system-ui, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = isHov ? PAL.text : PAL.textDim;
-      ctx.fillText(node.label, sp.x, sp.y);
+      const maxTextW = nw - 8 * zoom;
+      let displayLabel = node.label;
+      if (ctx.measureText(displayLabel).width > maxTextW) {
+        while (displayLabel.length > 1 && ctx.measureText(displayLabel + "…").width > maxTextW) {
+          displayLabel = displayLabel.slice(0, -1);
+        }
+        displayLabel += "…";
+      }
+      ctx.fillText(displayLabel, sp.x, sp.y);
 
       // Kind icon indicator (tiny dot)
       const kindDotColor = node.kind === "microfrontend" ? PAL.teal : node.kind === "database" ? PAL.blue : node.kind === "event-bus" ? PAL.accent : PAL.textMuted;
