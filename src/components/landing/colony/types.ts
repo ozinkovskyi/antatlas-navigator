@@ -15,6 +15,8 @@ export interface ColonyNode {
   layers: LayerType[];
   /** Team / owner label */
   owner?: string;
+  /** Short description for tooltip */
+  description?: string;
   /** Size multiplier (1 = default) */
   size?: number;
 }

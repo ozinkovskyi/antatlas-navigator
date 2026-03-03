@@ -574,7 +574,9 @@ const AntColonyHero = () => {
           x: mx,
           y: my - 16,
           text: hit.node.label,
-          subtext: `${hit.node.kind} · ${hit.node.owner ?? ""}`,
+          subtext: hit.node.description
+            ? `${hit.node.kind} · ${hit.node.owner ?? ""}\n${hit.node.description}`
+            : `${hit.node.kind} · ${hit.node.owner ?? ""}`,
         });
       } else if (hit?.type === "connection") {
         hoveredConnRef.current = hit.id;
@@ -729,13 +731,13 @@ const AntColonyHero = () => {
       {/* Tooltip */}
       {tooltip.visible && (
         <div
-          className="absolute pointer-events-none z-30 px-3 py-2 rounded-lg border border-border bg-card/95 backdrop-blur-sm shadow-lg transition-opacity duration-150"
+          className="absolute pointer-events-none z-30 px-3 py-2 rounded-lg border border-border bg-card/95 backdrop-blur-sm shadow-lg transition-opacity duration-150 max-w-[280px]"
           style={{ left: tooltip.x, top: tooltip.y, transform: "translate(-50%, -100%)" }}
         >
           <p className="text-xs font-semibold text-foreground whitespace-nowrap">{tooltip.text}</p>
-          {tooltip.subtext && (
-            <p className="text-[10px] text-muted-foreground whitespace-nowrap mt-0.5">{tooltip.subtext}</p>
-          )}
+          {tooltip.subtext && tooltip.subtext.split("\n").map((line, i) => (
+            <p key={i} className={`text-[10px] text-muted-foreground mt-0.5 ${i === 0 ? "whitespace-nowrap" : "whitespace-normal leading-tight opacity-80"}`}>{line}</p>
+          ))}
         </div>
       )}
 
