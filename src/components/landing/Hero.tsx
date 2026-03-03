@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import heroMap from "@/assets/hero-map.png";
+import AntColonyCanvas from "./AntColonyCanvas";
 
 const Hero = () => (
   <section className="pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
@@ -45,16 +45,7 @@ const Hero = () => (
         className="relative max-w-5xl mx-auto animate-fade-in-up"
         style={{ animationDelay: "0.5s" }}
       >
-        <div className="rounded-xl overflow-hidden border border-border neon-glow-accent-strong">
-          <img
-            src={heroMap}
-            alt="AntAtlas system map showing interconnected services, APIs, and feature trails across architecture layers"
-            className="w-full h-auto"
-          />
-        </div>
-        {/* Glow effect */}
-        <div className="absolute -inset-4 -z-10 bg-accent/8 blur-3xl rounded-full" />
-        <div className="absolute -inset-8 -z-20 bg-accent/4 blur-[80px] rounded-full" />
+        <AntColonyCanvas />
       </div>
     </div>
   </section>
