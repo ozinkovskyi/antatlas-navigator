@@ -41,12 +41,12 @@ const HowItWorks = () => (
 
       <div className="relative">
         {/* Vertical line */}
-        <div className="absolute left-6 top-0 bottom-0 w-px bg-border hidden md:block" />
+        <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-accent/50 via-accent/20 to-transparent hidden md:block" style={{ boxShadow: '0 0 8px hsl(16 85% 56% / 0.3)' }} />
 
         <div className="space-y-8">
           {steps.map((s) => (
             <div key={s.num} className="flex items-start gap-6">
-              <div className="relative z-10 shrink-0 w-12 h-12 rounded-full bg-card border border-border flex items-center justify-center text-sm font-bold font-[Space_Grotesk] text-accent">
+              <div className="relative z-10 shrink-0 w-12 h-12 rounded-full bg-card border border-accent/30 flex items-center justify-center text-sm font-bold font-[Space_Grotesk] text-accent neon-glow-accent">
                 {s.num}
               </div>
               <div className="pt-2">

@@ -64,8 +64,8 @@ const ProductPillars = () => (
             {/* Text */}
             <div className="flex-1 max-w-lg">
               <div className="flex items-center gap-3 mb-4">
-                <div className={`p-2.5 rounded-lg ${p.accent ? "bg-accent/10 text-accent" : "bg-secondary text-foreground"}`}>
-                  <p.icon className="h-5 w-5" />
+                <div className={`p-2.5 rounded-lg ${p.accent ? "bg-accent/10 text-accent neon-glow-accent" : "bg-secondary text-foreground neon-glow-blue"}`}>
+                  <p.icon className={`h-5 w-5 ${p.accent ? "drop-shadow-[0_0_6px_hsl(16_85%_56%/0.5)]" : "drop-shadow-[0_0_6px_hsl(220_80%_60%/0.4)]"}`} />
                 </div>
                 <h3 className="heading-md">{p.title}</h3>
               </div>
@@ -73,7 +73,7 @@ const ProductPillars = () => (
               <ul className="space-y-3">
                 {p.bullets.map((b) => (
                   <li key={b} className="flex items-start gap-3 text-sm leading-relaxed">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0 neon-dot" />
                     {b}
                   </li>
                 ))}
@@ -82,7 +82,7 @@ const ProductPillars = () => (
 
             {/* Mock */}
             <div className="flex-1 w-full">
-              <div className="surface-card p-8 md:p-10 min-h-[240px] flex flex-col items-center justify-center text-center">
+              <div className="surface-card p-8 md:p-10 min-h-[240px] flex flex-col items-center justify-center text-center neon-border-accent hover:neon-glow-accent transition-shadow duration-500">
                 <div className="flex gap-2 mb-4">
                   <Layers className="h-4 w-4 text-muted-foreground" />
                   <GitPullRequest className="h-4 w-4 text-muted-foreground" />

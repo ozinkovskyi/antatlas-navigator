@@ -17,7 +17,7 @@ const VideoDemo = () => {
           A 3-minute walkthrough: connecting repos, exploring the living map, and tracing a feature end-to-end.
         </p>
 
-        <div className="relative max-w-4xl mx-auto rounded-xl overflow-hidden border border-border shadow-2xl shadow-accent/5 aspect-video bg-secondary/50">
+        <div className="relative max-w-4xl mx-auto rounded-xl overflow-hidden border border-border neon-glow-accent aspect-video bg-secondary/50">
           {playing ? (
             <iframe
               className="absolute inset-0 w-full h-full"
@@ -32,7 +32,7 @@ const VideoDemo = () => {
               className="absolute inset-0 w-full h-full flex flex-col items-center justify-center gap-4 group cursor-pointer bg-card/80 backdrop-blur-sm transition-colors hover:bg-card/60"
               aria-label="Play demo video"
             >
-              <div className="w-20 h-20 rounded-full bg-accent flex items-center justify-center shadow-lg shadow-accent/30 group-hover:scale-110 transition-transform">
+              <div className="w-20 h-20 rounded-full bg-accent flex items-center justify-center neon-glow-accent-strong group-hover:scale-110 transition-transform">
                 <Play className="h-8 w-8 text-accent-foreground ml-1" />
               </div>
               <span className="text-sm font-medium text-muted-foreground group-hover:text-foreground transition-colors">
