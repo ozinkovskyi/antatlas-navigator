@@ -54,6 +54,9 @@
     --accent-glow: 16 85% 56%;
     --teal: 175 65% 45%;
     --teal-foreground: 0 0% 100%;
+    --neon-accent: 16 85% 56%;
+    --neon-teal: 175 65% 45%;
+    --neon-blue: 220 80% 60%;
   }
 
   .dark {
@@ -152,5 +155,60 @@
   .gradient-text {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--muted-foreground)));
+  }
+
+  /* Neon glow utilities */
+  .neon-glow-accent {
+    box-shadow:
+      0 0 15px hsl(var(--neon-accent) / 0.15),
+      0 0 45px hsl(var(--neon-accent) / 0.08),
+      0 0 80px hsl(var(--neon-accent) / 0.04);
+  }
+
+  .neon-glow-accent-strong {
+    box-shadow:
+      0 0 20px hsl(var(--neon-accent) / 0.25),
+      0 0 60px hsl(var(--neon-accent) / 0.15),
+      0 0 120px hsl(var(--neon-accent) / 0.06);
+  }
+
+  .neon-glow-teal {
+    box-shadow:
+      0 0 15px hsl(var(--neon-teal) / 0.15),
+      0 0 45px hsl(var(--neon-teal) / 0.08),
+      0 0 80px hsl(var(--neon-teal) / 0.04);
+  }
+
+  .neon-glow-blue {
+    box-shadow:
+      0 0 15px hsl(var(--neon-blue) / 0.15),
+      0 0 45px hsl(var(--neon-blue) / 0.08),
+      0 0 80px hsl(var(--neon-blue) / 0.04);
+  }
+
+  .neon-border-accent {
+    border-color: hsl(var(--neon-accent) / 0.3);
+    box-shadow:
+      inset 0 0 20px hsl(var(--neon-accent) / 0.03),
+      0 0 15px hsl(var(--neon-accent) / 0.08);
+  }
+
+  .neon-border-teal {
+    border-color: hsl(var(--neon-teal) / 0.3);
+    box-shadow:
+      inset 0 0 20px hsl(var(--neon-teal) / 0.03),
+      0 0 15px hsl(var(--neon-teal) / 0.08);
+  }
+
+  .neon-text-accent {
+    text-shadow: 0 0 10px hsl(var(--neon-accent) / 0.5), 0 0 40px hsl(var(--neon-accent) / 0.2);
+  }
+
+  .neon-text-teal {
+    text-shadow: 0 0 10px hsl(var(--neon-teal) / 0.5), 0 0 40px hsl(var(--neon-teal) / 0.2);
+  }
+
+  .neon-dot {
+    box-shadow: 0 0 6px hsl(var(--neon-accent) / 0.6), 0 0 20px hsl(var(--neon-accent) / 0.3);
   }
 }
