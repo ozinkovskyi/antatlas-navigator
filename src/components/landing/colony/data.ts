@@ -4,70 +4,183 @@ import type { ColonyNode, ColonyConnection, FeatureTrail } from "./types";
 // Positions are normalised 0..1 (mapped to canvas at render time)
 
 export const NODES: ColonyNode[] = [
-  // ── Surface layer (Presentation / MFEs) ──
-  { id: "web-shell",   label: "Web Shell",       kind: "microfrontend", x: 0.50, y: 0.07, layers: ["architecture", "api", "ownership"], owner: "Platform", size: 1.3 },
-  { id: "checkout-mfe",label: "Checkout MFE",     kind: "microfrontend", x: 0.28, y: 0.12, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
-  { id: "pricing-mfe", label: "Pricing MFE",      kind: "microfrontend", x: 0.72, y: 0.12, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
-  { id: "admin-mfe",   label: "Admin Dashboard",  kind: "microfrontend", x: 0.88, y: 0.08, layers: ["architecture", "ownership"], owner: "Internal Tools" },
+  // ══════════════════════════════════════════════════════════════════════════
+  // PRESENTATION LAYER — Micro-frontends (y 0.03 – 0.16)
+  // ══════════════════════════════════════════════════════════════════════════
+  { id: "shell",           label: "App Shell",            kind: "microfrontend", x: 0.50, y: 0.04, layers: ["architecture", "api", "ownership"], owner: "Platform",        size: 1.4 },
+  { id: "checkout-mfe",    label: "Checkout MFE",         kind: "microfrontend", x: 0.18, y: 0.08, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "catalog-mfe",     label: "Catalog MFE",          kind: "microfrontend", x: 0.34, y: 0.10, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "pricing-mfe",     label: "Pricing MFE",          kind: "microfrontend", x: 0.66, y: 0.10, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "account-mfe",     label: "Account MFE",          kind: "microfrontend", x: 0.82, y: 0.08, layers: ["architecture", "api", "ownership"], owner: "Identity" },
+  { id: "admin-mfe",       label: "Admin Dashboard",      kind: "microfrontend", x: 0.94, y: 0.05, layers: ["architecture", "ownership"],        owner: "Internal Tools" },
+  { id: "marketing-mfe",   label: "Marketing MFE",        kind: "microfrontend", x: 0.06, y: 0.05, layers: ["architecture", "api", "ownership"], owner: "Growth" },
+  { id: "support-mfe",     label: "Support MFE",          kind: "microfrontend", x: 0.06, y: 0.14, layers: ["architecture", "api", "ownership"], owner: "Support" },
+  { id: "onboarding-mfe",  label: "Onboarding MFE",       kind: "microfrontend", x: 0.94, y: 0.14, layers: ["architecture", "api", "ownership"], owner: "Growth" },
+  { id: "search-mfe",      label: "Search MFE",           kind: "microfrontend", x: 0.50, y: 0.13, layers: ["architecture", "api", "ownership"], owner: "Discovery" },
 
-  // ── Mid layer (Services) ──
-  { id: "api-gateway", label: "API Gateway",      kind: "service", x: 0.50, y: 0.25, layers: ["architecture", "api"], owner: "Platform", size: 1.4 },
-  { id: "auth-svc",    label: "Auth Service",     kind: "service", x: 0.18, y: 0.30, layers: ["architecture", "api", "ownership"], owner: "Identity" },
-  { id: "order-svc",   label: "Order Service",    kind: "service", x: 0.38, y: 0.38, layers: ["architecture", "api", "events", "ownership"], owner: "Commerce" },
-  { id: "pricing-svc", label: "Pricing Engine",   kind: "service", x: 0.65, y: 0.35, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
-  { id: "notif-svc",   label: "Notification Svc", kind: "service", x: 0.82, y: 0.32, layers: ["architecture", "events", "ownership"], owner: "Engagement" },
-  { id: "inventory-svc",label: "Inventory Svc",   kind: "service", x: 0.55, y: 0.48, layers: ["architecture", "api", "events"], owner: "Supply Chain" },
+  // ══════════════════════════════════════════════════════════════════════════
+  // GATEWAY LAYER (y ~0.22)
+  // ══════════════════════════════════════════════════════════════════════════
+  { id: "api-gateway",     label: "API Gateway",          kind: "service", x: 0.50, y: 0.22, layers: ["architecture", "api"],              owner: "Platform", size: 1.5 },
+  { id: "bff-web",         label: "BFF Web",              kind: "service", x: 0.35, y: 0.20, layers: ["architecture", "api"],              owner: "Platform" },
+  { id: "bff-mobile",      label: "BFF Mobile",           kind: "service", x: 0.65, y: 0.20, layers: ["architecture", "api"],              owner: "Platform" },
 
-  // ── Infrastructure layer ──
-  { id: "event-bus",   label: "Event Bus",        kind: "event-bus", x: 0.45, y: 0.58, layers: ["architecture", "events"], owner: "Platform", size: 1.3 },
-  { id: "payment-svc", label: "Payment Gateway",  kind: "service", x: 0.22, y: 0.55, layers: ["architecture", "api"], owner: "Payments" },
-  { id: "analytics",   label: "Analytics Engine",  kind: "service", x: 0.75, y: 0.56, layers: ["architecture", "events"], owner: "Data" },
+  // ══════════════════════════════════════════════════════════════════════════
+  // CORE SERVICES (y 0.28 – 0.48)
+  // ══════════════════════════════════════════════════════════════════════════
+  { id: "auth-svc",        label: "Auth Service",         kind: "service", x: 0.12, y: 0.30, layers: ["architecture", "api", "ownership"], owner: "Identity" },
+  { id: "user-svc",        label: "User Service",         kind: "service", x: 0.24, y: 0.28, layers: ["architecture", "api", "ownership"], owner: "Identity" },
+  { id: "order-svc",       label: "Order Service",        kind: "service", x: 0.30, y: 0.38, layers: ["architecture", "api", "events", "ownership"], owner: "Commerce" },
+  { id: "cart-svc",        label: "Cart Service",         kind: "service", x: 0.18, y: 0.40, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "pricing-svc",     label: "Pricing Engine",       kind: "service", x: 0.62, y: 0.32, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "catalog-svc",     label: "Catalog Service",      kind: "service", x: 0.48, y: 0.34, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "search-svc",      label: "Search Service",       kind: "service", x: 0.50, y: 0.44, layers: ["architecture", "api", "ownership"], owner: "Discovery" },
+  { id: "inventory-svc",   label: "Inventory Service",    kind: "service", x: 0.58, y: 0.46, layers: ["architecture", "api", "events"],    owner: "Supply Chain" },
+  { id: "shipping-svc",    label: "Shipping Service",     kind: "service", x: 0.38, y: 0.48, layers: ["architecture", "api", "events", "ownership"], owner: "Logistics" },
+  { id: "payment-svc",     label: "Payment Gateway",      kind: "service", x: 0.14, y: 0.52, layers: ["architecture", "api"],              owner: "Payments" },
+  { id: "billing-svc",     label: "Billing Service",      kind: "service", x: 0.26, y: 0.52, layers: ["architecture", "api", "ownership"], owner: "Payments" },
+  { id: "notif-svc",       label: "Notification Service", kind: "service", x: 0.82, y: 0.34, layers: ["architecture", "events", "ownership"], owner: "Engagement" },
+  { id: "email-svc",       label: "Email Service",        kind: "service", x: 0.90, y: 0.42, layers: ["architecture", "events", "ownership"], owner: "Engagement" },
+  { id: "sms-svc",         label: "SMS Service",          kind: "service", x: 0.88, y: 0.30, layers: ["architecture", "events"],           owner: "Engagement" },
+  { id: "review-svc",      label: "Review Service",       kind: "service", x: 0.72, y: 0.40, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "recommend-svc",   label: "Recommendation Svc",   kind: "service", x: 0.74, y: 0.28, layers: ["architecture", "api"],              owner: "Discovery" },
+  { id: "loyalty-svc",     label: "Loyalty Service",      kind: "service", x: 0.08, y: 0.44, layers: ["architecture", "api", "ownership"], owner: "Growth" },
+  { id: "promo-svc",       label: "Promotions Service",   kind: "service", x: 0.42, y: 0.28, layers: ["architecture", "api", "ownership"], owner: "Growth" },
+  { id: "config-svc",      label: "Config Service",       kind: "service", x: 0.78, y: 0.48, layers: ["architecture", "api"],              owner: "Platform" },
+  { id: "feature-flag-svc",label: "Feature Flags",        kind: "service", x: 0.86, y: 0.52, layers: ["architecture", "api"],              owner: "Platform" },
+  { id: "audit-svc",       label: "Audit Service",        kind: "service", x: 0.68, y: 0.52, layers: ["architecture", "events"],           owner: "Compliance" },
+  { id: "fraud-svc",       label: "Fraud Detection",      kind: "service", x: 0.06, y: 0.56, layers: ["architecture", "events", "api"],    owner: "Risk" },
 
-  // ── Data layer (Databases) ──
-  { id: "orders-db",   label: "Orders DB",        kind: "database", x: 0.30, y: 0.74, layers: ["architecture", "ownership"], owner: "Commerce" },
-  { id: "users-db",    label: "Users DB",         kind: "database", x: 0.15, y: 0.72, layers: ["architecture", "ownership"], owner: "Identity" },
-  { id: "products-db", label: "Products DB",      kind: "database", x: 0.58, y: 0.76, layers: ["architecture", "ownership"], owner: "Supply Chain" },
-  { id: "events-store",label: "Event Store",      kind: "database", x: 0.45, y: 0.85, layers: ["architecture", "events"], owner: "Platform" },
-  { id: "analytics-db",label: "Analytics DW",     kind: "database", x: 0.78, y: 0.80, layers: ["architecture"], owner: "Data" },
-  { id: "cache",       label: "Redis Cache",      kind: "database", x: 0.68, y: 0.65, layers: ["architecture"], owner: "Platform" },
+  // ══════════════════════════════════════════════════════════════════════════
+  // EVENT INFRASTRUCTURE (y 0.58 – 0.64)
+  // ══════════════════════════════════════════════════════════════════════════
+  { id: "event-bus",       label: "Event Bus (Kafka)",    kind: "event-bus", x: 0.42, y: 0.60, layers: ["architecture", "events"], owner: "Platform", size: 1.4 },
+  { id: "event-bus-2",     label: "Event Bus (SQS)",      kind: "event-bus", x: 0.60, y: 0.62, layers: ["architecture", "events"], owner: "Platform", size: 1.1 },
+  { id: "analytics-svc",   label: "Analytics Engine",     kind: "service",   x: 0.78, y: 0.62, layers: ["architecture", "events"], owner: "Data" },
+  { id: "etl-svc",         label: "ETL Pipeline",         kind: "service",   x: 0.88, y: 0.64, layers: ["architecture", "events"], owner: "Data" },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // DATA LAYER — Databases & caches (y 0.70 – 0.92)
+  // ══════════════════════════════════════════════════════════════════════════
+  { id: "orders-db",       label: "Orders DB",            kind: "database", x: 0.28, y: 0.72, layers: ["architecture", "ownership"], owner: "Commerce" },
+  { id: "users-db",        label: "Users DB",             kind: "database", x: 0.14, y: 0.70, layers: ["architecture", "ownership"], owner: "Identity" },
+  { id: "products-db",     label: "Products DB",          kind: "database", x: 0.52, y: 0.74, layers: ["architecture", "ownership"], owner: "Supply Chain" },
+  { id: "search-index",    label: "Search Index (ES)",    kind: "database", x: 0.46, y: 0.82, layers: ["architecture"],              owner: "Discovery" },
+  { id: "events-store",    label: "Event Store",          kind: "database", x: 0.40, y: 0.88, layers: ["architecture", "events"],    owner: "Platform" },
+  { id: "analytics-dw",    label: "Analytics DW",         kind: "database", x: 0.82, y: 0.78, layers: ["architecture"],              owner: "Data" },
+  { id: "cache-redis",     label: "Redis Cache",          kind: "database", x: 0.66, y: 0.70, layers: ["architecture"],              owner: "Platform" },
+  { id: "cache-cdn",       label: "CDN Edge Cache",       kind: "database", x: 0.74, y: 0.74, layers: ["architecture"],              owner: "Platform" },
+  { id: "billing-db",      label: "Billing DB",           kind: "database", x: 0.18, y: 0.80, layers: ["architecture", "ownership"], owner: "Payments" },
+  { id: "reviews-db",      label: "Reviews DB",           kind: "database", x: 0.62, y: 0.82, layers: ["architecture", "ownership"], owner: "Commerce" },
+  { id: "notif-db",        label: "Notification DB",      kind: "database", x: 0.90, y: 0.76, layers: ["architecture"],              owner: "Engagement" },
+  { id: "loyalty-db",      label: "Loyalty DB",           kind: "database", x: 0.06, y: 0.78, layers: ["architecture", "ownership"], owner: "Growth" },
+  { id: "config-db",       label: "Config DB",            kind: "database", x: 0.78, y: 0.86, layers: ["architecture"],              owner: "Platform" },
+  { id: "audit-log-db",    label: "Audit Log DB",         kind: "database", x: 0.56, y: 0.90, layers: ["architecture", "events"],    owner: "Compliance" },
+  { id: "session-store",   label: "Session Store",        kind: "database", x: 0.32, y: 0.82, layers: ["architecture"],              owner: "Identity" },
 ];
 
 // ─── Connections ─────────────────────────────────────────────────────────────
 
 export const CONNECTIONS: ColonyConnection[] = [
-  // Surface → Gateway
-  { id: "c1",  from: "web-shell",    to: "api-gateway",  kind: "api",   label: "REST / GraphQL",    layers: ["architecture", "api"] },
-  { id: "c2",  from: "checkout-mfe", to: "api-gateway",  kind: "api",   label: "Checkout API",      layers: ["architecture", "api"] },
-  { id: "c3",  from: "pricing-mfe",  to: "api-gateway",  kind: "api",   label: "Pricing API",       layers: ["architecture", "api"] },
-  { id: "c4",  from: "admin-mfe",    to: "api-gateway",  kind: "api",   label: "Admin API",         layers: ["architecture", "api"] },
+  // ── MFEs → Shell ──
+  { id: "c1",  from: "checkout-mfe",   to: "shell",        kind: "api",   label: "Module Federation",  layers: ["architecture", "api"] },
+  { id: "c2",  from: "catalog-mfe",    to: "shell",        kind: "api",   label: "Module Federation",  layers: ["architecture", "api"] },
+  { id: "c3",  from: "pricing-mfe",    to: "shell",        kind: "api",   label: "Module Federation",  layers: ["architecture", "api"] },
+  { id: "c4",  from: "account-mfe",    to: "shell",        kind: "api",   label: "Module Federation",  layers: ["architecture", "api"] },
+  { id: "c5",  from: "admin-mfe",      to: "shell",        kind: "api",   label: "Admin API",          layers: ["architecture", "api"] },
+  { id: "c6",  from: "marketing-mfe",  to: "shell",        kind: "api",   label: "Module Federation",  layers: ["architecture", "api"] },
+  { id: "c7",  from: "support-mfe",    to: "shell",        kind: "api",   label: "Module Federation",  layers: ["architecture", "api"] },
+  { id: "c8",  from: "onboarding-mfe", to: "shell",        kind: "api",   label: "Module Federation",  layers: ["architecture", "api"] },
+  { id: "c9",  from: "search-mfe",     to: "shell",        kind: "api",   label: "Module Federation",  layers: ["architecture", "api"] },
 
-  // Gateway → Services
-  { id: "c5",  from: "api-gateway",  to: "auth-svc",     kind: "api",   label: "Auth check",        layers: ["architecture", "api"] },
-  { id: "c6",  from: "api-gateway",  to: "order-svc",    kind: "api",   label: "Order API",         layers: ["architecture", "api"] },
-  { id: "c7",  from: "api-gateway",  to: "pricing-svc",  kind: "api",   label: "Price lookup",      layers: ["architecture", "api"] },
-  { id: "c8",  from: "api-gateway",  to: "notif-svc",    kind: "api",   label: "Push notifications",layers: ["architecture", "api"] },
-  { id: "c9",  from: "api-gateway",  to: "inventory-svc",kind: "api",   label: "Stock check",       layers: ["architecture", "api"] },
+  // ── Shell → Gateways ──
+  { id: "c10", from: "shell",          to: "api-gateway",  kind: "api",   label: "REST / GraphQL",     layers: ["architecture", "api"] },
+  { id: "c11", from: "shell",          to: "bff-web",      kind: "api",   label: "BFF Queries",        layers: ["architecture", "api"] },
+  { id: "c12", from: "shell",          to: "bff-mobile",   kind: "api",   label: "BFF Queries",        layers: ["architecture", "api"] },
 
-  // Service → Service
-  { id: "c10", from: "order-svc",    to: "payment-svc",  kind: "api",   label: "Process payment",   layers: ["architecture", "api"] },
-  { id: "c11", from: "order-svc",    to: "inventory-svc",kind: "api",   label: "Reserve stock",     layers: ["architecture", "api"] },
-  { id: "c12", from: "pricing-svc",  to: "inventory-svc",kind: "api",   label: "Availability check",layers: ["architecture", "api"] },
+  // ── Gateway → Core Services ──
+  { id: "c13", from: "api-gateway",    to: "auth-svc",     kind: "api",   label: "Auth check",         layers: ["architecture", "api"] },
+  { id: "c14", from: "api-gateway",    to: "user-svc",     kind: "api",   label: "User profile",       layers: ["architecture", "api"] },
+  { id: "c15", from: "api-gateway",    to: "order-svc",    kind: "api",   label: "Order API",          layers: ["architecture", "api"] },
+  { id: "c16", from: "api-gateway",    to: "catalog-svc",  kind: "api",   label: "Catalog API",        layers: ["architecture", "api"] },
+  { id: "c17", from: "api-gateway",    to: "pricing-svc",  kind: "api",   label: "Price lookup",       layers: ["architecture", "api"] },
+  { id: "c18", from: "api-gateway",    to: "search-svc",   kind: "api",   label: "Search API",         layers: ["architecture", "api"] },
+  { id: "c19", from: "api-gateway",    to: "cart-svc",     kind: "api",   label: "Cart API",           layers: ["architecture", "api"] },
+  { id: "c20", from: "api-gateway",    to: "review-svc",   kind: "api",   label: "Reviews API",        layers: ["architecture", "api"] },
+  { id: "c21", from: "api-gateway",    to: "recommend-svc",kind: "api",   label: "Recommendations",    layers: ["architecture", "api"] },
+  { id: "c22", from: "api-gateway",    to: "promo-svc",    kind: "api",   label: "Promotions API",     layers: ["architecture", "api"] },
 
-  // Events
-  { id: "c13", from: "order-svc",    to: "event-bus",    kind: "event", label: "OrderPlaced event", layers: ["architecture", "events"] },
-  { id: "c14", from: "event-bus",    to: "notif-svc",    kind: "event", label: "Send confirmation", layers: ["architecture", "events"] },
-  { id: "c15", from: "event-bus",    to: "analytics",    kind: "event", label: "Track conversion",  layers: ["architecture", "events"] },
-  { id: "c16", from: "event-bus",    to: "inventory-svc",kind: "event", label: "Update stock",      layers: ["architecture", "events"] },
-  { id: "c17", from: "payment-svc",  to: "event-bus",    kind: "event", label: "PaymentProcessed",  layers: ["architecture", "events"] },
+  // ── BFF → Services ──
+  { id: "c23", from: "bff-web",        to: "catalog-svc",  kind: "api",   label: "Aggregated catalog", layers: ["architecture", "api"] },
+  { id: "c24", from: "bff-web",        to: "pricing-svc",  kind: "api",   label: "Price bundle",       layers: ["architecture", "api"] },
+  { id: "c25", from: "bff-mobile",     to: "order-svc",    kind: "api",   label: "Mobile orders",      layers: ["architecture", "api"] },
+  { id: "c26", from: "bff-mobile",     to: "notif-svc",    kind: "api",   label: "Push config",        layers: ["architecture", "api"] },
 
-  // Data
-  { id: "c18", from: "order-svc",    to: "orders-db",    kind: "data",  label: "Write orders",      layers: ["architecture"] },
-  { id: "c19", from: "auth-svc",     to: "users-db",     kind: "data",  label: "User lookup",       layers: ["architecture"] },
-  { id: "c20", from: "inventory-svc",to: "products-db",  kind: "data",  label: "Product catalog",   layers: ["architecture"] },
-  { id: "c21", from: "event-bus",    to: "events-store", kind: "data",  label: "Persist events",    layers: ["architecture", "events"] },
-  { id: "c22", from: "analytics",    to: "analytics-db", kind: "data",  label: "Warehouse ingest",  layers: ["architecture"] },
-  { id: "c23", from: "pricing-svc",  to: "cache",        kind: "data",  label: "Price cache",       layers: ["architecture"] },
-  { id: "c24", from: "inventory-svc",to: "cache",        kind: "data",  label: "Stock cache",       layers: ["architecture"] },
+  // ── Service ↔ Service ──
+  { id: "c27", from: "order-svc",      to: "payment-svc",  kind: "api",   label: "Process payment",    layers: ["architecture", "api"] },
+  { id: "c28", from: "order-svc",      to: "inventory-svc",kind: "api",   label: "Reserve stock",      layers: ["architecture", "api"] },
+  { id: "c29", from: "order-svc",      to: "shipping-svc", kind: "api",   label: "Create shipment",    layers: ["architecture", "api"] },
+  { id: "c30", from: "order-svc",      to: "billing-svc",  kind: "api",   label: "Generate invoice",   layers: ["architecture", "api"] },
+  { id: "c31", from: "cart-svc",       to: "pricing-svc",  kind: "api",   label: "Apply pricing",      layers: ["architecture", "api"] },
+  { id: "c32", from: "cart-svc",       to: "promo-svc",    kind: "api",   label: "Apply promos",       layers: ["architecture", "api"] },
+  { id: "c33", from: "cart-svc",       to: "inventory-svc",kind: "api",   label: "Check availability", layers: ["architecture", "api"] },
+  { id: "c34", from: "pricing-svc",    to: "inventory-svc",kind: "api",   label: "Stock-based price",  layers: ["architecture", "api"] },
+  { id: "c35", from: "catalog-svc",    to: "search-svc",   kind: "api",   label: "Index products",     layers: ["architecture", "api"] },
+  { id: "c36", from: "catalog-svc",    to: "recommend-svc",kind: "api",   label: "Product vectors",    layers: ["architecture", "api"] },
+  { id: "c37", from: "notif-svc",      to: "email-svc",    kind: "api",   label: "Send email",         layers: ["architecture", "api"] },
+  { id: "c38", from: "notif-svc",      to: "sms-svc",      kind: "api",   label: "Send SMS",           layers: ["architecture", "api"] },
+  { id: "c39", from: "payment-svc",    to: "fraud-svc",    kind: "api",   label: "Fraud check",        layers: ["architecture", "api"] },
+  { id: "c40", from: "payment-svc",    to: "billing-svc",  kind: "api",   label: "Record payment",     layers: ["architecture", "api"] },
+  { id: "c41", from: "auth-svc",       to: "user-svc",     kind: "api",   label: "Identity lookup",    layers: ["architecture", "api"] },
+  { id: "c42", from: "user-svc",       to: "loyalty-svc",  kind: "api",   label: "Loyalty tier",       layers: ["architecture", "api"] },
+  { id: "c43", from: "config-svc",     to: "feature-flag-svc", kind: "api", label: "Flag evaluation",  layers: ["architecture", "api"] },
+  { id: "c44", from: "shipping-svc",   to: "inventory-svc",kind: "api",   label: "Fulfill stock",      layers: ["architecture", "api"] },
+
+  // ── Events ──
+  { id: "e1",  from: "order-svc",      to: "event-bus",    kind: "event", label: "OrderPlaced",        layers: ["architecture", "events"] },
+  { id: "e2",  from: "payment-svc",    to: "event-bus",    kind: "event", label: "PaymentProcessed",   layers: ["architecture", "events"] },
+  { id: "e3",  from: "shipping-svc",   to: "event-bus",    kind: "event", label: "ShipmentCreated",    layers: ["architecture", "events"] },
+  { id: "e4",  from: "inventory-svc",  to: "event-bus",    kind: "event", label: "StockUpdated",       layers: ["architecture", "events"] },
+  { id: "e5",  from: "event-bus",      to: "notif-svc",    kind: "event", label: "Send notification",  layers: ["architecture", "events"] },
+  { id: "e6",  from: "event-bus",      to: "analytics-svc",kind: "event", label: "Track event",        layers: ["architecture", "events"] },
+  { id: "e7",  from: "event-bus",      to: "audit-svc",    kind: "event", label: "Audit log",          layers: ["architecture", "events"] },
+  { id: "e8",  from: "event-bus",      to: "search-svc",   kind: "event", label: "Reindex trigger",    layers: ["architecture", "events"] },
+  { id: "e9",  from: "event-bus",      to: "recommend-svc",kind: "event", label: "Behavior signal",    layers: ["architecture", "events"] },
+  { id: "e10", from: "event-bus",      to: "loyalty-svc",  kind: "event", label: "Points earned",      layers: ["architecture", "events"] },
+  { id: "e11", from: "fraud-svc",      to: "event-bus",    kind: "event", label: "FraudAlert",         layers: ["architecture", "events"] },
+  { id: "e12", from: "user-svc",       to: "event-bus-2",  kind: "event", label: "UserUpdated",        layers: ["architecture", "events"] },
+  { id: "e13", from: "event-bus-2",    to: "email-svc",    kind: "event", label: "Welcome email",      layers: ["architecture", "events"] },
+  { id: "e14", from: "event-bus-2",    to: "analytics-svc",kind: "event", label: "User analytics",     layers: ["architecture", "events"] },
+  { id: "e15", from: "catalog-svc",    to: "event-bus-2",  kind: "event", label: "ProductUpdated",     layers: ["architecture", "events"] },
+  { id: "e16", from: "event-bus-2",    to: "search-svc",   kind: "event", label: "Index update",       layers: ["architecture", "events"] },
+  { id: "e17", from: "analytics-svc",  to: "etl-svc",      kind: "event", label: "ETL trigger",        layers: ["architecture", "events"] },
+  { id: "e18", from: "review-svc",     to: "event-bus",    kind: "event", label: "ReviewPosted",       layers: ["architecture", "events"] },
+
+  // ── Data connections ──
+  { id: "d1",  from: "order-svc",      to: "orders-db",    kind: "data",  label: "Write orders",       layers: ["architecture"] },
+  { id: "d2",  from: "auth-svc",       to: "users-db",     kind: "data",  label: "Auth store",         layers: ["architecture"] },
+  { id: "d3",  from: "user-svc",       to: "users-db",     kind: "data",  label: "User profiles",      layers: ["architecture"] },
+  { id: "d4",  from: "auth-svc",       to: "session-store",kind: "data",  label: "Sessions",           layers: ["architecture"] },
+  { id: "d5",  from: "inventory-svc",  to: "products-db",  kind: "data",  label: "Product catalog",    layers: ["architecture"] },
+  { id: "d6",  from: "catalog-svc",    to: "products-db",  kind: "data",  label: "Catalog data",       layers: ["architecture"] },
+  { id: "d7",  from: "search-svc",     to: "search-index", kind: "data",  label: "Search index",       layers: ["architecture"] },
+  { id: "d8",  from: "event-bus",      to: "events-store", kind: "data",  label: "Persist events",     layers: ["architecture", "events"] },
+  { id: "d9",  from: "analytics-svc",  to: "analytics-dw", kind: "data",  label: "Warehouse ingest",   layers: ["architecture"] },
+  { id: "d10", from: "etl-svc",        to: "analytics-dw", kind: "data",  label: "ETL load",           layers: ["architecture"] },
+  { id: "d11", from: "pricing-svc",    to: "cache-redis",  kind: "data",  label: "Price cache",        layers: ["architecture"] },
+  { id: "d12", from: "inventory-svc",  to: "cache-redis",  kind: "data",  label: "Stock cache",        layers: ["architecture"] },
+  { id: "d13", from: "catalog-svc",    to: "cache-cdn",    kind: "data",  label: "CDN invalidation",   layers: ["architecture"] },
+  { id: "d14", from: "recommend-svc",  to: "cache-redis",  kind: "data",  label: "ML embeddings",      layers: ["architecture"] },
+  { id: "d15", from: "billing-svc",    to: "billing-db",   kind: "data",  label: "Invoices",           layers: ["architecture"] },
+  { id: "d16", from: "review-svc",     to: "reviews-db",   kind: "data",  label: "Reviews data",       layers: ["architecture"] },
+  { id: "d17", from: "notif-svc",      to: "notif-db",     kind: "data",  label: "Notification log",   layers: ["architecture"] },
+  { id: "d18", from: "loyalty-svc",    to: "loyalty-db",   kind: "data",  label: "Points ledger",      layers: ["architecture"] },
+  { id: "d19", from: "config-svc",     to: "config-db",    kind: "data",  label: "Config store",       layers: ["architecture"] },
+  { id: "d20", from: "feature-flag-svc",to: "config-db",   kind: "data",  label: "Flags store",        layers: ["architecture"] },
+  { id: "d21", from: "audit-svc",      to: "audit-log-db", kind: "data",  label: "Audit records",      layers: ["architecture", "events"] },
+  { id: "d22", from: "event-bus-2",    to: "events-store", kind: "data",  label: "Persist SQS events", layers: ["architecture", "events"] },
+  { id: "d23", from: "fraud-svc",      to: "orders-db",    kind: "data",  label: "Flag orders",        layers: ["architecture"] },
+  { id: "d24", from: "shipping-svc",   to: "orders-db",    kind: "data",  label: "Tracking data",      layers: ["architecture"] },
 ];
 
 // ─── Feature Trails ──────────────────────────────────────────────────────────
@@ -76,19 +189,31 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "checkout-flow",
     name: "Checkout Flow",
-    path: ["checkout-mfe", "api-gateway", "auth-svc", "order-svc", "payment-svc", "event-bus", "notif-svc", "orders-db"],
+    path: ["checkout-mfe", "shell", "api-gateway", "auth-svc", "cart-svc", "pricing-svc", "order-svc", "payment-svc", "fraud-svc", "event-bus", "notif-svc", "email-svc", "orders-db"],
     color: "hsl(16,85%,56%)",
   },
   {
-    id: "pricing-flow",
-    name: "Price Lookup",
-    path: ["pricing-mfe", "api-gateway", "pricing-svc", "cache", "inventory-svc", "products-db"],
+    id: "search-discovery",
+    name: "Search & Discovery",
+    path: ["search-mfe", "shell", "api-gateway", "search-svc", "search-index", "catalog-svc", "products-db", "recommend-svc", "cache-redis"],
     color: "hsl(175,65%,48%)",
   },
   {
-    id: "analytics-flow",
+    id: "analytics-pipeline",
     name: "Analytics Pipeline",
-    path: ["order-svc", "event-bus", "analytics", "analytics-db"],
+    path: ["order-svc", "event-bus", "analytics-svc", "etl-svc", "analytics-dw"],
     color: "hsl(220,80%,60%)",
+  },
+  {
+    id: "user-onboarding",
+    name: "User Onboarding",
+    path: ["onboarding-mfe", "shell", "api-gateway", "auth-svc", "user-svc", "event-bus-2", "email-svc", "loyalty-svc", "users-db"],
+    color: "hsl(280,70%,60%)",
+  },
+  {
+    id: "order-fulfillment",
+    name: "Order Fulfillment",
+    path: ["order-svc", "shipping-svc", "inventory-svc", "event-bus", "notif-svc", "sms-svc", "products-db", "orders-db"],
+    color: "hsl(45,90%,55%)",
   },
 ];
