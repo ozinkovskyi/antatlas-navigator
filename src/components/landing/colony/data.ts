@@ -5,78 +5,78 @@ import type { ColonyNode, ColonyConnection, FeatureTrail } from "./types";
 
 export const NODES: ColonyNode[] = [
   // ══════════════════════════════════════════════════════════════════════════
-  // PRESENTATION LAYER — Micro-frontends (y 0.03 – 0.16)
+  // PRESENTATION LAYER — Micro-frontends (y 0.03 – 0.15)
   // ══════════════════════════════════════════════════════════════════════════
-  { id: "shell",           label: "App Shell",            kind: "microfrontend", x: 0.50, y: 0.04, layers: ["architecture", "api", "ownership"], owner: "Platform",        size: 1.4 },
-  { id: "checkout-mfe",    label: "Checkout MFE",         kind: "microfrontend", x: 0.18, y: 0.08, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
-  { id: "catalog-mfe",     label: "Catalog MFE",          kind: "microfrontend", x: 0.34, y: 0.10, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
-  { id: "pricing-mfe",     label: "Pricing MFE",          kind: "microfrontend", x: 0.66, y: 0.10, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
-  { id: "account-mfe",     label: "Account MFE",          kind: "microfrontend", x: 0.82, y: 0.08, layers: ["architecture", "api", "ownership"], owner: "Identity" },
-  { id: "admin-mfe",       label: "Admin Dashboard",      kind: "microfrontend", x: 0.94, y: 0.05, layers: ["architecture", "ownership"],        owner: "Internal Tools" },
-  { id: "marketing-mfe",   label: "Marketing MFE",        kind: "microfrontend", x: 0.06, y: 0.05, layers: ["architecture", "api", "ownership"], owner: "Growth" },
-  { id: "support-mfe",     label: "Support MFE",          kind: "microfrontend", x: 0.06, y: 0.14, layers: ["architecture", "api", "ownership"], owner: "Support" },
-  { id: "onboarding-mfe",  label: "Onboarding MFE",       kind: "microfrontend", x: 0.94, y: 0.14, layers: ["architecture", "api", "ownership"], owner: "Growth" },
+  { id: "shell",           label: "App Shell",            kind: "microfrontend", x: 0.50, y: 0.03, layers: ["architecture", "api", "ownership"], owner: "Platform",        size: 1.4 },
+  { id: "checkout-mfe",    label: "Checkout MFE",         kind: "microfrontend", x: 0.12, y: 0.07, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "catalog-mfe",     label: "Catalog MFE",          kind: "microfrontend", x: 0.30, y: 0.10, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "pricing-mfe",     label: "Pricing MFE",          kind: "microfrontend", x: 0.70, y: 0.10, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "account-mfe",     label: "Account MFE",          kind: "microfrontend", x: 0.88, y: 0.07, layers: ["architecture", "api", "ownership"], owner: "Identity" },
+  { id: "admin-mfe",       label: "Admin Panel",          kind: "microfrontend", x: 0.96, y: 0.03, layers: ["architecture", "ownership"],        owner: "Internal Tools" },
+  { id: "marketing-mfe",   label: "Marketing MFE",        kind: "microfrontend", x: 0.04, y: 0.03, layers: ["architecture", "api", "ownership"], owner: "Growth" },
+  { id: "support-mfe",     label: "Support MFE",          kind: "microfrontend", x: 0.04, y: 0.14, layers: ["architecture", "api", "ownership"], owner: "Support" },
+  { id: "onboarding-mfe",  label: "Onboarding MFE",       kind: "microfrontend", x: 0.96, y: 0.14, layers: ["architecture", "api", "ownership"], owner: "Growth" },
   { id: "search-mfe",      label: "Search MFE",           kind: "microfrontend", x: 0.50, y: 0.13, layers: ["architecture", "api", "ownership"], owner: "Discovery" },
 
   // ══════════════════════════════════════════════════════════════════════════
-  // GATEWAY LAYER (y ~0.22)
+  // GATEWAY LAYER (y ~0.21)
   // ══════════════════════════════════════════════════════════════════════════
-  { id: "api-gateway",     label: "API Gateway",          kind: "service", x: 0.50, y: 0.22, layers: ["architecture", "api"],              owner: "Platform", size: 1.5 },
-  { id: "bff-web",         label: "BFF Web",              kind: "service", x: 0.35, y: 0.20, layers: ["architecture", "api"],              owner: "Platform" },
-  { id: "bff-mobile",      label: "BFF Mobile",           kind: "service", x: 0.65, y: 0.20, layers: ["architecture", "api"],              owner: "Platform" },
+  { id: "api-gateway",     label: "API Gateway",          kind: "service", x: 0.50, y: 0.21, layers: ["architecture", "api"],              owner: "Platform", size: 1.5 },
+  { id: "bff-web",         label: "BFF Web",              kind: "service", x: 0.30, y: 0.21, layers: ["architecture", "api"],              owner: "Platform" },
+  { id: "bff-mobile",      label: "BFF Mobile",           kind: "service", x: 0.70, y: 0.21, layers: ["architecture", "api"],              owner: "Platform" },
 
   // ══════════════════════════════════════════════════════════════════════════
-  // CORE SERVICES (y 0.28 – 0.48)
+  // CORE SERVICES (y 0.28 – 0.55)
   // ══════════════════════════════════════════════════════════════════════════
-  { id: "auth-svc",        label: "Auth Service",         kind: "service", x: 0.12, y: 0.30, layers: ["architecture", "api", "ownership"], owner: "Identity" },
-  { id: "user-svc",        label: "User Service",         kind: "service", x: 0.24, y: 0.28, layers: ["architecture", "api", "ownership"], owner: "Identity" },
-  { id: "order-svc",       label: "Order Service",        kind: "service", x: 0.30, y: 0.38, layers: ["architecture", "api", "events", "ownership"], owner: "Commerce" },
-  { id: "cart-svc",        label: "Cart Service",         kind: "service", x: 0.18, y: 0.40, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
-  { id: "pricing-svc",     label: "Pricing Engine",       kind: "service", x: 0.62, y: 0.32, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
-  { id: "catalog-svc",     label: "Catalog Service",      kind: "service", x: 0.48, y: 0.34, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "auth-svc",        label: "Auth Service",         kind: "service", x: 0.08, y: 0.29, layers: ["architecture", "api", "ownership"], owner: "Identity" },
+  { id: "user-svc",        label: "User Service",         kind: "service", x: 0.22, y: 0.29, layers: ["architecture", "api", "ownership"], owner: "Identity" },
+  { id: "order-svc",       label: "Order Service",        kind: "service", x: 0.26, y: 0.38, layers: ["architecture", "api", "events", "ownership"], owner: "Commerce" },
+  { id: "cart-svc",        label: "Cart Service",         kind: "service", x: 0.12, y: 0.40, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "pricing-svc",     label: "Pricing Engine",       kind: "service", x: 0.64, y: 0.30, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "catalog-svc",     label: "Catalog Service",      kind: "service", x: 0.46, y: 0.32, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
   { id: "search-svc",      label: "Search Service",       kind: "service", x: 0.50, y: 0.44, layers: ["architecture", "api", "ownership"], owner: "Discovery" },
-  { id: "inventory-svc",   label: "Inventory Service",    kind: "service", x: 0.58, y: 0.46, layers: ["architecture", "api", "events"],    owner: "Supply Chain" },
-  { id: "shipping-svc",    label: "Shipping Service",     kind: "service", x: 0.38, y: 0.48, layers: ["architecture", "api", "events", "ownership"], owner: "Logistics" },
-  { id: "payment-svc",     label: "Payment Gateway",      kind: "service", x: 0.14, y: 0.52, layers: ["architecture", "api"],              owner: "Payments" },
-  { id: "billing-svc",     label: "Billing Service",      kind: "service", x: 0.26, y: 0.52, layers: ["architecture", "api", "ownership"], owner: "Payments" },
-  { id: "notif-svc",       label: "Notification Service", kind: "service", x: 0.82, y: 0.34, layers: ["architecture", "events", "ownership"], owner: "Engagement" },
-  { id: "email-svc",       label: "Email Service",        kind: "service", x: 0.90, y: 0.42, layers: ["architecture", "events", "ownership"], owner: "Engagement" },
-  { id: "sms-svc",         label: "SMS Service",          kind: "service", x: 0.88, y: 0.30, layers: ["architecture", "events"],           owner: "Engagement" },
-  { id: "review-svc",      label: "Review Service",       kind: "service", x: 0.72, y: 0.40, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
-  { id: "recommend-svc",   label: "Recommendation Svc",   kind: "service", x: 0.74, y: 0.28, layers: ["architecture", "api"],              owner: "Discovery" },
-  { id: "loyalty-svc",     label: "Loyalty Service",      kind: "service", x: 0.08, y: 0.44, layers: ["architecture", "api", "ownership"], owner: "Growth" },
-  { id: "promo-svc",       label: "Promotions Service",   kind: "service", x: 0.42, y: 0.28, layers: ["architecture", "api", "ownership"], owner: "Growth" },
-  { id: "config-svc",      label: "Config Service",       kind: "service", x: 0.78, y: 0.48, layers: ["architecture", "api"],              owner: "Platform" },
-  { id: "feature-flag-svc",label: "Feature Flags",        kind: "service", x: 0.86, y: 0.52, layers: ["architecture", "api"],              owner: "Platform" },
-  { id: "audit-svc",       label: "Audit Service",        kind: "service", x: 0.68, y: 0.52, layers: ["architecture", "events"],           owner: "Compliance" },
-  { id: "fraud-svc",       label: "Fraud Detection",      kind: "service", x: 0.06, y: 0.56, layers: ["architecture", "events", "api"],    owner: "Risk" },
+  { id: "inventory-svc",   label: "Inventory Svc",        kind: "service", x: 0.60, y: 0.46, layers: ["architecture", "api", "events"],    owner: "Supply Chain" },
+  { id: "shipping-svc",    label: "Shipping Svc",         kind: "service", x: 0.36, y: 0.48, layers: ["architecture", "api", "events", "ownership"], owner: "Logistics" },
+  { id: "payment-svc",     label: "Payment Svc",          kind: "service", x: 0.10, y: 0.52, layers: ["architecture", "api"],              owner: "Payments" },
+  { id: "billing-svc",     label: "Billing Svc",          kind: "service", x: 0.24, y: 0.52, layers: ["architecture", "api", "ownership"], owner: "Payments" },
+  { id: "notif-svc",       label: "Notification Svc",     kind: "service", x: 0.84, y: 0.32, layers: ["architecture", "events", "ownership"], owner: "Engagement" },
+  { id: "email-svc",       label: "Email Svc",            kind: "service", x: 0.94, y: 0.42, layers: ["architecture", "events", "ownership"], owner: "Engagement" },
+  { id: "sms-svc",         label: "SMS Svc",              kind: "service", x: 0.94, y: 0.30, layers: ["architecture", "events"],           owner: "Engagement" },
+  { id: "review-svc",      label: "Review Svc",           kind: "service", x: 0.76, y: 0.40, layers: ["architecture", "api", "ownership"], owner: "Commerce" },
+  { id: "recommend-svc",   label: "Recommend Svc",        kind: "service", x: 0.78, y: 0.28, layers: ["architecture", "api"],              owner: "Discovery" },
+  { id: "loyalty-svc",     label: "Loyalty Svc",          kind: "service", x: 0.04, y: 0.44, layers: ["architecture", "api", "ownership"], owner: "Growth" },
+  { id: "promo-svc",       label: "Promotions Svc",       kind: "service", x: 0.40, y: 0.28, layers: ["architecture", "api", "ownership"], owner: "Growth" },
+  { id: "config-svc",      label: "Config Svc",           kind: "service", x: 0.82, y: 0.48, layers: ["architecture", "api"],              owner: "Platform" },
+  { id: "feature-flag-svc",label: "Feature Flags",        kind: "service", x: 0.92, y: 0.52, layers: ["architecture", "api"],              owner: "Platform" },
+  { id: "audit-svc",       label: "Audit Svc",            kind: "service", x: 0.70, y: 0.52, layers: ["architecture", "events"],           owner: "Compliance" },
+  { id: "fraud-svc",       label: "Fraud Detect",         kind: "service", x: 0.04, y: 0.56, layers: ["architecture", "events", "api"],    owner: "Risk" },
 
   // ══════════════════════════════════════════════════════════════════════════
-  // EVENT INFRASTRUCTURE (y 0.58 – 0.64)
+  // EVENT INFRASTRUCTURE (y 0.60 – 0.66)
   // ══════════════════════════════════════════════════════════════════════════
-  { id: "event-bus",       label: "Event Bus (Kafka)",    kind: "event-bus", x: 0.42, y: 0.60, layers: ["architecture", "events"], owner: "Platform", size: 1.4 },
-  { id: "event-bus-2",     label: "Event Bus (SQS)",      kind: "event-bus", x: 0.60, y: 0.62, layers: ["architecture", "events"], owner: "Platform", size: 1.1 },
-  { id: "analytics-svc",   label: "Analytics Engine",     kind: "service",   x: 0.78, y: 0.62, layers: ["architecture", "events"], owner: "Data" },
-  { id: "etl-svc",         label: "ETL Pipeline",         kind: "service",   x: 0.88, y: 0.64, layers: ["architecture", "events"], owner: "Data" },
+  { id: "event-bus",       label: "Kafka Bus",            kind: "event-bus", x: 0.40, y: 0.62, layers: ["architecture", "events"], owner: "Platform", size: 1.4 },
+  { id: "event-bus-2",     label: "SQS Bus",              kind: "event-bus", x: 0.60, y: 0.64, layers: ["architecture", "events"], owner: "Platform", size: 1.1 },
+  { id: "analytics-svc",   label: "Analytics Eng",        kind: "service",   x: 0.80, y: 0.62, layers: ["architecture", "events"], owner: "Data" },
+  { id: "etl-svc",         label: "ETL Pipeline",         kind: "service",   x: 0.92, y: 0.64, layers: ["architecture", "events"], owner: "Data" },
 
   // ══════════════════════════════════════════════════════════════════════════
-  // DATA LAYER — Databases & caches (y 0.70 – 0.92)
+  // DATA LAYER — Databases & caches (y 0.72 – 0.95)
   // ══════════════════════════════════════════════════════════════════════════
-  { id: "orders-db",       label: "Orders DB",            kind: "database", x: 0.28, y: 0.72, layers: ["architecture", "ownership"], owner: "Commerce" },
-  { id: "users-db",        label: "Users DB",             kind: "database", x: 0.14, y: 0.70, layers: ["architecture", "ownership"], owner: "Identity" },
-  { id: "products-db",     label: "Products DB",          kind: "database", x: 0.52, y: 0.74, layers: ["architecture", "ownership"], owner: "Supply Chain" },
-  { id: "search-index",    label: "Search Index (ES)",    kind: "database", x: 0.46, y: 0.82, layers: ["architecture"],              owner: "Discovery" },
-  { id: "events-store",    label: "Event Store",          kind: "database", x: 0.40, y: 0.88, layers: ["architecture", "events"],    owner: "Platform" },
-  { id: "analytics-dw",    label: "Analytics DW",         kind: "database", x: 0.82, y: 0.78, layers: ["architecture"],              owner: "Data" },
-  { id: "cache-redis",     label: "Redis Cache",          kind: "database", x: 0.66, y: 0.70, layers: ["architecture"],              owner: "Platform" },
-  { id: "cache-cdn",       label: "CDN Edge Cache",       kind: "database", x: 0.74, y: 0.74, layers: ["architecture"],              owner: "Platform" },
-  { id: "billing-db",      label: "Billing DB",           kind: "database", x: 0.18, y: 0.80, layers: ["architecture", "ownership"], owner: "Payments" },
-  { id: "reviews-db",      label: "Reviews DB",           kind: "database", x: 0.62, y: 0.82, layers: ["architecture", "ownership"], owner: "Commerce" },
-  { id: "notif-db",        label: "Notification DB",      kind: "database", x: 0.90, y: 0.76, layers: ["architecture"],              owner: "Engagement" },
-  { id: "loyalty-db",      label: "Loyalty DB",           kind: "database", x: 0.06, y: 0.78, layers: ["architecture", "ownership"], owner: "Growth" },
-  { id: "config-db",       label: "Config DB",            kind: "database", x: 0.78, y: 0.86, layers: ["architecture"],              owner: "Platform" },
-  { id: "audit-log-db",    label: "Audit Log DB",         kind: "database", x: 0.56, y: 0.90, layers: ["architecture", "events"],    owner: "Compliance" },
-  { id: "session-store",   label: "Session Store",        kind: "database", x: 0.32, y: 0.82, layers: ["architecture"],              owner: "Identity" },
+  { id: "orders-db",       label: "Orders DB",            kind: "database", x: 0.24, y: 0.73, layers: ["architecture", "ownership"], owner: "Commerce" },
+  { id: "users-db",        label: "Users DB",             kind: "database", x: 0.10, y: 0.71, layers: ["architecture", "ownership"], owner: "Identity" },
+  { id: "products-db",     label: "Products DB",          kind: "database", x: 0.50, y: 0.75, layers: ["architecture", "ownership"], owner: "Supply Chain" },
+  { id: "search-index",    label: "Search Index",         kind: "database", x: 0.42, y: 0.84, layers: ["architecture"],              owner: "Discovery" },
+  { id: "events-store",    label: "Event Store",          kind: "database", x: 0.34, y: 0.92, layers: ["architecture", "events"],    owner: "Platform" },
+  { id: "analytics-dw",    label: "Analytics DW",         kind: "database", x: 0.84, y: 0.78, layers: ["architecture"],              owner: "Data" },
+  { id: "cache-redis",     label: "Redis Cache",          kind: "database", x: 0.66, y: 0.72, layers: ["architecture"],              owner: "Platform" },
+  { id: "cache-cdn",       label: "CDN Cache",            kind: "database", x: 0.76, y: 0.75, layers: ["architecture"],              owner: "Platform" },
+  { id: "billing-db",      label: "Billing DB",           kind: "database", x: 0.16, y: 0.82, layers: ["architecture", "ownership"], owner: "Payments" },
+  { id: "reviews-db",      label: "Reviews DB",           kind: "database", x: 0.60, y: 0.84, layers: ["architecture", "ownership"], owner: "Commerce" },
+  { id: "notif-db",        label: "Notif DB",             kind: "database", x: 0.92, y: 0.78, layers: ["architecture"],              owner: "Engagement" },
+  { id: "loyalty-db",      label: "Loyalty DB",           kind: "database", x: 0.04, y: 0.80, layers: ["architecture", "ownership"], owner: "Growth" },
+  { id: "config-db",       label: "Config DB",            kind: "database", x: 0.78, y: 0.88, layers: ["architecture"],              owner: "Platform" },
+  { id: "audit-log-db",    label: "Audit Log DB",         kind: "database", x: 0.54, y: 0.92, layers: ["architecture", "events"],    owner: "Compliance" },
+  { id: "session-store",   label: "Session Store",        kind: "database", x: 0.28, y: 0.84, layers: ["architecture"],              owner: "Identity" },
 ];
 
 // ─── Connections ─────────────────────────────────────────────────────────────
