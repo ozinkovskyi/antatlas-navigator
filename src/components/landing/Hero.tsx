@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import AntColonyCanvas from "./AntColonyCanvas";
+import AntColonyHero from "./colony/AntColonyHero";
 
 const Hero = () => (
   <section className="pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
@@ -45,7 +45,7 @@ const Hero = () => (
         className="relative max-w-5xl mx-auto animate-fade-in-up"
         style={{ animationDelay: "0.5s" }}
       >
-        <AntColonyCanvas />
+        <AntColonyHero />
       </div>
     </div>
   </section>
