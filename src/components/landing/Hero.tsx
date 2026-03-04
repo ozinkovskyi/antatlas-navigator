@@ -65,21 +65,21 @@ const Hero = () => (
           </div>
         </div>
 
-        {/* Brand name */}
+        {/* Brand name — shimmer effect like OpenClaw */}
         <h1
-          className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-none mb-6 animate-fade-in-up"
+          className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-none mb-6 animate-fade-in-up shimmer-text"
           style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", animationDelay: "0.05s" }}
         >
           Ant<span className="text-accent">Atlas</span>
         </h1>
 
-        {/* Value proposition headline */}
-        <h2
-          className="heading-md text-foreground/90 max-w-2xl mx-auto mb-4 animate-fade-in-up"
+        {/* Uppercase accent tagline — OpenClaw style */}
+        <p
+          className="text-sm md:text-base font-bold uppercase tracking-[0.2em] text-accent mb-6 animate-fade-in-up"
           style={{ animationDelay: "0.15s" }}
         >
-          Google Maps for your software systems
-        </h2>
+          The map your codebase deserves.
+        </p>
 
         {/* Supporting description */}
         <p
