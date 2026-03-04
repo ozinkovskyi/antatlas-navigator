@@ -51,7 +51,7 @@ const Hero = () => (
           style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", animationDelay: "0.05s" }}
         >
           Ant<span className="text-accent">Atlas</span>
-        </h1>
+        </h2>
 
         {/* Accent tagline */}
         <p
