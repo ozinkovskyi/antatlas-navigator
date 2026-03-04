@@ -88,12 +88,17 @@ export default {
           from: { opacity: "0" },
           to: { opacity: "1" },
         },
+        "ant-float": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "fade-in-up": "fade-in-up 0.6s ease-out forwards",
         "fade-in": "fade-in 0.5s ease-out forwards",
+        "ant-float": "ant-float 3s ease-in-out infinite",
       },
     },
   },
