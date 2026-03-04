@@ -121,14 +121,14 @@ const Hero = () => (
       >
         <AntColonyHero />
       </div>
+    </div>
 
-      {/* Bottom corner controls */}
-      <div className="absolute bottom-6 left-6 z-20 animate-fade-in" style={{ animationDelay: "0.6s" }}>
-        <ThemeToggle />
-      </div>
-      <div className="absolute bottom-6 right-6 z-20 animate-fade-in" style={{ animationDelay: "0.6s" }}>
-        <ScrollIndicator />
-      </div>
+    {/* Bottom corner controls — positioned relative to section */}
+    <div className="absolute bottom-6 left-6 z-20 animate-fade-in" style={{ animationDelay: "0.6s" }}>
+      <ThemeToggle />
+    </div>
+    <div className="absolute bottom-6 right-6 z-20 animate-fade-in" style={{ animationDelay: "0.6s" }}>
+      <ScrollIndicator />
     </div>
   </section>
 );
