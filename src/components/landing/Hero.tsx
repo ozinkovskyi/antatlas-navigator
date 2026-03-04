@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import AntColonyHero from "./colony/AntColonyHero";
 import AntConstellation from "./AntConstellation";
+import ThemeToggle from "./ThemeToggle";
+import ScrollIndicator from "./ScrollIndicator";
 
 const Hero = () => (
   <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
@@ -118,6 +120,14 @@ const Hero = () => (
         style={{ animationDelay: "0.5s" }}
       >
         <AntColonyHero />
+      </div>
+
+      {/* Bottom corner controls */}
+      <div className="absolute bottom-6 left-6 z-20 animate-fade-in" style={{ animationDelay: "0.6s" }}>
+        <ThemeToggle />
+      </div>
+      <div className="absolute bottom-6 right-6 z-20 animate-fade-in" style={{ animationDelay: "0.6s" }}>
+        <ScrollIndicator />
       </div>
     </div>
   </section>
