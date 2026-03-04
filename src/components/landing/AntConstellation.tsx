@@ -108,9 +108,9 @@ const AntConstellation = () => {
       const w = canvas.width;
       const h = canvas.height;
       // Center the constellation
-      const scale = Math.min(w, h) * 0.7;
-      const cx = w / 2;
-      const cy = h / 2 + scale * 0.05;
+      const scale = Math.min(w, h) * 1.8;
+      const cx = w * 0.62;
+      const cy = h / 2 + scale * 0.02;
 
       // Apply rotation (~25°) and slight perspective skew
       const angle = -0.42; // radians (~24°)
