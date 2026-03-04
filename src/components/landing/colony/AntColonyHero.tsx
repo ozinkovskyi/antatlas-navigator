@@ -660,26 +660,19 @@ const AntColonyHero = () => {
     };
 
     const onWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      const mx = e.clientX - rect.left;
-      const my = e.clientY - rect.top;
-      const cam = camRef.current;
-
-      // Pan with two-finger / shift
-      if (e.ctrlKey || Math.abs(e.deltaY) < 4) {
-        // Pinch zoom
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const cam = camRef.current;
         const zoomDelta = -e.deltaY * 0.01;
         const newZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, cam.zoom * (1 + zoomDelta)));
-        // Zoom toward cursor
         const wx = (mx - sizeRef.current.w / 2) / cam.zoom + cam.x;
         const wy = (my - sizeRef.current.h / 2) / cam.zoom + cam.y;
         cam.zoom = newZoom;
         cam.x = wx - (mx - sizeRef.current.w / 2) / newZoom;
         cam.y = wy - (my - sizeRef.current.h / 2) / newZoom;
-      } else {
-        cam.x += e.deltaX / cam.zoom;
-        cam.y += e.deltaY / cam.zoom;
       }
     };
 

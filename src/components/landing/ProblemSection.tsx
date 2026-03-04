@@ -53,7 +53,7 @@ const ProblemSection = () => (
         {problems.map((p) => (
           <div key={p.label} className="surface-card p-6 hover:shadow-lg transition-shadow duration-300">
             <p.icon className="h-5 w-5 text-accent mb-4" />
-            <p className="text-3xl font-bold tracking-tight mb-1 font-[Space_Grotesk]">{p.stat}</p>
+            <p className="text-3xl font-bold tracking-tight mb-1" style={{ fontFamily: "'Clash Display', 'Lexend', system-ui, sans-serif" }}>{p.stat}</p>
             <p className="text-sm font-semibold mb-2">{p.label}</p>
             <p className="text-sm text-muted-foreground leading-relaxed">{p.detail}</p>
           </div>

@@ -116,17 +116,17 @@
 @layer utilities {
   .heading-xl {
     @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05];
-    font-family: 'Lexend', system-ui, sans-serif;
+    font-family: 'Clash Display', 'Lexend', system-ui, sans-serif;
   }
 
   .heading-lg {
     @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1];
-    font-family: 'Lexend', system-ui, sans-serif;
+    font-family: 'Clash Display', 'Lexend', system-ui, sans-serif;
   }
 
   .heading-md {
     @apply text-2xl md:text-3xl font-semibold tracking-tight;
-    font-family: 'Lexend', system-ui, sans-serif;
+    font-family: 'Clash Display', 'Lexend', system-ui, sans-serif;
   }
 
   .body-lg {

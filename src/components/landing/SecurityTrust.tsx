@@ -24,7 +24,7 @@ const SecurityTrust = () => (
         {items.map((item) => (
           <div key={item.title} className="surface-card p-6 text-center hover:neon-border-teal transition-shadow duration-300">
             <item.icon className="h-6 w-6 text-teal mx-auto mb-4 drop-shadow-[0_0_8px_hsl(175_65%_45%/0.5)]" />
-            <h3 className="font-semibold mb-2 text-sm">{item.title}</h3>
+            <h3 className="font-semibold mb-2">{item.title}</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
           </div>
         ))}

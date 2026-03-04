@@ -46,7 +46,7 @@ const HowItWorks = () => (
         <div className="space-y-8">
           {steps.map((s) => (
             <div key={s.num} className="flex items-start gap-6">
-              <div className="relative z-10 shrink-0 w-12 h-12 rounded-full bg-card border border-accent/30 flex items-center justify-center text-sm font-bold font-[Space_Grotesk] text-accent neon-glow-accent">
+              <div className="relative z-10 shrink-0 w-12 h-12 rounded-full bg-card border border-accent/30 flex items-center justify-center text-sm font-bold text-accent neon-glow-accent" style={{ fontFamily: "'Clash Display', 'Lexend', system-ui, sans-serif" }}>
                 {s.num}
               </div>
               <div className="pt-2">
