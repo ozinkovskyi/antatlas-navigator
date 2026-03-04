@@ -14,11 +14,14 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/50">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/60 backdrop-blur-2xl border-b border-border/20">
       <div className="container-wide flex items-center justify-between h-16">
         <a href="#" className="flex items-center gap-2">
-          <span className="heading-md text-xl !tracking-tight">
-            Ant<span className="text-accent">Atlas</span>
+          <span
+            className="text-xl font-bold tracking-tight shimmer-text"
+            style={{ fontFamily: "'Clash Display', 'Lexend', system-ui, sans-serif" }}
+          >
+            Ant<span>Atlas</span>
           </span>
         </a>
 
@@ -28,7 +31,7 @@ const Navbar = () => {
             <a
               key={l.label}
               href={l.href}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              className="text-[13px] font-medium text-muted-foreground/80 hover:text-foreground transition-colors duration-200 uppercase tracking-[0.08em]"
             >
               {l.label}
             </a>
@@ -43,7 +46,7 @@ const Navbar = () => {
 
         {/* Mobile toggle */}
         <button
-          className="md:hidden p-2"
+          className="md:hidden p-2 text-muted-foreground"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -53,13 +56,13 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden bg-background border-b border-border px-6 pb-6 animate-fade-in">
+        <div className="md:hidden bg-background/90 backdrop-blur-2xl border-b border-border/20 px-6 pb-6 animate-fade-in">
           <div className="flex flex-col gap-4 pt-2">
             {links.map((l) => (
               <a
                 key={l.label}
                 href={l.href}
-                className="text-sm font-medium text-muted-foreground hover:text-foreground"
+                className="text-sm font-medium text-muted-foreground/80 hover:text-foreground uppercase tracking-[0.08em]"
                 onClick={() => setMobileOpen(false)}
               >
                 {l.label}
