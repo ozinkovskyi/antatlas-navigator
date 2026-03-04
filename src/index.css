@@ -211,4 +211,26 @@
   .neon-dot {
     box-shadow: 0 0 6px hsl(var(--neon-accent) / 0.6), 0 0 20px hsl(var(--neon-accent) / 0.3);
   }
+
+  /* Shimmer text animation — OpenClaw style */
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--foreground)) 0%,
+      hsl(var(--foreground)) 40%,
+      hsl(var(--accent)) 50%,
+      hsl(var(--foreground)) 60%,
+      hsl(var(--foreground)) 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { background-position: 100% center; }
+    50% { background-position: -100% center; }
+  }
 }
