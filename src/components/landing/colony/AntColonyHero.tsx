@@ -140,6 +140,7 @@ const AntColonyHero = () => {
 
   // Camera
   const camRef = useRef<Camera>({ x: 0, y: 0, zoom: 1 });
+  const camInitRef = useRef(false);
   const dragRef = useRef<{ dragging: boolean; lastX: number; lastY: number }>({ dragging: false, lastX: 0, lastY: 0 });
 
   // State
@@ -189,6 +190,18 @@ const AntColonyHero = () => {
   const trailNodeIds = useMemo(() => trailData ? new Set(trailData.path) : new Set<string>(), [trailData]);
 
   // ── Resize ──
+  const centerCamera = useCallback((w: number, h: number) => {
+    // Content spans x: 0.04..0.96, y: 0.03..0.92 in normalized coords
+    // World coords = normalized * canvas size
+    const contentCenterX = 0.5 * w;
+    const contentCenterY = 0.48 * h;
+    // Fit zoom: content spans ~0.92 of w and ~0.89 of h
+    const zoomX = w / (0.96 * w);
+    const zoomY = h / (0.92 * h);
+    const fitZoom = Math.min(zoomX, zoomY) * 0.88; // slight padding
+    camRef.current = { x: contentCenterX, y: contentCenterY, zoom: fitZoom };
+  }, []);
+
   const resize = useCallback(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
@@ -202,7 +215,11 @@ const AntColonyHero = () => {
     canvas.style.height = rect.height + "px";
     sizeRef.current = { w: rect.width, h: rect.height };
     setIsMobile(rect.width < MOBILE_BREAKPOINT);
-  }, []);
+    if (!camInitRef.current) {
+      centerCamera(rect.width, rect.height);
+      camInitRef.current = true;
+    }
+  }, [centerCamera]);
 
   // ── Spawn ant ──
   const spawnAnt = useCallback(() => {
@@ -756,7 +773,8 @@ const AntColonyHero = () => {
     camRef.current.zoom = Math.max(MIN_ZOOM, camRef.current.zoom / 1.3);
   };
   const resetView = () => {
-    camRef.current = { x: 0, y: 0, zoom: 1 };
+    const { w, h } = sizeRef.current;
+    centerCamera(w, h);
   };
 
   const LAYER_OPTIONS: { key: LayerType; label: string }[] = [
