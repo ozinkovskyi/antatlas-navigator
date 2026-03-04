@@ -6,6 +6,45 @@ const Hero = () => (
     <div className="container-wide">
       {/* OpenClaw-style centered hero */}
       <div className="max-w-3xl mx-auto text-center mb-14 md:mb-20">
+        {/* Ant icon — OpenClaw style */}
+        <div className="flex justify-center mb-8 animate-fade-in-up" style={{ animationDelay: "0s" }}>
+          <div className="relative w-[72px] h-[72px] md:w-[96px] md:h-[96px]">
+            <div className="absolute inset-0 rounded-full blur-2xl scale-[2] bg-accent/20" />
+            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="relative w-full h-full drop-shadow-[0_0_24px_hsl(16_85%_56%/0.5)]">
+              {/* Ant body */}
+              <ellipse cx="60" cy="88" rx="15" ry="13" fill="url(#ant-icon-grad)" />
+              <ellipse cx="60" cy="64" rx="11" ry="10" fill="url(#ant-icon-grad)" />
+              <ellipse cx="60" cy="44" rx="13" ry="12" fill="url(#ant-icon-grad)" />
+              {/* Legs */}
+              <path d="M49 60 Q34 52 24 46" stroke="hsl(16 85% 56%)" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M49 66 Q31 66 20 60" stroke="hsl(16 85% 56%)" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M49 74 Q34 80 26 88" stroke="hsl(16 85% 56%)" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M71 60 Q86 52 96 46" stroke="hsl(16 85% 56%)" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M71 66 Q89 66 100 60" stroke="hsl(16 85% 56%)" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M71 74 Q86 80 94 88" stroke="hsl(16 85% 56%)" strokeWidth="2.5" strokeLinecap="round" />
+              {/* Antennae */}
+              <path d="M52 36 Q40 18 30 10" stroke="hsl(16 85% 56%)" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M68 36 Q80 18 90 10" stroke="hsl(16 85% 56%)" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="30" cy="10" r="3.5" fill="hsl(16 85% 56%)" />
+              <circle cx="90" cy="10" r="3.5" fill="hsl(16 85% 56%)" />
+              {/* Eyes */}
+              <circle cx="52" cy="41" r="5" fill="hsl(222 30% 6%)" />
+              <circle cx="68" cy="41" r="5" fill="hsl(222 30% 6%)" />
+              <circle cx="53" cy="40" r="2" fill="hsl(175 65% 45%)" />
+              <circle cx="69" cy="40" r="2" fill="hsl(175 65% 45%)" />
+              {/* Mandibles */}
+              <path d="M53 54 Q48 60 44 58" stroke="hsl(16 85% 56%)" strokeWidth="2" strokeLinecap="round" />
+              <path d="M67 54 Q72 60 76 58" stroke="hsl(16 85% 56%)" strokeWidth="2" strokeLinecap="round" />
+              <defs>
+                <linearGradient id="ant-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="hsl(16 85% 60%)" />
+                  <stop offset="100%" stopColor="hsl(16 85% 40%)" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+
         {/* Brand name — large, dominant */}
         <h1
           className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-none mb-4 animate-fade-in-up"
