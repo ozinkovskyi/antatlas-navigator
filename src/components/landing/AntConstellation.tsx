@@ -1,0 +1,176 @@
+import { useEffect, useRef } from "react";
+
+/**
+ * Ant-shaped constellation rendered on a canvas.
+ * Stars connected by faint lines, with gentle twinkling.
+ */
+
+// Ant constellation points (normalized 0-1 coordinate space)
+const ANT_STARS: { x: number; y: number; r: number; bright?: boolean }[] = [
+  // Head
+  { x: 0.50, y: 0.12, r: 2.5, bright: true },
+  { x: 0.44, y: 0.16, r: 1.8 },
+  { x: 0.56, y: 0.16, r: 1.8 },
+  { x: 0.50, y: 0.20, r: 2.0 },
+  // Left antenna
+  { x: 0.38, y: 0.04, r: 2.2, bright: true },
+  { x: 0.43, y: 0.10, r: 1.5 },
+  // Right antenna
+  { x: 0.62, y: 0.04, r: 2.2, bright: true },
+  { x: 0.57, y: 0.10, r: 1.5 },
+  // Eyes
+  { x: 0.46, y: 0.14, r: 1.4 },
+  { x: 0.54, y: 0.14, r: 1.4 },
+  // Thorax
+  { x: 0.50, y: 0.30, r: 2.8, bright: true },
+  { x: 0.45, y: 0.27, r: 1.6 },
+  { x: 0.55, y: 0.27, r: 1.6 },
+  { x: 0.45, y: 0.33, r: 1.6 },
+  { x: 0.55, y: 0.33, r: 1.6 },
+  // Waist
+  { x: 0.50, y: 0.42, r: 1.8 },
+  // Abdomen
+  { x: 0.50, y: 0.55, r: 3.0, bright: true },
+  { x: 0.44, y: 0.50, r: 1.8 },
+  { x: 0.56, y: 0.50, r: 1.8 },
+  { x: 0.44, y: 0.60, r: 1.8 },
+  { x: 0.56, y: 0.60, r: 1.8 },
+  { x: 0.50, y: 0.65, r: 2.0 },
+  // Left legs
+  { x: 0.34, y: 0.24, r: 1.5 },
+  { x: 0.26, y: 0.20, r: 1.8, bright: true },
+  { x: 0.34, y: 0.32, r: 1.5 },
+  { x: 0.24, y: 0.34, r: 1.8, bright: true },
+  { x: 0.36, y: 0.40, r: 1.5 },
+  { x: 0.26, y: 0.46, r: 1.8, bright: true },
+  // Right legs
+  { x: 0.66, y: 0.24, r: 1.5 },
+  { x: 0.74, y: 0.20, r: 1.8, bright: true },
+  { x: 0.66, y: 0.32, r: 1.5 },
+  { x: 0.76, y: 0.34, r: 1.8, bright: true },
+  { x: 0.64, y: 0.40, r: 1.5 },
+  { x: 0.74, y: 0.46, r: 1.8, bright: true },
+];
+
+// Constellation lines (index pairs)
+const ANT_LINES: [number, number][] = [
+  // Left antenna
+  [4, 5], [5, 1],
+  // Right antenna
+  [6, 7], [7, 2],
+  // Head outline
+  [1, 0], [0, 2], [1, 3], [2, 3],
+  // Head to thorax
+  [3, 10],
+  // Thorax outline
+  [11, 10], [10, 12], [11, 13], [12, 14], [13, 10], [14, 10],
+  // Thorax to waist
+  [10, 15], [13, 15], [14, 15],
+  // Waist to abdomen
+  [15, 16],
+  // Abdomen outline
+  [17, 16], [16, 18], [17, 19], [18, 20], [19, 21], [20, 21], [19, 16], [20, 16],
+  // Left legs
+  [11, 22], [22, 23],
+  [13, 24], [24, 25],
+  [15, 26], [26, 27],
+  // Right legs
+  [12, 28], [28, 29],
+  [14, 30], [30, 31],
+  [15, 32], [32, 33],
+];
+
+const AntConstellation = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const resize = () => {
+      const rect = canvas.parentElement?.getBoundingClientRect();
+      if (rect) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+    };
+    resize();
+
+    const phases = ANT_STARS.map(() => Math.random() * Math.PI * 2);
+    const speeds = ANT_STARS.map(() => Math.random() * 0.4 + 0.15);
+
+    let frame: number;
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const w = canvas.width;
+      const h = canvas.height;
+      // Center the constellation
+      const scale = Math.min(w, h) * 0.85;
+      const ox = (w - scale) / 2;
+      const oy = (h - scale) / 2 + scale * 0.1;
+
+      const pts = ANT_STARS.map((s) => ({
+        x: ox + s.x * scale,
+        y: oy + s.y * scale,
+      }));
+
+      // Draw lines
+      for (const [a, b] of ANT_LINES) {
+        const twA = Math.sin(t * 0.001 * speeds[a] + phases[a]) * 0.25 + 0.75;
+        const twB = Math.sin(t * 0.001 * speeds[b] + phases[b]) * 0.25 + 0.75;
+        const alpha = Math.min(twA, twB) * 0.2;
+        ctx.beginPath();
+        ctx.moveTo(pts[a].x, pts[a].y);
+        ctx.lineTo(pts[b].x, pts[b].y);
+        ctx.strokeStyle = `hsla(16, 85%, 56%, ${alpha})`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+
+      // Draw stars
+      ANT_STARS.forEach((s, i) => {
+        const twinkle = Math.sin(t * 0.001 * speeds[i] + phases[i]) * 0.3 + 0.7;
+        const baseAlpha = s.bright ? 0.9 : 0.55;
+        const alpha = baseAlpha * twinkle;
+        const r = s.r * (s.bright ? 1.1 : 0.9);
+
+        // Glow
+        const grad = ctx.createRadialGradient(pts[i].x, pts[i].y, 0, pts[i].x, pts[i].y, r * 4);
+        grad.addColorStop(0, `hsla(16, 85%, 65%, ${alpha * 0.5})`);
+        grad.addColorStop(1, `hsla(16, 85%, 56%, 0)`);
+        ctx.beginPath();
+        ctx.arc(pts[i].x, pts[i].y, r * 4, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Core
+        ctx.beginPath();
+        ctx.arc(pts[i].x, pts[i].y, r, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(16, 85%, 75%, ${alpha})`;
+        ctx.fill();
+      });
+
+      frame = requestAnimationFrame(draw);
+    };
+    frame = requestAnimationFrame(draw);
+
+    window.addEventListener("resize", resize);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none absolute inset-0 z-0 opacity-60"
+      aria-hidden="true"
+    />
+  );
+};
+
+export default AntConstellation;
