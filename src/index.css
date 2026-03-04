@@ -120,7 +120,7 @@
 
   .heading-lg {
     @apply text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1];
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Lexend', system-ui, sans-serif;
   }
 
   .heading-md {
