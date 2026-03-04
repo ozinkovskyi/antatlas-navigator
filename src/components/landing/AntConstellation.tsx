@@ -100,6 +100,9 @@ const AntConstellation = () => {
 
     const phases = ANT_STARS.map(() => Math.random() * Math.PI * 2);
     const speeds = ANT_STARS.map(() => Math.random() * 0.4 + 0.15);
+    // Secondary slow pulse phases for bright nodes
+    const pulsePhases = ANT_STARS.map(() => Math.random() * Math.PI * 2);
+    const pulseSpeeds = ANT_STARS.map(() => Math.random() * 0.15 + 0.05);
 
     let frame: number;
     const draw = (t: number) => {
@@ -107,22 +110,18 @@ const AntConstellation = () => {
 
       const w = canvas.width;
       const h = canvas.height;
-      // Center the constellation
       const scale = Math.min(w, h) * 1.8;
       const cx = w * 0.62;
       const cy = h / 2 + scale * 0.02;
 
-      // Apply rotation (~25°) and slight perspective skew
-      const angle = -0.42; // radians (~24°)
+      const angle = -0.42;
       const cosA = Math.cos(angle);
       const sinA = Math.sin(angle);
-      const skewY = 0.92; // vertical compression for "tilted in sky" look
+      const skewY = 0.92;
 
       const pts = ANT_STARS.map((s) => {
-        // Local coords centered on constellation
         const lx = (s.x - 0.5) * scale;
         const ly = (s.y - 0.35) * scale * skewY;
-        // Rotate
         return {
           x: cx + lx * cosA - ly * sinA,
           y: cy + lx * sinA + ly * cosA,
@@ -149,20 +148,73 @@ const AntConstellation = () => {
         const alpha = baseAlpha * twinkle;
         const r = s.r * (s.bright ? 1.1 : 0.9);
 
-        // Glow
-        const grad = ctx.createRadialGradient(pts[i].x, pts[i].y, 0, pts[i].x, pts[i].y, r * 4);
-        grad.addColorStop(0, `hsla(16, 85%, 65%, ${alpha * 0.5})`);
-        grad.addColorStop(1, `hsla(16, 85%, 56%, 0)`);
-        ctx.beginPath();
-        ctx.arc(pts[i].x, pts[i].y, r * 4, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
+        if (s.bright) {
+          // Slow deep pulse for bright nodes — star breathing
+          const pulse = Math.sin(t * 0.001 * pulseSpeeds[i] + pulsePhases[i]);
+          const pulseScale = 1 + pulse * 0.35; // 0.65 – 1.35
+          const pulseAlpha = alpha * (0.7 + pulse * 0.3);
 
-        // Core
-        ctx.beginPath();
-        ctx.arc(pts[i].x, pts[i].y, r, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(16, 85%, 75%, ${alpha})`;
-        ctx.fill();
+          // Large outer halo
+          const haloR = r * 8 * pulseScale;
+          const halo = ctx.createRadialGradient(pts[i].x, pts[i].y, 0, pts[i].x, pts[i].y, haloR);
+          halo.addColorStop(0, `hsla(16, 85%, 65%, ${pulseAlpha * 0.3})`);
+          halo.addColorStop(0.4, `hsla(16, 85%, 56%, ${pulseAlpha * 0.1})`);
+          halo.addColorStop(1, `hsla(16, 85%, 56%, 0)`);
+          ctx.beginPath();
+          ctx.arc(pts[i].x, pts[i].y, haloR, 0, Math.PI * 2);
+          ctx.fillStyle = halo;
+          ctx.fill();
+
+          // Cross flare (star rays)
+          const flareLen = r * 6 * pulseScale;
+          const flareAlpha = pulseAlpha * 0.4;
+          ctx.save();
+          ctx.globalAlpha = flareAlpha;
+          ctx.strokeStyle = `hsla(16, 85%, 75%, 1)`;
+          ctx.lineWidth = 1;
+          // Horizontal ray
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x - flareLen, pts[i].y);
+          ctx.lineTo(pts[i].x + flareLen, pts[i].y);
+          ctx.stroke();
+          // Vertical ray
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x, pts[i].y - flareLen);
+          ctx.lineTo(pts[i].x, pts[i].y + flareLen);
+          ctx.stroke();
+          ctx.restore();
+
+          // Inner glow
+          const grad = ctx.createRadialGradient(pts[i].x, pts[i].y, 0, pts[i].x, pts[i].y, r * 4);
+          grad.addColorStop(0, `hsla(16, 85%, 80%, ${pulseAlpha * 0.7})`);
+          grad.addColorStop(0.5, `hsla(16, 85%, 65%, ${pulseAlpha * 0.3})`);
+          grad.addColorStop(1, `hsla(16, 85%, 56%, 0)`);
+          ctx.beginPath();
+          ctx.arc(pts[i].x, pts[i].y, r * 4, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Bright core
+          ctx.beginPath();
+          ctx.arc(pts[i].x, pts[i].y, r * 1.1, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(16, 80%, 85%, ${pulseAlpha})`;
+          ctx.fill();
+        } else {
+          // Regular small star glow
+          const grad = ctx.createRadialGradient(pts[i].x, pts[i].y, 0, pts[i].x, pts[i].y, r * 4);
+          grad.addColorStop(0, `hsla(16, 85%, 65%, ${alpha * 0.5})`);
+          grad.addColorStop(1, `hsla(16, 85%, 56%, 0)`);
+          ctx.beginPath();
+          ctx.arc(pts[i].x, pts[i].y, r * 4, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Core
+          ctx.beginPath();
+          ctx.arc(pts[i].x, pts[i].y, r, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(16, 85%, 75%, ${alpha})`;
+          ctx.fill();
+        }
       });
 
       frame = requestAnimationFrame(draw);
