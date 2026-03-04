@@ -74,17 +74,17 @@ const Hero = () => (
         </div>
 
         {/* Brand name — shimmer effect like OpenClaw */}
-        <h1
+        <h3
           className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-none mb-6 animate-fade-in-up shimmer-text"
           style={{ fontFamily: "'Clash Display', 'Lexend', system-ui, sans-serif", animationDelay: "0.05s" }}
         >
           Ant<span className="text-accent">Atlas</span>
-        </h1>
+        </h3>
 
         {/* Uppercase accent tagline — OpenClaw style */}
         <p
-          className="text-sm md:text-base font-bold uppercase tracking-[0.2em] text-accent mb-6 animate-fade-in-up"
-          style={{ animationDelay: "0.15s" }}
+          className="text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-accent mb-6 animate-fade-in-up"
+          style={{ fontFamily: "'Clash Display', 'Lexend', system-ui, sans-serif", animationDelay: "0.15s" }}
         >
           The map your codebase deserves.
         </p>
