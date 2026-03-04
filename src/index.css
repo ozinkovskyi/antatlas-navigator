@@ -125,7 +125,7 @@
 
   .heading-md {
     @apply text-2xl md:text-3xl font-semibold tracking-tight;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Lexend', system-ui, sans-serif;
   }
 
   .body-lg {
