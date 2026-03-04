@@ -46,7 +46,7 @@ const Hero = () => (
         </div>
 
         {/* Brand name — large, dominant */}
-        <h1
+        <h2
           className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-none mb-4 animate-fade-in-up"
           style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", animationDelay: "0.05s" }}
         >
