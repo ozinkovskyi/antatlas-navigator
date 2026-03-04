@@ -2,14 +2,19 @@ import { Button } from "@/components/ui/button";
 import AntColonyHero from "./colony/AntColonyHero";
 
 const Hero = () => (
-  <section className="pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
-    <div className="container-wide">
+  <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
+    {/* Ambient side glows — OpenClaw style */}
+    <div className="pointer-events-none absolute inset-0">
+      <div className="absolute -left-32 top-16 w-[420px] h-[420px] rounded-full bg-accent/[0.07] blur-[120px]" />
+      <div className="absolute -right-32 top-24 w-[360px] h-[360px] rounded-full bg-[hsl(175_65%_45%/0.05)] blur-[120px]" />
+    </div>
+    <div className="container-wide relative z-10">
       {/* OpenClaw-style centered hero */}
       <div className="max-w-3xl mx-auto text-center mb-14 md:mb-20">
         {/* Ant icon — OpenClaw style */}
         <div className="flex justify-center mb-8 animate-fade-in-up" style={{ animationDelay: "0s" }}>
           <div className="relative w-[72px] h-[72px] md:w-[96px] md:h-[96px] animate-ant-float">
-            <div className="absolute inset-0 rounded-full blur-xl scale-150 bg-accent/10" />
+            <div className="absolute inset-0 rounded-full blur-lg scale-125 bg-accent/[0.06]" />
             <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="relative w-full h-full drop-shadow-[0_0_24px_hsl(16_85%_56%/0.5)]">
               {/* Ant body */}
               <ellipse cx="60" cy="88" rx="15" ry="13" fill="url(#ant-icon-grad)" />
