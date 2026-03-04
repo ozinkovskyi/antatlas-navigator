@@ -65,29 +65,29 @@ const Hero = () => (
           </div>
         </div>
 
-        {/* Brand name — large, dominant */}
-        <h2
-          className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-none mb-4 animate-fade-in-up"
+        {/* Brand name */}
+        <h1
+          className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-none mb-6 animate-fade-in-up"
           style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", animationDelay: "0.05s" }}
         >
           Ant<span className="text-accent">Atlas</span>
-        </h2>
+        </h1>
 
-        {/* Accent tagline */}
-        <p
-          className="text-sm md:text-base font-semibold uppercase tracking-[0.25em] text-accent mb-8 animate-fade-in-up"
+        {/* Value proposition headline */}
+        <h2
+          className="heading-md text-foreground/90 max-w-2xl mx-auto mb-4 animate-fade-in-up"
           style={{ animationDelay: "0.15s" }}
         >
-          Google Maps for your software systems.
-        </p>
+          Google Maps for your software systems
+        </h2>
 
-        {/* Description */}
+        {/* Supporting description */}
         <p
-          className="body-lg text-muted-foreground max-w-xl mx-auto mb-10 animate-fade-in-up"
+          className="text-base md:text-lg text-muted-foreground max-w-lg mx-auto mb-10 leading-relaxed animate-fade-in-up"
           style={{ animationDelay: "0.25s" }}
         >
           A living, auto-updated map of your architecture and feature flows.
-          Synced to Confluence daily. No more stale docs or guesswork.
+          Synced to Confluence daily — no more stale docs or guesswork.
         </p>
 
         {/* CTA */}
@@ -98,7 +98,7 @@ const Hero = () => (
           <Button variant="hero-primary" asChild>
             <a href="#pilot">Request Demo</a>
           </Button>
-          <p className="text-xs text-text-tertiary mt-4">
+          <p className="text-xs text-muted-foreground/60 mt-3 tracking-wide">
             Free 2-week pilot · No credit card · Read-only access
           </p>
         </div>
