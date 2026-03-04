@@ -1,8 +1,11 @@
 import { Button } from "@/components/ui/button";
 import AntColonyHero from "./colony/AntColonyHero";
+import AntConstellation from "./AntConstellation";
 
 const Hero = () => (
   <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
+    {/* Ant constellation background */}
+    <AntConstellation />
     {/* Ambient side glows — OpenClaw style */}
     <div className="pointer-events-none absolute inset-0">
       <div className="absolute -left-32 top-16 w-[420px] h-[420px] rounded-full bg-accent/[0.07] blur-[120px]" />
