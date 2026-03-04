@@ -2,45 +2,50 @@ import { Button } from "@/components/ui/button";
 import AntColonyHero from "./colony/AntColonyHero";
 
 const Hero = () => (
-  <section className="pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+  <section className="pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
     <div className="container-wide">
-      <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary text-muted-foreground text-xs font-medium mb-6 animate-fade-in neon-border-accent border">
-          <span className="w-1.5 h-1.5 rounded-full bg-accent neon-dot" />
-          Now accepting pilot applications
-        </div>
-
-        <h1 className="heading-xl mb-6 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
-          Google Maps for your{" "}
-          <span className="text-accent neon-text-accent">software systems</span>
+      {/* OpenClaw-style centered hero */}
+      <div className="max-w-3xl mx-auto text-center mb-14 md:mb-20">
+        {/* Brand name — large, dominant */}
+        <h1
+          className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-none mb-4 animate-fade-in-up"
+          style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", animationDelay: "0.05s" }}
+        >
+          Ant<span className="text-accent">Atlas</span>
         </h1>
 
+        {/* Accent tagline */}
         <p
-          className="body-lg text-muted-foreground max-w-2xl mx-auto mb-10 animate-fade-in-up"
-          style={{ animationDelay: "0.2s" }}
+          className="text-sm md:text-base font-semibold uppercase tracking-[0.25em] text-accent mb-8 animate-fade-in-up"
+          style={{ animationDelay: "0.15s" }}
+        >
+          Google Maps for your software systems.
+        </p>
+
+        {/* Description */}
+        <p
+          className="body-lg text-muted-foreground max-w-xl mx-auto mb-10 animate-fade-in-up"
+          style={{ animationDelay: "0.25s" }}
         >
           A living, auto-updated map of your architecture and feature flows.
           Synced to Confluence daily. No more stale docs or guesswork.
         </p>
 
+        {/* CTA */}
         <div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up"
-          style={{ animationDelay: "0.3s" }}
+          className="animate-fade-in-up"
+          style={{ animationDelay: "0.35s" }}
         >
           <Button variant="hero-primary" asChild>
             <a href="#pilot">Request Demo</a>
           </Button>
+          <p className="text-xs text-text-tertiary mt-4">
+            Free 2-week pilot · No credit card · Read-only access
+          </p>
         </div>
-
-        <p
-          className="text-xs text-text-tertiary mt-4 animate-fade-in-up"
-          style={{ animationDelay: "0.4s" }}
-        >
-          Free 2-week pilot · No credit card · Read-only access
-        </p>
       </div>
 
-      {/* Hero visual */}
+      {/* Interactive map */}
       <div
         className="relative max-w-5xl mx-auto animate-fade-in-up"
         style={{ animationDelay: "0.5s" }}
