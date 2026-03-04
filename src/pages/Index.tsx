@@ -1,5 +1,6 @@
 import Navbar from "@/components/landing/Navbar";
 import Hero from "@/components/landing/Hero";
+import StarsBackground from "@/components/landing/StarsBackground";
 import VideoDemo from "@/components/landing/VideoDemo";
 import SocialProof from "@/components/landing/SocialProof";
 import ProblemSection from "@/components/landing/ProblemSection";
@@ -18,7 +19,9 @@ const Index = () => {
   }
 
   return (
-  <div className="min-h-screen bg-background">
+  <div className="min-h-screen bg-background relative">
+    <StarsBackground />
+    <div className="relative z-10">
     <Navbar />
     <Hero />
     <VideoDemo />
@@ -31,6 +34,7 @@ const Index = () => {
     <PilotOffer />
     <FAQ />
     <FooterCTA />
+    </div>
   </div>
   );
 };
