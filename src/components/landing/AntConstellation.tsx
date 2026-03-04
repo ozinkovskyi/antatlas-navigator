@@ -99,10 +99,14 @@ const AntConstellation = () => {
     resize();
 
     const phases = ANT_STARS.map(() => Math.random() * Math.PI * 2);
-    const speeds = ANT_STARS.map(() => Math.random() * 0.4 + 0.15);
-    // Secondary slow pulse phases for bright nodes
+    const speeds = ANT_STARS.map(() => Math.random() * 0.6 + 0.2);
+    const phases2 = ANT_STARS.map(() => Math.random() * Math.PI * 2);
+    const speeds2 = ANT_STARS.map(() => Math.random() * 1.2 + 0.4);
+    const phases3 = ANT_STARS.map(() => Math.random() * Math.PI * 2);
+    const speeds3 = ANT_STARS.map(() => Math.random() * 2.5 + 0.8);
+    // Slow breathing for bright nodes
     const pulsePhases = ANT_STARS.map(() => Math.random() * Math.PI * 2);
-    const pulseSpeeds = ANT_STARS.map(() => Math.random() * 0.15 + 0.05);
+    const pulseSpeeds = ANT_STARS.map(() => Math.random() * 0.12 + 0.04);
 
     let frame: number;
     const draw = (t: number) => {
@@ -141,63 +145,72 @@ const AntConstellation = () => {
         ctx.stroke();
       }
 
-      // Draw stars
+      // Draw stars with realistic multi-frequency twinkling
       ANT_STARS.forEach((s, i) => {
-        const twinkle = Math.sin(t * 0.001 * speeds[i] + phases[i]) * 0.3 + 0.7;
-        const baseAlpha = s.bright ? 0.9 : 0.55;
+        const tt = t * 0.001;
+        // Layer 3 sine waves for irregular, star-like flicker
+        const wave1 = Math.sin(tt * speeds[i] + phases[i]);
+        const wave2 = Math.sin(tt * speeds2[i] + phases2[i]) * 0.5;
+        const wave3 = Math.sin(tt * speeds3[i] + phases3[i]) * 0.25;
+        const flicker = (wave1 + wave2 + wave3) / 1.75; // -1..1 normalized
+        const twinkle = flicker * 0.4 + 0.6; // 0.2..1.0
+
+        const baseAlpha = s.bright ? 0.95 : 0.5;
         const alpha = baseAlpha * twinkle;
         const r = s.r * (s.bright ? 1.1 : 0.9);
 
         if (s.bright) {
-          // Slow deep pulse for bright nodes — star breathing
-          const pulse = Math.sin(t * 0.001 * pulseSpeeds[i] + pulsePhases[i]);
-          const pulseScale = 1 + pulse * 0.35; // 0.65 – 1.35
-          const pulseAlpha = alpha * (0.7 + pulse * 0.3);
+          // Deep slow breathing
+          const breath = Math.sin(tt * pulseSpeeds[i] + pulsePhases[i]);
+          const breathScale = 1 + breath * 0.4;
+          const breathAlpha = alpha * (0.65 + breath * 0.35);
 
-          // Large outer halo
-          const haloR = r * 8 * pulseScale;
+          // Large soft halo
+          const haloR = r * 10 * breathScale;
           const halo = ctx.createRadialGradient(pts[i].x, pts[i].y, 0, pts[i].x, pts[i].y, haloR);
-          halo.addColorStop(0, `hsla(16, 85%, 65%, ${pulseAlpha * 0.3})`);
-          halo.addColorStop(0.4, `hsla(16, 85%, 56%, ${pulseAlpha * 0.1})`);
+          halo.addColorStop(0, `hsla(16, 85%, 70%, ${breathAlpha * 0.25})`);
+          halo.addColorStop(0.3, `hsla(16, 85%, 56%, ${breathAlpha * 0.08})`);
           halo.addColorStop(1, `hsla(16, 85%, 56%, 0)`);
           ctx.beginPath();
           ctx.arc(pts[i].x, pts[i].y, haloR, 0, Math.PI * 2);
           ctx.fillStyle = halo;
           ctx.fill();
 
-          // Cross flare (star rays)
-          const flareLen = r * 6 * pulseScale;
-          const flareAlpha = pulseAlpha * 0.4;
+          // 4-point star diffraction spikes
+          const spikeLen = r * 7 * breathScale;
           ctx.save();
-          ctx.globalAlpha = flareAlpha;
-          ctx.strokeStyle = `hsla(16, 85%, 75%, 1)`;
-          ctx.lineWidth = 1;
-          // Horizontal ray
-          ctx.beginPath();
-          ctx.moveTo(pts[i].x - flareLen, pts[i].y);
-          ctx.lineTo(pts[i].x + flareLen, pts[i].y);
-          ctx.stroke();
-          // Vertical ray
-          ctx.beginPath();
-          ctx.moveTo(pts[i].x, pts[i].y - flareLen);
-          ctx.lineTo(pts[i].x, pts[i].y + flareLen);
-          ctx.stroke();
+          ctx.globalAlpha = breathAlpha * 0.35;
+          ctx.lineWidth = 0.8;
+          // Draw tapered spikes using gradients
+          for (let a = 0; a < 4; a++) {
+            const ang = (a * Math.PI) / 2 + 0.4; // slightly rotated
+            const ex = pts[i].x + Math.cos(ang) * spikeLen;
+            const ey = pts[i].y + Math.sin(ang) * spikeLen;
+            const spikeGrad = ctx.createLinearGradient(pts[i].x, pts[i].y, ex, ey);
+            spikeGrad.addColorStop(0, `hsla(16, 80%, 80%, 1)`);
+            spikeGrad.addColorStop(1, `hsla(16, 85%, 56%, 0)`);
+            ctx.beginPath();
+            ctx.moveTo(pts[i].x, pts[i].y);
+            ctx.lineTo(ex, ey);
+            ctx.strokeStyle = spikeGrad;
+            ctx.stroke();
+          }
           ctx.restore();
 
           // Inner glow
           const grad = ctx.createRadialGradient(pts[i].x, pts[i].y, 0, pts[i].x, pts[i].y, r * 4);
-          grad.addColorStop(0, `hsla(16, 85%, 80%, ${pulseAlpha * 0.7})`);
-          grad.addColorStop(0.5, `hsla(16, 85%, 65%, ${pulseAlpha * 0.3})`);
+          grad.addColorStop(0, `hsla(20, 80%, 90%, ${breathAlpha * 0.8})`);
+          grad.addColorStop(0.4, `hsla(16, 85%, 65%, ${breathAlpha * 0.3})`);
           grad.addColorStop(1, `hsla(16, 85%, 56%, 0)`);
           ctx.beginPath();
           ctx.arc(pts[i].x, pts[i].y, r * 4, 0, Math.PI * 2);
           ctx.fillStyle = grad;
           ctx.fill();
 
-          // Bright core
+          // White-hot core
           ctx.beginPath();
-          ctx.arc(pts[i].x, pts[i].y, r * 1.1, 0, Math.PI * 2);
-          ctx.fillStyle = `hsla(16, 80%, 85%, ${pulseAlpha})`;
+          ctx.arc(pts[i].x, pts[i].y, r * 1.0, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(20, 60%, 92%, ${breathAlpha})`;
           ctx.fill();
         } else {
           // Regular small star glow
