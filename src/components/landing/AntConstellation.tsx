@@ -108,14 +108,26 @@ const AntConstellation = () => {
       const w = canvas.width;
       const h = canvas.height;
       // Center the constellation
-      const scale = Math.min(w, h) * 0.85;
-      const ox = (w - scale) / 2;
-      const oy = (h - scale) / 2 + scale * 0.1;
+      const scale = Math.min(w, h) * 0.7;
+      const cx = w / 2;
+      const cy = h / 2 + scale * 0.05;
 
-      const pts = ANT_STARS.map((s) => ({
-        x: ox + s.x * scale,
-        y: oy + s.y * scale,
-      }));
+      // Apply rotation (~25°) and slight perspective skew
+      const angle = -0.42; // radians (~24°)
+      const cosA = Math.cos(angle);
+      const sinA = Math.sin(angle);
+      const skewY = 0.92; // vertical compression for "tilted in sky" look
+
+      const pts = ANT_STARS.map((s) => {
+        // Local coords centered on constellation
+        const lx = (s.x - 0.5) * scale;
+        const ly = (s.y - 0.35) * scale * skewY;
+        // Rotate
+        return {
+          x: cx + lx * cosA - ly * sinA,
+          y: cy + lx * sinA + ly * cosA,
+        };
+      });
 
       // Draw lines
       for (const [a, b] of ANT_LINES) {
