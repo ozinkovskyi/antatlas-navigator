@@ -128,7 +128,7 @@ const Hero = () => (
 
         {/* Brand name — shimmer effect like OpenClaw */}
         <h2
-          className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-none mb-6 animate-fade-in-up shimmer-text"
+          className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-none mb-6 animate-fade-in-up shimmer-text"
           style={{ fontFamily: "'Clash Display', 'Lexend', system-ui, sans-serif", animationDelay: "0.05s" }}
         >
           Ant<span className="text-accent">Atlas</span>
