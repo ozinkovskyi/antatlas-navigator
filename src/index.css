@@ -115,7 +115,7 @@
 @layer utilities {
   .heading-xl {
     @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05];
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Lexend', system-ui, sans-serif;
   }
 
   .heading-lg {
