@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback, useState, useMemo } from "react";
-import { ZoomIn, ZoomOut, Layers, Route, RotateCcw } from "lucide-react";
+import { ZoomIn, ZoomOut, Layers, Route, RotateCcw, X } from "lucide-react";
 import type { Camera, Ant, PheromoneSegment, TooltipState, LayerType, ColonyNode, ColonyConnection } from "./types";
 import { NODES, CONNECTIONS, FEATURE_TRAILS } from "./data";
 
@@ -154,6 +154,12 @@ const AntColonyHero = () => {
   const [showLayerMenu, setShowLayerMenu] = useState(false);
   const [showTrailMenu, setShowTrailMenu] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [selectedNode, setSelectedNode] = useState<ColonyNode | null>(null);
+
+  // Get trails for a node
+  const getNodeTrails = useCallback((nodeId: string) => {
+    return FEATURE_TRAILS.filter(t => t.path.includes(nodeId));
+  }, []);
 
   // Filtered data
   const visibleNodes = useMemo(() => NODES.filter(n => n.layers.includes(activeLayer)), [activeLayer]);
@@ -547,13 +553,25 @@ const AntColonyHero = () => {
     window.addEventListener("resize", resize);
 
     // Mouse move
+    let mouseDown = false;
+    let dragStartX = 0, dragStartY = 0;
+    let isDragging = false;
+
     const onMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
 
+      // Detect drag start
+      if (mouseDown && !isDragging) {
+        if (Math.abs(e.clientX - dragStartX) > 3 || Math.abs(e.clientY - dragStartY) > 3) {
+          isDragging = true;
+          dragRef.current = { dragging: true, lastX: e.clientX, lastY: e.clientY };
+        }
+      }
+
       // Drag
-      if (dragRef.current.dragging) {
+      if (isDragging) {
         const dx = e.clientX - dragRef.current.lastX;
         const dy = e.clientY - dragRef.current.lastY;
         camRef.current.x -= dx / camRef.current.zoom;
@@ -569,14 +587,16 @@ const AntColonyHero = () => {
         hoveredNodeRef.current = hit.id;
         hoveredConnRef.current = null;
         canvas.style.cursor = "pointer";
+        const trails = getNodeTrails(hit.id);
+        const trailNames = trails.length > 0 ? `\n🔗 ${trails.map(t => t.name).join(", ")}` : "";
         setTooltip({
           visible: true,
           x: mx,
           y: my - 16,
           text: hit.node.label,
           subtext: hit.node.description
-            ? `${hit.node.kind} · ${hit.node.owner ?? ""}\n${hit.node.description}`
-            : `${hit.node.kind} · ${hit.node.owner ?? ""}`,
+            ? `${hit.node.kind} · ${hit.node.owner ?? ""}${trailNames}\n${hit.node.description}`
+            : `${hit.node.kind} · ${hit.node.owner ?? ""}${trailNames}`,
         });
       } else if (hit?.type === "connection") {
         hoveredConnRef.current = hit.id;
@@ -597,10 +617,30 @@ const AntColonyHero = () => {
       }
     };
 
-    const onDown = (e: MouseEvent) => {
-      dragRef.current = { dragging: true, lastX: e.clientX, lastY: e.clientY };
+    const onClick = (e: MouseEvent) => {
+      if (isDragging) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const hit = hitTest(mx, my);
+      if (hit?.type === "node") {
+        setSelectedNode(hit.node);
+      } else {
+        setSelectedNode(null);
+      }
     };
-    const onUp = () => { dragRef.current.dragging = false; };
+
+    const onDown = (e: MouseEvent) => {
+      mouseDown = true;
+      isDragging = false;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+    };
+    const onUp = () => {
+      mouseDown = false;
+      isDragging = false;
+      dragRef.current.dragging = false;
+    };
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
@@ -671,6 +711,7 @@ const AntColonyHero = () => {
     canvas.addEventListener("mousemove", onMove);
     canvas.addEventListener("mousedown", onDown);
     canvas.addEventListener("mouseup", onUp);
+    canvas.addEventListener("click", onClick);
     canvas.addEventListener("mouseleave", onLeave);
     canvas.addEventListener("wheel", onWheel, { passive: false });
     canvas.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -698,13 +739,14 @@ const AntColonyHero = () => {
       canvas.removeEventListener("mousemove", onMove);
       canvas.removeEventListener("mousedown", onDown);
       canvas.removeEventListener("mouseup", onUp);
+      canvas.removeEventListener("click", onClick);
       canvas.removeEventListener("mouseleave", onLeave);
       canvas.removeEventListener("wheel", onWheel);
       canvas.removeEventListener("touchstart", onTouchStart);
       canvas.removeEventListener("touchmove", onTouchMove);
       canvas.removeEventListener("touchend", onTouchEnd);
     };
-  }, [resize, draw, hitTest, spawnAnt]);
+  }, [resize, draw, hitTest, spawnAnt, getNodeTrails]);
 
   // ── Zoom controls ──
   const zoomIn = () => {
@@ -738,6 +780,102 @@ const AntColonyHero = () => {
           {tooltip.subtext && tooltip.subtext.split("\n").map((line, i) => (
             <p key={i} className={`text-[10px] text-muted-foreground mt-0.5 ${i === 0 ? "whitespace-nowrap" : "whitespace-normal leading-tight opacity-80"}`}>{line}</p>
           ))}
+        </div>
+      )}
+
+      {/* Node detail panel */}
+      {selectedNode && (
+        <div className="absolute top-3 left-3 z-40 w-72 max-h-[85%] overflow-y-auto rounded-xl border border-border bg-card/95 backdrop-blur-md shadow-2xl animate-in slide-in-from-left-2 fade-in-0 duration-200">
+          <div className="sticky top-0 bg-card/95 backdrop-blur-md px-4 py-3 border-b border-border flex items-center justify-between">
+            <div>
+              <h3 className="text-sm font-bold text-foreground">{selectedNode.label}</h3>
+              <p className="text-[10px] text-muted-foreground mt-0.5">
+                {selectedNode.kind} · {selectedNode.owner}
+              </p>
+            </div>
+            <button
+              onClick={() => setSelectedNode(null)}
+              className="w-6 h-6 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {selectedNode.description && (
+            <div className="px-4 py-3 border-b border-border/50">
+              <p className="text-[11px] text-muted-foreground leading-relaxed">{selectedNode.description}</p>
+            </div>
+          )}
+
+          {/* Connections */}
+          {(() => {
+            const inbound = CONNECTIONS.filter(c => c.to === selectedNode.id);
+            const outbound = CONNECTIONS.filter(c => c.from === selectedNode.id);
+            return (inbound.length > 0 || outbound.length > 0) ? (
+              <div className="px-4 py-3 border-b border-border/50">
+                <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider mb-2">Connections</p>
+                {outbound.length > 0 && (
+                  <div className="mb-2">
+                    <p className="text-[10px] text-muted-foreground mb-1">Outbound ({outbound.length})</p>
+                    {outbound.map(c => {
+                      const target = NODES.find(n => n.id === c.to);
+                      return (
+                        <div key={c.id} className="flex items-center gap-1.5 py-0.5">
+                          <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{
+                            background: c.kind === "api" ? PAL.accent : c.kind === "event" ? PAL.teal : PAL.blue
+                          }} />
+                          <span className="text-[10px] text-foreground/80 truncate">{c.label}</span>
+                          <span className="text-[9px] text-muted-foreground ml-auto shrink-0">→ {target?.label}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+                {inbound.length > 0 && (
+                  <div>
+                    <p className="text-[10px] text-muted-foreground mb-1">Inbound ({inbound.length})</p>
+                    {inbound.map(c => {
+                      const source = NODES.find(n => n.id === c.from);
+                      return (
+                        <div key={c.id} className="flex items-center gap-1.5 py-0.5">
+                          <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{
+                            background: c.kind === "api" ? PAL.accent : c.kind === "event" ? PAL.teal : PAL.blue
+                          }} />
+                          <span className="text-[10px] text-foreground/80 truncate">{c.label}</span>
+                          <span className="text-[9px] text-muted-foreground ml-auto shrink-0">← {source?.label}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : null;
+          })()}
+
+          {/* Feature Trails */}
+          {(() => {
+            const trails = getNodeTrails(selectedNode.id);
+            return trails.length > 0 ? (
+              <div className="px-4 py-3">
+                <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider mb-2">Feature Trails</p>
+                {trails.map(trail => (
+                  <button
+                    key={trail.id}
+                    onClick={() => { setActiveTrail(trail.id === activeTrail ? null : trail.id); }}
+                    className={`w-full text-left flex items-center gap-2 py-1.5 px-2 rounded-md text-[11px] transition-colors mb-1 ${
+                      activeTrail === trail.id
+                        ? "bg-accent/10 text-accent font-semibold"
+                        : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                    }`}
+                  >
+                    <span className="w-2 h-2 rounded-full shrink-0" style={{ background: trail.color }} />
+                    <span>{trail.name}</span>
+                    <span className="text-[9px] ml-auto opacity-60">{trail.path.length} nodes</span>
+                  </button>
+                ))}
+              </div>
+            ) : null;
+          })()}
         </div>
       )}
 
