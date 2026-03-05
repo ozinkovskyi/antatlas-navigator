@@ -93,8 +93,8 @@ export default {
           "50%": { transform: "translateY(-10px)" },
         },
         "scroll-bounce": {
-          "0%, 100%": { transform: "translateY(0)", opacity: "1" },
-          "50%": { transform: "translateY(4px)", opacity: "0.5" },
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(2px)" },
         },
       },
       animation: {
@@ -103,7 +103,7 @@ export default {
         "fade-in-up": "fade-in-up 0.6s ease-out forwards",
         "fade-in": "fade-in 0.5s ease-out forwards",
         "ant-float": "ant-float 3s ease-in-out infinite",
-        "scroll-bounce": "scroll-bounce 2s ease-in-out infinite",
+        "scroll-bounce": "scroll-bounce 16s cubic-bezier(0.45,0,0.55,1) infinite",
       },
     },
   },

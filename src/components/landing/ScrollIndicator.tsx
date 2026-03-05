@@ -2,7 +2,12 @@ import { ChevronDown } from "lucide-react";
 
 const ScrollIndicator = () => {
   const handleClick = () => {
-    window.scrollBy({ top: window.innerHeight * 0.8, behavior: "smooth" });
+    const next = document.getElementById("content") ?? document.querySelector("section:nth-of-type(2)");
+    if (next) {
+      next.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.scrollBy({ top: window.innerHeight * 0.8, behavior: "smooth" });
+    }
   };
 
   return (
@@ -13,7 +18,8 @@ const ScrollIndicator = () => {
     >
       <ChevronDown
         size={15}
-        className="text-muted-foreground group-hover:text-accent transition-colors duration-300 animate-scroll-bounce"
+        className="text-muted-foreground group-hover:text-accent transition-colors duration-300"
+        style={{ animation: "breathe 1.5s infinite" }}
       />
     </button>
   );

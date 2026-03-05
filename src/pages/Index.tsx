@@ -1,5 +1,6 @@
 import Navbar from "@/components/landing/Navbar";
 import Hero from "@/components/landing/Hero";
+import AntColonyHero from "@/components/landing/colony/AntColonyHero";
 import StarsBackground from "@/components/landing/StarsBackground";
 import VideoDemo from "@/components/landing/VideoDemo";
 import SocialProof from "@/components/landing/SocialProof";
@@ -13,9 +14,10 @@ import FAQ from "@/components/landing/FAQ";
 import FooterCTA from "@/components/landing/FooterCTA";
 
 const Index = () => {
-  // Force dark mode
-  if (typeof document !== 'undefined' && !document.documentElement.classList.contains('dark')) {
-    document.documentElement.classList.add('dark');
+  if (typeof document !== 'undefined') {
+    const saved = localStorage.getItem("theme");
+    const isDark = saved ? saved === "dark" : true;
+    document.documentElement.classList.toggle("dark", isDark);
   }
 
   return (
@@ -24,6 +26,13 @@ const Index = () => {
     <div className="relative z-10">
     <Navbar />
     <Hero />
+    <section className="py-12 md:py-20">
+      <div className="container-wide">
+        <div className="relative max-w-5xl mx-auto animate-fade-in-up">
+          <AntColonyHero />
+        </div>
+      </div>
+    </section>
     <VideoDemo />
     <SocialProof />
     <ProblemSection />
