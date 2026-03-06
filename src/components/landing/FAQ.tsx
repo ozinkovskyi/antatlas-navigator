@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: "What does pricing look like?",
-    a: "Platform subscription based on number of repos, plus AI analysis credits based on sync frequency. The 2-week pilot is completely free. Contact us for a tailored quote.",
+    a: "Platform subscription based on number of repos, plus AI analysis credits based on sync frequency. The pilot is paid. Contact us for a tailored quote.",
   },
 ];
 

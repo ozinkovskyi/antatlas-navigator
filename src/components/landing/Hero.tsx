@@ -92,9 +92,9 @@ const Hero = () => (
           <Button variant="hero-primary" asChild>
             <a href="#pilot">Request Demo</a>
           </Button>
-          <p className="text-xs text-muted-foreground/60 mt-3 tracking-wide">
-            Free 2-week pilot · No credit card · Read-only access
-          </p>
+            <p className="text-xs text-muted-foreground/60 mt-3 tracking-wide">
+              2-week pilot · Read-only access
+            </p>
         </div>
       </div>
     </div>

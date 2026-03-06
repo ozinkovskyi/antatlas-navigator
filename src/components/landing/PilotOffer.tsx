@@ -32,7 +32,7 @@ const PilotOffer = () => {
               <h2 className="heading-lg mb-4">
                 2-week pilot.
                 <br />
-                Real results. Zero risk.
+                Real results.
               </h2>
               <p className="body-md text-muted-foreground mb-8">
                 We'll map your top-level architecture and 3 feature flows — so you can see AntAtlas working on
@@ -79,7 +79,7 @@ const PilotOffer = () => {
                     Request Demo
                   </Button>
                   <p className="text-xs text-muted-foreground text-center">
-                    No credit card required. Read-only repo access.
+                    Read-only repo access. We'll follow up with next steps.
                   </p>
                 </form>
               )}
@@ -92,7 +92,7 @@ const PilotOffer = () => {
           <p className="text-sm font-semibold mb-1">Pricing model</p>
           <p className="text-sm text-muted-foreground">
             Platform subscription + AI-powered analysis runs. Pricing scales with the number of repos and sync
-            frequency. The pilot is free.
+            frequency. Contact us for a quote.
           </p>
         </div>
       </div>
