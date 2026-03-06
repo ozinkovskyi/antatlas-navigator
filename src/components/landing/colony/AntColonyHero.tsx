@@ -778,7 +778,7 @@ const AntColonyHero = () => {
   ];
 
   return (
-    <div ref={containerRef} className="relative w-full rounded-xl overflow-hidden border border-border" style={{ height: "min(600px, 60vw)" }}>
+    <div ref={containerRef} className="relative w-full rounded-xl overflow-hidden border border-border neon-glow-accent" style={{ height: "min(600px, 60vw)" }}>
       <canvas ref={canvasRef} className="block w-full h-full" style={{ touchAction: "none" }} />
 
       {/* Tooltip */}
@@ -934,13 +934,15 @@ const AntColonyHero = () => {
           <button
             onClick={() => { setShowTrailMenu(!showTrailMenu); setShowLayerMenu(false); }}
             className={`h-8 px-3 rounded-md backdrop-blur-sm border flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
-              activeTrail
-                ? "bg-accent/10 border-accent/30 text-accent"
-                : "bg-card/80 border-border text-muted-foreground hover:text-foreground hover:bg-card"
+              !activeTrail ? "bg-card/80 border-border text-muted-foreground hover:text-foreground hover:bg-card" : ""
             }`}
+            style={trailData?.color ? {
+              borderColor: trailData.color.replace(/\)$/, ", 0.35)").replace(/^hsl\(/, "hsla("),
+              backgroundColor: trailData.color.replace(/\)$/, ", 0.12)").replace(/^hsl\(/, "hsla("),
+            } : undefined}
           >
-            <Route className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Trails</span>
+            <Route className="w-3.5 h-3.5 shrink-0" style={trailData?.color ? { color: trailData.color } : undefined} />
+            <span className="hidden sm:inline" style={trailData?.color ? { color: trailData.color } : undefined}>Trails</span>
           </button>
           {showTrailMenu && (
             <div className="absolute top-full left-0 mt-1 py-1 rounded-lg bg-card/95 backdrop-blur-sm border border-border shadow-xl min-w-[160px]">
