@@ -310,7 +310,7 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "analytics-pipeline",
     name: "Analytics Pipeline",
-    path: ["order-svc", "event-bus", "schema-registry", "analytics-svc", "etl-svc", "analytics-dw", "object-storage"],
+    path: ["order-svc", "event-bus", "analytics-svc", "etl-svc", "analytics-dw"],
     color: "hsl(220,80%,60%)",
   },
   {
