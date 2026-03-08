@@ -156,15 +156,20 @@ function distToQuadBezier(px: number, py: number, ax: number, ay: number, cx: nu
 function drawNodeShape(ctx: CanvasRenderingContext2D, kind: string, x: number, y: number, w: number, h: number) {
   switch (kind) {
     case "microfrontend": {
-      // Rounded rectangle with extra radius (pill-like)
-      const r = Math.min(h / 2, 10);
+      // ── C4/UML: UI Component — rounded rect with "browser tab" bar on top ──
+      const r = Math.min(h * 0.15, 8);
+      const barH = h * 0.22;
+      // Main body
       ctx.beginPath();
       ctx.roundRect(x - w / 2, y - h / 2, w, h, r);
+      // Tab bar line (drawn as part of shape for fill)
+      ctx.moveTo(x - w / 2, y - h / 2 + barH);
+      ctx.lineTo(x + w / 2, y - h / 2 + barH);
       break;
     }
     case "database": {
-      // Cylinder body
-      const ry = h * 0.2;
+      // ── UML/ER Standard: Cylinder (since 1970s) ──
+      const ry = h * 0.22;
       ctx.beginPath();
       ctx.ellipse(x, y - h / 2 + ry, w / 2, ry, 0, Math.PI, 0);
       ctx.lineTo(x + w / 2, y + h / 2 - ry);
@@ -173,22 +178,25 @@ function drawNodeShape(ctx: CanvasRenderingContext2D, kind: string, x: number, y
       break;
     }
     case "event-bus": {
-      // Diamond / rhombus
+      // ── AWS/AsyncAPI: Arrow-tube / pipeline shape (async messaging) ──
+      const aw = w * 0.18; // arrow point width
       ctx.beginPath();
-      ctx.moveTo(x, y - h / 2);
+      ctx.moveTo(x - w / 2, y - h / 2);
+      ctx.lineTo(x + w / 2 - aw, y - h / 2);
       ctx.lineTo(x + w / 2, y);
-      ctx.lineTo(x, y + h / 2);
-      ctx.lineTo(x - w / 2, y);
+      ctx.lineTo(x + w / 2 - aw, y + h / 2);
+      ctx.lineTo(x - w / 2, y + h / 2);
+      ctx.lineTo(x - w / 2 + aw, y);
       ctx.closePath();
       break;
     }
     case "infrastructure": {
-      // Hexagon — cross-cutting infrastructure
-      ctx.beginPath();
+      // ── ArchiMate: Octagon (platform/infra) with gear-like feel ──
       const r = Math.min(w, h) / 2;
-      for (let i = 0; i < 6; i++) {
-        const angle = (Math.PI / 3) * i - Math.PI / 6;
-        const px = x + r * 1.1 * Math.cos(angle);
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const angle = (Math.PI / 4) * i - Math.PI / 8;
+        const px = x + r * Math.cos(angle);
         const py = y + r * Math.sin(angle);
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
@@ -197,19 +205,35 @@ function drawNodeShape(ctx: CanvasRenderingContext2D, kind: string, x: number, y
       break;
     }
     case "external": {
-      // Cloud-like shape (rounded octagon)
-      const rr = Math.min(w, h) * 0.15;
+      // ── C4 Model: Cloud shape (external system) ──
+      const cw = w * 0.5;
+      const ch = h * 0.45;
       ctx.beginPath();
-      ctx.roundRect(x - w / 2, y - h / 2, w, h, [rr, rr * 2, rr, rr * 2]);
-      // Add small "cloud bump" on top
-      ctx.moveTo(x - w * 0.15, y - h / 2);
-      ctx.arc(x, y - h / 2 - h * 0.12, w * 0.2, Math.PI, 0);
+      // Base ellipse
+      ctx.ellipse(x, y + ch * 0.2, cw, ch * 0.7, 0, 0, Math.PI * 2);
+      // Top-center bump
+      ctx.moveTo(x + cw * 0.45, y - ch * 0.15);
+      ctx.arc(x, y - ch * 0.35, cw * 0.48, 0, Math.PI, true);
+      // Left bump
+      ctx.moveTo(x - cw * 0.25, y - ch * 0.1);
+      ctx.arc(x - cw * 0.5, y + ch * 0.05, cw * 0.35, -Math.PI * 0.4, Math.PI * 0.9, true);
+      // Right bump
+      ctx.moveTo(x + cw * 0.65, y + ch * 0.05);
+      ctx.arc(x + cw * 0.5, y + ch * 0.05, cw * 0.35, -Math.PI * 0.5, Math.PI * 0.8, true);
       break;
     }
     default: {
-      // Service: standard rounded rectangle
+      // ── Hexagonal Architecture: Hexagon for Services (Ports & Adapters) ──
+      const r = Math.min(w, h) / 2;
       ctx.beginPath();
-      ctx.roundRect(x - w / 2, y - h / 2, w, h, 6);
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI / 3) * i - Math.PI / 6;
+        const px = x + r * 1.15 * Math.cos(angle);
+        const py = y + r * 0.95 * Math.sin(angle);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
       break;
     }
   }
