@@ -44,33 +44,33 @@ const PAL_DARK = {
 };
 
 const PAL_LIGHT = {
-  bg:          "hsl(220,20%,97%)",
+  bg:          "hsl(225,14%,95%)",
   surface:     "hsl(0,0%,100%)",
-  surfaceLt:   "hsl(220,16%,96%)",
-  border:      "hsl(220,16%,86%)",
-  borderLt:    "hsl(220,14%,78%)",
-  text:        "hsl(222,25%,12%)",
-  textDim:     "hsl(220,12%,40%)",
-  textMuted:   "hsl(220,10%,56%)",
-  accent:      "hsl(16,85%,50%)",
-  accentGlow:  "hsla(16,85%,50%,0.25)",
-  accentSoft:  "hsla(16,85%,50%,0.08)",
-  teal:        "hsl(175,65%,38%)",
-  tealGlow:    "hsla(175,65%,38%,0.20)",
-  tealSoft:    "hsla(175,65%,38%,0.06)",
-  blue:        "hsl(220,70%,50%)",
-  blueGlow:    "hsla(220,70%,50%,0.20)",
-  blueSoft:    "hsla(220,70%,50%,0.06)",
-  tunnelBase:  "hsla(220,16%,82%,0.50)",
-  tunnelHover: "hsla(16,85%,50%,0.15)",
+  surfaceLt:   "hsl(220,14%,96%)",
+  border:      "hsl(220,13%,82%)",
+  borderLt:    "hsl(220,12%,72%)",
+  text:        "hsl(222,25%,15%)",
+  textDim:     "hsl(220,10%,35%)",
+  textMuted:   "hsl(220,8%,50%)",
+  accent:      "hsl(16,80%,46%)",
+  accentGlow:  "hsla(16,80%,46%,0.30)",
+  accentSoft:  "hsla(16,80%,46%,0.10)",
+  teal:        "hsl(175,55%,32%)",
+  tealGlow:    "hsla(175,55%,32%,0.25)",
+  tealSoft:    "hsla(175,55%,32%,0.08)",
+  blue:        "hsl(220,65%,45%)",
+  blueGlow:    "hsla(220,65%,45%,0.25)",
+  blueSoft:    "hsla(220,65%,45%,0.08)",
+  tunnelBase:  "hsla(220,14%,78%,0.60)",
+  tunnelHover: "hsla(16,80%,46%,0.18)",
   nodeBody:    "hsl(0,0%,100%)",
-  nodeBodyHov: "hsl(220,20%,97%)",
-  bandAlt:     "hsla(220,16%,92%,0.5)",
-  bandSep:     "hsla(220,14%,80%,0.4)",
-  bgGrad0:     "hsl(220,18%,96%)",
-  bgGrad1:     "hsl(220,20%,97%)",
-  bgGrad2:     "hsl(220,22%,98%)",
-  vignetteColor: "hsl(220,20%,97%)",
+  nodeBodyHov: "hsl(220,18%,96%)",
+  bandAlt:     "hsla(225,14%,90%,0.6)",
+  bandSep:     "hsla(220,12%,76%,0.5)",
+  bgGrad0:     "hsl(225,14%,94%)",
+  bgGrad1:     "hsl(225,14%,95%)",
+  bgGrad2:     "hsl(225,14%,96%)",
+  vignetteColor: "hsl(225,14%,95%)",
 };
 
 type Palette = typeof PAL_DARK;
@@ -84,11 +84,11 @@ function getKindColors(PAL: Palette) {
   };
 }
 
-function getConnStyles(PAL: Palette) {
+function getConnStyles(PAL: Palette, isDark: boolean) {
   return {
-    api:   { color: PAL.borderLt, dash: [] as number[] },
-    event: { color: PAL.accentSoft.replace(/[\d.]+\)$/, "0.3)"), dash: [6, 4] },
-    data:  { color: PAL.blueSoft.replace(/[\d.]+\)$/, "0.25)"), dash: [3, 5] },
+    api:   { color: PAL.borderLt, dash: [] as number[], width: isDark ? 1 : 1.2 },
+    event: { color: isDark ? "hsla(16,85%,56%,0.3)" : "hsla(16,80%,46%,0.35)", dash: [6, 4], width: isDark ? 1 : 1.2 },
+    data:  { color: isDark ? "hsla(220,80%,62%,0.25)" : "hsla(220,65%,45%,0.30)", dash: [3, 5], width: isDark ? 1 : 1.2 },
   };
 }
 
@@ -210,7 +210,7 @@ const AntColonyHero = () => {
 
   const PAL = isDark ? PAL_DARK : PAL_LIGHT;
   const KIND_COLORS = useMemo(() => getKindColors(PAL), [PAL]);
-  const CONN_STYLES = useMemo(() => getConnStyles(PAL), [PAL]);
+  const CONN_STYLES = useMemo(() => getConnStyles(PAL, isDark), [PAL, isDark]);
 
   const getNodeTrails = useCallback((nodeId: string) => {
     return FEATURE_TRAILS.filter(t => t.path.includes(nodeId));
@@ -435,8 +435,8 @@ const AntColonyHero = () => {
       } else {
         ctx.setLineDash(style.dash.map(d => d * zoom));
         ctx.strokeStyle = style.color;
-        ctx.lineWidth = 1 * zoom;
-        ctx.globalAlpha = activeTrail ? 0.15 : 0.5;
+        ctx.lineWidth = (style.width ?? 1) * zoom;
+        ctx.globalAlpha = activeTrail ? 0.15 : (isDark ? 0.5 : 0.65);
         ctx.stroke();
         ctx.globalAlpha = 1;
       }
@@ -534,10 +534,17 @@ const AntColonyHero = () => {
         ctx.fill();
       }
 
-      // Shape
+      // Shape with shadow for light mode
       drawNodeShape(ctx, node.kind, sp.x, sp.y, nw, nh);
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.08)";
+      ctx.shadowBlur = 8 * zoom;
+      ctx.shadowOffsetY = 2 * zoom;
       ctx.fillStyle = isHov ? PAL.nodeBodyHov : colors.fill;
       ctx.fill();
+      ctx.restore();
+      // Re-draw shape path for stroke (shadow was applied to fill only)
+      drawNodeShape(ctx, node.kind, sp.x, sp.y, nw, nh);
       ctx.strokeStyle = isTrail && trailData ? trailData.color : (isHov ? PAL.accent : colors.border);
       ctx.lineWidth = isHov || isTrail ? 1.8 : 1;
       ctx.stroke();
