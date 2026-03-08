@@ -457,15 +457,28 @@ const AntColonyHero = () => {
       }
       ctx.setLineDash([]);
 
-      // ── Directional arrow (at 85% of the curve) ──
+      // ── Directional arrows ──
       if (!activeTrail || isTrail) {
-        const t85 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.82);
-        const t90 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.88);
-        const angle = Math.atan2(t90.y - t85.y, t90.x - t85.x);
-        const arrowSize = Math.max(3, 5 * zoom);
+        const isBi = conn.direction === "bi";
+        const arrowAlpha = isTrail ? 0.7 : (isHovered ? 0.8 : (activeTrail ? 0.15 : 0.5));
+        const arrowSize = Math.max(4, 6 * zoom);
         const arrowColor = isTrail && trailData ? trailData.color : (isHovered ? PAL.accent : style.color);
-        ctx.globalAlpha = isTrail ? 0.7 : (isHovered ? 0.8 : (activeTrail ? 0.15 : 0.4));
-        drawArrow(ctx, t90.x, t90.y, angle, arrowSize, arrowColor);
+        ctx.globalAlpha = arrowAlpha;
+
+        // Forward arrow (from → to) at 85%
+        const t82 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.80);
+        const t88 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.86);
+        const angleFwd = Math.atan2(t88.y - t82.y, t88.x - t82.x);
+        drawArrow(ctx, t88.x, t88.y, angleFwd, arrowSize, arrowColor);
+
+        // Reverse arrow (to → from) at 15% for bidirectional
+        if (isBi) {
+          const t12 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.14);
+          const t18 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.20);
+          const angleRev = Math.atan2(t12.y - t18.y, t12.x - t18.x);
+          drawArrow(ctx, t12.x, t12.y, angleRev, arrowSize * 0.85, arrowColor);
+        }
+
         ctx.globalAlpha = 1;
       }
     }
