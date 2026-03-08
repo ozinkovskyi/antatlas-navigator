@@ -483,7 +483,7 @@ const AntColonyHero = () => {
     };
 
     const getNodeSize = (n: ColonyNode) => {
-      const base = mobile ? 24 : 32;
+      const base = mobile ? 28 : 38;
       return base * (n.size ?? 1) * zoom;
     };
 
