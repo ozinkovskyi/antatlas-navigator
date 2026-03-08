@@ -98,8 +98,11 @@ const Hero = () => (
             className="animate-fade-in-up"
             style={{ animationDelay: "0.35s" }}
           >
-            <Button variant="accent" size="lg" asChild>
-              <a href="#pilot">Request Demo</a>
+            <Button variant="accent" className="px-10 py-4 h-auto text-base font-semibold rounded-xl shadow-[0_0_30px_hsl(var(--neon-accent)/0.3)] hover:shadow-[0_0_50px_hsl(var(--neon-accent)/0.5)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 group" asChild>
+              <a href="#pilot">
+                Request Demo
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </a>
             </Button>
             <p className="text-xs text-muted-foreground/60 mt-6 tracking-wide">
               Free 2-week pilot · No credit card · Read-only access
