@@ -328,9 +328,9 @@ const AntColonyHero = () => {
 
     // ── Background gradient ──
     const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-    bgGrad.addColorStop(0, "hsl(222,28%,8%)");
-    bgGrad.addColorStop(0.4, "hsl(222,30%,6%)");
-    bgGrad.addColorStop(1, "hsl(222,32%,4%)");
+    bgGrad.addColorStop(0, PAL.bgGrad0);
+    bgGrad.addColorStop(0.4, PAL.bgGrad1);
+    bgGrad.addColorStop(1, PAL.bgGrad2);
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
