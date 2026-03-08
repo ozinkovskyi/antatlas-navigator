@@ -534,10 +534,17 @@ const AntColonyHero = () => {
         ctx.fill();
       }
 
-      // Shape
+      // Shape with shadow for light mode
       drawNodeShape(ctx, node.kind, sp.x, sp.y, nw, nh);
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.08)";
+      ctx.shadowBlur = 8 * zoom;
+      ctx.shadowOffsetY = 2 * zoom;
       ctx.fillStyle = isHov ? PAL.nodeBodyHov : colors.fill;
       ctx.fill();
+      ctx.restore();
+      // Re-draw shape path for stroke (shadow was applied to fill only)
+      drawNodeShape(ctx, node.kind, sp.x, sp.y, nw, nh);
       ctx.strokeStyle = isTrail && trailData ? trailData.color : (isHov ? PAL.accent : colors.border);
       ctx.lineWidth = isHov || isTrail ? 1.8 : 1;
       ctx.stroke();
