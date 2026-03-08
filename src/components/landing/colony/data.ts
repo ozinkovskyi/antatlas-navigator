@@ -258,25 +258,25 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "checkout-flow",
     name: "Checkout Flow",
-    path: ["checkout-mfe", "shell", "api-gateway", "auth-svc", "cart-svc", "pricing-svc", "order-svc", "payment-svc", "fraud-svc", "event-bus", "notif-svc", "email-svc", "orders-db"],
+    path: ["checkout-mfe", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "cart-svc", "pricing-svc", "order-svc", "payment-svc", "fraud-svc", "event-bus", "notif-svc", "email-svc", "orders-db"],
     color: "hsl(16,85%,56%)",
   },
   {
     id: "search-discovery",
     name: "Search & Discovery",
-    path: ["search-mfe", "shell", "api-gateway", "search-svc", "search-index", "catalog-svc", "products-db", "recommend-svc", "cache-redis"],
+    path: ["search-mfe", "shell", "waf", "load-balancer", "api-gateway", "search-svc", "search-index", "catalog-svc", "products-db", "recommend-svc", "cache-redis"],
     color: "hsl(175,65%,48%)",
   },
   {
     id: "analytics-pipeline",
     name: "Analytics Pipeline",
-    path: ["order-svc", "event-bus", "analytics-svc", "etl-svc", "analytics-dw"],
+    path: ["order-svc", "event-bus", "schema-registry", "analytics-svc", "etl-svc", "analytics-dw", "object-storage"],
     color: "hsl(220,80%,60%)",
   },
   {
     id: "user-onboarding",
     name: "User Onboarding",
-    path: ["onboarding-mfe", "shell", "api-gateway", "auth-svc", "user-svc", "event-bus-2", "email-svc", "loyalty-svc", "users-db"],
+    path: ["onboarding-mfe", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "user-svc", "event-bus-2", "email-svc", "loyalty-svc", "users-db"],
     color: "hsl(280,70%,60%)",
   },
   {
@@ -284,5 +284,17 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
     name: "Order Fulfillment",
     path: ["order-svc", "shipping-svc", "inventory-svc", "event-bus", "notif-svc", "sms-svc", "products-db", "orders-db"],
     color: "hsl(45,90%,55%)",
+  },
+  {
+    id: "observability",
+    name: "Observability Stack",
+    path: ["api-gateway", "service-mesh", "monitoring", "tracing", "log-aggregator"],
+    color: "hsl(290,60%,55%)",
+  },
+  {
+    id: "security-flow",
+    name: "Security Chain",
+    path: ["shell", "waf", "load-balancer", "api-gateway", "secret-manager", "auth-svc", "service-mesh"],
+    color: "hsl(0,70%,55%)",
   },
 ];
