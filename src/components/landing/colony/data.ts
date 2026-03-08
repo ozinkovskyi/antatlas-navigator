@@ -5,6 +5,14 @@ import type { ColonyNode, ColonyConnection, FeatureTrail } from "./types";
 
 export const NODES: ColonyNode[] = [
   // ══════════════════════════════════════════════════════════════════════════
+  // EXTERNAL ACTORS (y -0.04 – -0.01) — outside system boundary
+  // ══════════════════════════════════════════════════════════════════════════
+  { id: "ext-web-users",    label: "Web Users",            kind: "external", x: 0.30, y: -0.03, layers: ["architecture", "api"],              owner: "External",  size: 1.2, description: "End users accessing the platform via desktop/laptop browsers" },
+  { id: "ext-mobile-users", label: "Mobile Users",         kind: "external", x: 0.70, y: -0.03, layers: ["architecture", "api"],              owner: "External",  size: 1.2, description: "Native iOS/Android app users and mobile web visitors" },
+  { id: "ext-partners",     label: "Partner APIs",         kind: "external", x: 0.10, y: -0.02, layers: ["architecture", "api"],              owner: "External",  description: "B2B partner integrations consuming public APIs" },
+  { id: "ext-webhooks",     label: "Webhooks",             kind: "external", x: 0.90, y: -0.02, layers: ["architecture", "api", "events"],    owner: "External",  description: "Outbound webhook delivery to merchant/partner endpoints" },
+
+  // ══════════════════════════════════════════════════════════════════════════
   // PRESENTATION LAYER — Micro-frontends (y 0.03 – 0.15)
   // ══════════════════════════════════════════════════════════════════════════
   { id: "shell",           label: "App Shell",            kind: "microfrontend", x: 0.50, y: 0.03, layers: ["architecture", "api", "ownership"], owner: "Platform",        size: 1.4, description: "Root container orchestrating micro-frontend composition via Module Federation" },
