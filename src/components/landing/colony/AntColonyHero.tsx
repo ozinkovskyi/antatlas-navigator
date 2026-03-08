@@ -348,12 +348,12 @@ const AntColonyHero = () => {
       const sy = worldToScreen(0, band.y * vh).y;
       const sh = band.h * vh * zoom;
       if (i % 2 === 1) {
-        ctx.fillStyle = "hsla(220,20%,10%,0.3)";
+        ctx.fillStyle = PAL.bandAlt;
         ctx.fillRect(0, sy, w, sh);
       }
       // Separator
       if (i > 0) {
-        ctx.strokeStyle = "hsla(220,18%,22%,0.3)";
+        ctx.strokeStyle = PAL.bandSep;
         ctx.lineWidth = 1;
         ctx.setLineDash([6, 10]);
         ctx.beginPath();
