@@ -449,23 +449,23 @@ const AntColonyHero = () => {
       if (isTrail && trailData) {
         // Outer glow (wide, soft)
         ctx.strokeStyle = trailData.color;
-        ctx.lineWidth = 14 * zoom;
-        ctx.globalAlpha = 0.08 + Math.sin(t * 2.5) * 0.04;
+        ctx.lineWidth = 10 * zoom;
+        ctx.globalAlpha = 0.05 + Math.sin(t * 1.2) * 0.02;
         ctx.setLineDash([]);
         ctx.stroke();
 
         // Mid glow
-        ctx.lineWidth = 6 * zoom;
-        ctx.globalAlpha = 0.2 + Math.sin(t * 3) * 0.1;
+        ctx.lineWidth = 4 * zoom;
+        ctx.globalAlpha = 0.15 + Math.sin(t * 1.5) * 0.05;
         ctx.stroke();
 
         // Core line with animated marching dash
-        ctx.lineWidth = 2.5 * zoom;
-        ctx.globalAlpha = 0.85;
-        const dashLen = 10 * zoom;
-        const gapLen = 6 * zoom;
+        ctx.lineWidth = 2 * zoom;
+        ctx.globalAlpha = 0.7;
+        const dashLen = 12 * zoom;
+        const gapLen = 8 * zoom;
         ctx.setLineDash([dashLen, gapLen]);
-        ctx.lineDashOffset = -t * 60; // animated march
+        ctx.lineDashOffset = -t * 30; // slower march
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.lineDashOffset = 0;
