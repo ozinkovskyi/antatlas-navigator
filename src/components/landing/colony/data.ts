@@ -298,7 +298,7 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "checkout-flow",
     name: "Checkout Flow",
-    path: ["ext-web-users", "checkout-mfe", "shell", "waf", "load-balancer", "api-gateway", "rate-limiter", "auth-svc", "cart-svc", "pricing-svc", "order-svc", "orders-db", "payment-svc", "fraud-svc", "ext-stripe", "event-bus", "notif-svc", "email-svc", "ext-sendgrid"],
+    path: ["ext-web-users", "shell", "waf", "load-balancer", "api-gateway", "cart-svc", "order-svc", "payment-svc", "event-bus", "notif-svc", "email-svc", "ext-sendgrid"],
     color: "hsl(16,85%,56%)",
   },
   {
