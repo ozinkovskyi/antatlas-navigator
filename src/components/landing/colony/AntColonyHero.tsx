@@ -50,10 +50,10 @@ const PAL_DARK = {
   nodeBody:    "hsl(222,25%,12%)",
   nodeBodyHov: "hsl(222,22%,16%)",
   // Tinted fills per kind
-  mfeFill:     "hsl(222,25%,13%)",
+  mfeFill:     "hsl(195,22%,13%)",
   dbFill:      "hsl(222,28%,12%)",
   eventFill:   "hsl(222,22%,14%)",
-  svcFill:     "hsl(195,22%,13%)",
+  svcFill:     "hsl(175,22%,12%)",
   infraFill:   "hsl(258,22%,14%)",
   extFill:     "hsl(45,20%,14%)",
   bandAlt:     "hsla(220,20%,10%,0.3)",
@@ -95,10 +95,10 @@ const PAL_LIGHT = {
   tunnelHover: "hsla(16,80%,46%,0.18)",
   nodeBody:    "hsl(0,0%,100%)",
   nodeBodyHov: "hsl(220,18%,96%)",
-  mfeFill:     "hsl(175,20%,97%)",
+  mfeFill:     "hsl(195,18%,97%)",
   dbFill:      "hsl(220,25%,96%)",
   eventFill:   "hsl(16,20%,97%)",
-  svcFill:     "hsl(195,18%,97%)",
+  svcFill:     "hsl(175,18%,97%)",
   infraFill:   "hsl(258,18%,97%)",
   extFill:     "hsl(45,25%,97%)",
   bandAlt:     "hsla(225,14%,90%,0.6)",
@@ -113,12 +113,12 @@ type Palette = typeof PAL_DARK;
 
 function getKindStyle(PAL: Palette, kind: string) {
   switch (kind) {
-    case "microfrontend":   return { fill: PAL.mfeFill, border: PAL.teal, borderAlpha: 0.55, glow: PAL.tealSoft, accentColor: PAL.teal };
+    case "microfrontend":   return { fill: PAL.mfeFill, border: PAL.cyan, borderAlpha: 0.55, glow: PAL.cyanSoft, accentColor: PAL.cyan };
     case "database":        return { fill: PAL.dbFill,  border: PAL.blue, borderAlpha: 0.55, glow: PAL.blueSoft, accentColor: PAL.blue };
     case "event-bus":       return { fill: PAL.eventFill, border: PAL.accent, borderAlpha: 0.55, glow: PAL.accentSoft, accentColor: PAL.accent };
     case "infrastructure":  return { fill: PAL.infraFill, border: PAL.purple, borderAlpha: 0.55, glow: PAL.purpleSoft, accentColor: PAL.purple };
     case "external":        return { fill: PAL.extFill, border: PAL.amber, borderAlpha: 0.55, glow: PAL.amberSoft, accentColor: PAL.amber };
-    default:                return { fill: PAL.svcFill, border: PAL.cyan, borderAlpha: 0.55, glow: PAL.cyanSoft, accentColor: PAL.cyan };
+    default:                return { fill: PAL.svcFill, border: PAL.teal, borderAlpha: 0.55, glow: PAL.tealSoft, accentColor: PAL.teal };
   }
 }
 
