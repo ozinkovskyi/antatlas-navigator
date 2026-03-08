@@ -392,14 +392,15 @@ const AntColonyHero = () => {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // ── Depth layers ──
+    // ── Depth layers with network boundary zones ──
     ctx.save();
     ctx.globalAlpha = 0.25;
     const layerBands = [
-      { y: 0.0, h: 0.18, label: "PRESENTATION" },
-      { y: 0.18, h: 0.24, label: "SERVICES" },
-      { y: 0.42, h: 0.25, label: "INFRASTRUCTURE" },
-      { y: 0.67, h: 0.33, label: "DATA" },
+      { y: -0.06, h: 0.06, label: "EXTERNAL / PUBLIC INTERNET", zone: "public" },
+      { y: 0.0,   h: 0.18, label: "PRESENTATION LAYER (DMZ)",  zone: "dmz" },
+      { y: 0.18,  h: 0.24, label: "APPLICATION SERVICES (VPC PRIVATE)", zone: "vpc" },
+      { y: 0.42,  h: 0.25, label: "INFRASTRUCTURE / PLATFORM", zone: "infra" },
+      { y: 0.67,  h: 0.33, label: "DATA LAYER (ISOLATED SUBNETS)", zone: "data" },
     ];
     for (let i = 0; i < layerBands.length; i++) {
       const band = layerBands[i];
@@ -409,6 +410,7 @@ const AntColonyHero = () => {
         ctx.fillStyle = PAL.bandAlt;
         ctx.fillRect(0, sy, w, sh);
       }
+      // Zone boundary line with label
       if (i > 0) {
         ctx.strokeStyle = PAL.bandSep;
         ctx.lineWidth = 1;
@@ -426,6 +428,23 @@ const AntColonyHero = () => {
         ctx.textAlign = "left";
         ctx.fillText(band.label, 14, sy + 18 * zoom);
         ctx.globalAlpha = 0.25;
+
+        // Zone security indicator (right side)
+        const zoneColors: Record<string, string> = {
+          public: PAL.amber,
+          dmz: PAL.teal,
+          vpc: PAL.accent,
+          infra: PAL.purple,
+          data: PAL.blue,
+        };
+        const zoneColor = zoneColors[band.zone] || PAL.textMuted;
+        ctx.textAlign = "right";
+        ctx.globalAlpha = 0.3;
+        ctx.fillStyle = zoneColor;
+        const zoneLabel = band.zone === "public" ? "◯ PUBLIC" : band.zone === "dmz" ? "◐ DMZ" : band.zone === "vpc" ? "● PRIVATE" : band.zone === "data" ? "◉ ISOLATED" : "◈ PLATFORM";
+        ctx.fillText(zoneLabel, w - 14, sy + 18 * zoom);
+        ctx.globalAlpha = 0.25;
+        ctx.textAlign = "left";
       }
     }
     ctx.restore();
