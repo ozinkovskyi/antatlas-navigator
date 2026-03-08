@@ -1357,7 +1357,7 @@ const AntColonyHero = () => {
             onClick={() => setShowLegend(true)}
             className="h-8 px-3 rounded-lg bg-card/80 backdrop-blur-sm border border-border/50 flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-card transition-colors"
           >
-            <Layers className="w-3.5 h-3.5" />
+            <Map className="w-3.5 h-3.5" />
             Legend
           </button>
         ) : (
