@@ -1374,27 +1374,27 @@ const AntColonyHero = () => {
             </button>
           </div>
           {/* Connection types */}
-          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Connections</p>
+          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Connections <span className="opacity-50 normal-case font-normal">(click for info)</span></p>
           <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
-            <span className="flex items-center gap-1.5">
+            <button onClick={() => setSelectedKind(selectedKind === "conn-api" ? null : "conn-api")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "conn-api" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <span className="w-4 h-0 border-t" style={{ borderColor: CONN_STYLES.api.color }} /> API
-            </span>
-            <span className="flex items-center gap-1.5">
+            </button>
+            <button onClick={() => setSelectedKind(selectedKind === "conn-event" ? null : "conn-event")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "conn-event" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <span className="w-4 h-0 border-t border-dashed" style={{ borderColor: CONN_STYLES.event.color }} /> Event
-            </span>
-            <span className="flex items-center gap-1.5">
+            </button>
+            <button onClick={() => setSelectedKind(selectedKind === "conn-data" ? null : "conn-data")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "conn-data" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <span className="w-4 h-0 border-t border-dotted" style={{ borderColor: CONN_STYLES.data.color }} /> Data
-            </span>
+            </button>
           </div>
           {/* Direction */}
-          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Direction</p>
+          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Direction <span className="opacity-50 normal-case font-normal">(click for info)</span></p>
           <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
-            <span className="flex items-center gap-1.5">
+            <button onClick={() => setSelectedKind(selectedKind === "dir-uni" ? null : "dir-uni")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "dir-uni" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <svg viewBox="0 0 20 8" className="w-5 h-2"><line x1="2" y1="4" x2="18" y2="4" stroke="currentColor" strokeWidth="1.2" /><polygon points="18,4 14,2 14,6" fill="currentColor" /></svg> Uni
-            </span>
-            <span className="flex items-center gap-1.5">
+            </button>
+            <button onClick={() => setSelectedKind(selectedKind === "dir-bi" ? null : "dir-bi")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "dir-bi" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <svg viewBox="0 0 20 8" className="w-5 h-2"><line x1="5" y1="4" x2="15" y2="4" stroke="currentColor" strokeWidth="1.2" /><polygon points="18,4 14,2 14,6" fill="currentColor" /><polygon points="2,4 6,2 6,6" fill="currentColor" /></svg> Bi
-            </span>
+            </button>
           </div>
         </div>
       </div>
