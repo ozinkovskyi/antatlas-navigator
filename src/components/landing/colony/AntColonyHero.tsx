@@ -426,15 +426,28 @@ const AntColonyHero = () => {
       ctx.quadraticCurveTo(cpScreen.x, cpScreen.y, p2.x, p2.y);
 
       if (isTrail && trailData) {
+        // Outer glow (wide, soft)
         ctx.strokeStyle = trailData.color;
-        ctx.lineWidth = 3 * zoom;
-        ctx.globalAlpha = 0.6 + Math.sin(t * 3) * 0.2;
+        ctx.lineWidth = 14 * zoom;
+        ctx.globalAlpha = 0.08 + Math.sin(t * 2.5) * 0.04;
         ctx.setLineDash([]);
         ctx.stroke();
-        ctx.strokeStyle = trailData.color;
-        ctx.lineWidth = 8 * zoom;
-        ctx.globalAlpha = 0.12 + Math.sin(t * 3) * 0.06;
+
+        // Mid glow
+        ctx.lineWidth = 6 * zoom;
+        ctx.globalAlpha = 0.2 + Math.sin(t * 3) * 0.1;
         ctx.stroke();
+
+        // Core line with animated marching dash
+        ctx.lineWidth = 2.5 * zoom;
+        ctx.globalAlpha = 0.85;
+        const dashLen = 10 * zoom;
+        const gapLen = 6 * zoom;
+        ctx.setLineDash([dashLen, gapLen]);
+        ctx.lineDashOffset = -t * 60; // animated march
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.lineDashOffset = 0;
         ctx.globalAlpha = 1;
       } else if (isHovered) {
         ctx.strokeStyle = PAL.accentGlow;
