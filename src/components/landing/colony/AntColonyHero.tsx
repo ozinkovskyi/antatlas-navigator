@@ -113,12 +113,12 @@ type Palette = typeof PAL_DARK;
 
 function getKindStyle(PAL: Palette, kind: string) {
   switch (kind) {
-    case "microfrontend":   return { fill: PAL.mfeFill, border: PAL.teal, borderAlpha: 0.55, glow: PAL.tealSoft, accentColor: PAL.teal };
+    case "microfrontend":   return { fill: PAL.mfeFill, border: PAL.cyan, borderAlpha: 0.55, glow: PAL.cyanSoft, accentColor: PAL.cyan };
     case "database":        return { fill: PAL.dbFill,  border: PAL.blue, borderAlpha: 0.55, glow: PAL.blueSoft, accentColor: PAL.blue };
     case "event-bus":       return { fill: PAL.eventFill, border: PAL.accent, borderAlpha: 0.55, glow: PAL.accentSoft, accentColor: PAL.accent };
     case "infrastructure":  return { fill: PAL.infraFill, border: PAL.purple, borderAlpha: 0.55, glow: PAL.purpleSoft, accentColor: PAL.purple };
     case "external":        return { fill: PAL.extFill, border: PAL.amber, borderAlpha: 0.55, glow: PAL.amberSoft, accentColor: PAL.amber };
-    default:                return { fill: PAL.svcFill, border: PAL.cyan, borderAlpha: 0.55, glow: PAL.cyanSoft, accentColor: PAL.cyan };
+    default:                return { fill: PAL.svcFill, border: PAL.teal, borderAlpha: 0.55, glow: PAL.tealSoft, accentColor: PAL.teal };
   }
 }
 
