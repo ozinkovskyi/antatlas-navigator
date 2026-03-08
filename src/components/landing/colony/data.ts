@@ -297,7 +297,7 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "checkout-flow",
     name: "Checkout Flow",
-    path: ["ext-web-users", "checkout-mfe", "shell", "waf", "load-balancer", "api-gateway", "rate-limiter", "auth-svc", "cart-svc", "pricing-svc", "order-svc", "payment-svc", "ext-stripe", "fraud-svc", "event-bus", "notif-svc", "email-svc", "ext-sendgrid", "orders-db"],
+    path: ["ext-web-users", "checkout-mfe", "shell", "waf", "load-balancer", "api-gateway", "rate-limiter", "auth-svc", "cart-svc", "pricing-svc", "order-svc", "orders-db", "payment-svc", "fraud-svc", "ext-stripe", "event-bus", "notif-svc", "email-svc", "ext-sendgrid"],
     color: "hsl(16,85%,56%)",
   },
   {
@@ -315,31 +315,31 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "user-onboarding",
     name: "User Onboarding",
-    path: ["ext-mobile-users", "onboarding-mfe", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "user-svc", "event-bus-2", "email-svc", "ext-sendgrid", "loyalty-svc", "users-db"],
+    path: ["ext-mobile-users", "onboarding-mfe", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "user-svc", "users-db", "event-bus-2", "email-svc", "ext-sendgrid"],
     color: "hsl(280,70%,60%)",
   },
   {
     id: "order-fulfillment",
     name: "Order Fulfillment",
-    path: ["order-svc", "shipping-svc", "ext-shipping", "inventory-svc", "event-bus", "notif-svc", "sms-svc", "ext-twilio", "products-db", "orders-db"],
+    path: ["order-svc", "orders-db", "shipping-svc", "ext-shipping", "inventory-svc", "event-bus", "notif-svc", "sms-svc", "ext-twilio"],
     color: "hsl(45,90%,55%)",
   },
   {
     id: "observability",
     name: "Observability Stack",
-    path: ["api-gateway", "service-mesh", "monitoring", "tracing", "log-aggregator"],
+    path: ["api-gateway", "service-mesh", "tracing", "monitoring", "log-aggregator"],
     color: "hsl(290,60%,55%)",
   },
   {
     id: "security-flow",
     name: "Security Chain",
-    path: ["ext-web-users", "shell", "ext-cdn", "waf", "load-balancer", "api-gateway", "secret-manager", "auth-svc", "service-mesh"],
+    path: ["ext-web-users", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "secret-manager", "service-mesh", "service-registry"],
     color: "hsl(0,70%,55%)",
   },
   {
     id: "cqrs-flow",
     name: "CQRS Read Path",
-    path: ["order-svc", "event-bus", "cqrs-read", "orders-db", "api-gateway", "ext-partners"],
+    path: ["order-svc", "event-bus", "cqrs-read", "api-gateway", "ext-partners"],
     color: "hsl(160,70%,50%)",
   },
 ];
