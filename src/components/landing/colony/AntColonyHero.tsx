@@ -868,14 +868,73 @@ const AntColonyHero = () => {
       }
       ctx.fillText(displayLabel, sp.x, sp.y + (node.kind === "database" ? 3 * zoom : 0));
 
-      // Owner label (below node on hover)
-      if (isHov && node.owner) {
-        const ownerFontSize = Math.max(7, 8 * zoom);
-        ctx.font = `400 ${ownerFontSize}px "Space Grotesk", system-ui, sans-serif`;
-        ctx.fillStyle = PAL.textMuted;
-        ctx.globalAlpha = 0.7;
-        ctx.fillText(node.owner, sp.x, sp.y + nh / 2 + ownerFontSize + 2);
-        ctx.globalAlpha = 1;
+      // Owner label (below node — always visible in Ownership mode, on hover otherwise)
+      const showOwner = node.owner && (activeLayer === "ownership" || isHov);
+      if (showOwner) {
+        const ownerFontSize = Math.max(7, (activeLayer === "ownership" ? 9 : 8) * zoom);
+        ctx.font = `${activeLayer === "ownership" ? 600 : 400} ${ownerFontSize}px "Space Grotesk", system-ui, sans-serif`;
+        const ownerText = node.owner!;
+        const ownerW = ctx.measureText(ownerText).width;
+
+        if (activeLayer === "ownership") {
+          // Colored pill badge for ownership view
+          const OWNER_COLORS: Record<string, string> = {
+            "Platform":     "hsl(220,70%,55%)",
+            "Commerce":     "hsl(16,85%,56%)",
+            "Identity":     "hsl(175,65%,48%)",
+            "Payments":     "hsl(38,90%,55%)",
+            "Engagement":   "hsl(290,60%,55%)",
+            "Discovery":    "hsl(200,80%,50%)",
+            "Growth":       "hsl(145,60%,42%)",
+            "Logistics":    "hsl(30,75%,50%)",
+            "Supply Chain": "hsl(50,80%,45%)",
+            "Data":         "hsl(260,65%,60%)",
+            "Compliance":   "hsl(0,60%,50%)",
+            "Risk":         "hsl(350,70%,50%)",
+            "Security":     "hsl(0,70%,55%)",
+            "Support":      "hsl(180,50%,45%)",
+            "Internal Tools":"hsl(210,40%,50%)",
+            "External":     "hsl(220,10%,50%)",
+          };
+          const ownerColor = OWNER_COLORS[ownerText] ?? PAL.accent;
+          const pillPadX = 6 * zoom;
+          const pillPadY = 3 * zoom;
+          const pillW = ownerW + pillPadX * 2;
+          const pillH = ownerFontSize + pillPadY * 2;
+          const pillX = sp.x - pillW / 2;
+          const pillY = sp.y + nh / 2 + 3 * zoom;
+
+          // Pill background
+          ctx.beginPath();
+          ctx.roundRect(pillX, pillY, pillW, pillH, pillH / 2);
+          ctx.fillStyle = ownerColor;
+          ctx.globalAlpha = isDark ? 0.25 : 0.18;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+
+          // Pill border
+          ctx.beginPath();
+          ctx.roundRect(pillX, pillY, pillW, pillH, pillH / 2);
+          ctx.strokeStyle = ownerColor;
+          ctx.globalAlpha = isDark ? 0.5 : 0.4;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          // Text
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = isDark ? ownerColor : ownerColor;
+          ctx.globalAlpha = isDark ? 0.9 : 0.85;
+          ctx.fillText(ownerText, sp.x, pillY + pillH / 2);
+          ctx.globalAlpha = 1;
+        } else {
+          // Simple text on hover (original behavior)
+          ctx.fillStyle = PAL.textMuted;
+          ctx.globalAlpha = 0.7;
+          ctx.fillText(ownerText, sp.x, sp.y + nh / 2 + ownerFontSize + 2);
+          ctx.globalAlpha = 1;
+        }
       }
 
       ctx.restore();
