@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback, useState, useMemo } from "react";
-import { ZoomIn, ZoomOut, Layers, Route, RotateCcw, X, Shield, Zap, Server, Database, Globe, Cpu, Activity, RefreshCw } from "lucide-react";
+import { ZoomIn, ZoomOut, Layers, Route, RotateCcw, X, Shield, Zap, Server, Database, Globe, Cpu, Activity, RefreshCw, Map } from "lucide-react";
 import type { Camera, Ant, PheromoneSegment, TooltipState, LayerType, ColonyNode, ColonyConnection } from "./types";
 import { NODES, CONNECTIONS, FEATURE_TRAILS } from "./data";
 
