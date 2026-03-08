@@ -426,15 +426,28 @@ const AntColonyHero = () => {
       ctx.quadraticCurveTo(cpScreen.x, cpScreen.y, p2.x, p2.y);
 
       if (isTrail && trailData) {
+        // Outer glow (wide, soft)
         ctx.strokeStyle = trailData.color;
-        ctx.lineWidth = 3 * zoom;
-        ctx.globalAlpha = 0.6 + Math.sin(t * 3) * 0.2;
+        ctx.lineWidth = 14 * zoom;
+        ctx.globalAlpha = 0.08 + Math.sin(t * 2.5) * 0.04;
         ctx.setLineDash([]);
         ctx.stroke();
-        ctx.strokeStyle = trailData.color;
-        ctx.lineWidth = 8 * zoom;
-        ctx.globalAlpha = 0.12 + Math.sin(t * 3) * 0.06;
+
+        // Mid glow
+        ctx.lineWidth = 6 * zoom;
+        ctx.globalAlpha = 0.2 + Math.sin(t * 3) * 0.1;
         ctx.stroke();
+
+        // Core line with animated marching dash
+        ctx.lineWidth = 2.5 * zoom;
+        ctx.globalAlpha = 0.85;
+        const dashLen = 10 * zoom;
+        const gapLen = 6 * zoom;
+        ctx.setLineDash([dashLen, gapLen]);
+        ctx.lineDashOffset = -t * 60; // animated march
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.lineDashOffset = 0;
         ctx.globalAlpha = 1;
       } else if (isHovered) {
         ctx.strokeStyle = PAL.accentGlow;
@@ -460,8 +473,8 @@ const AntColonyHero = () => {
       // ── Directional arrows ──
       if (!activeTrail || isTrail) {
         const isBi = conn.direction === "bi";
-        const arrowAlpha = isTrail ? 0.7 : (isHovered ? 0.8 : (activeTrail ? 0.15 : 0.5));
-        const arrowSize = Math.max(4, 6 * zoom);
+        const arrowAlpha = isTrail ? 0.9 : (isHovered ? 0.8 : (activeTrail ? 0.15 : 0.5));
+        const arrowSize = isTrail ? Math.max(6, 9 * zoom) : Math.max(4, 6 * zoom);
         const arrowColor = isTrail && trailData ? trailData.color : (isHovered ? PAL.accent : style.color);
         ctx.globalAlpha = arrowAlpha;
 
@@ -510,6 +523,14 @@ const AntColonyHero = () => {
       const n2 = NODE_MAP.get(conn.to);
       if (!n1 || !n2) continue;
 
+      const isTrailAnt = trailConnIds.has(conn.id);
+      // When a trail is active, dim non-trail ants heavily
+      if (activeTrail && !isTrailAnt) {
+        ant.progress += ant.speed;
+        if (ant.progress >= 1) { ants.splice(i, 1); }
+        continue;
+      }
+
       const w1x = n1.x * vw, w1y = n1.y * vh;
       const w2x = n2.x * vw, w2y = n2.y * vh;
       const cpW = getControlPoint({ ...n1, x: w1x, y: w1y } as any, { ...n2, x: w2x, y: w2y } as any, 1, 1);
@@ -521,18 +542,21 @@ const AntColonyHero = () => {
         pheromones.push({ x: wp.x, y: wp.y, opacity: 0.8, size: ant.size * 1.5 });
       }
 
+      const antColor = isTrailAnt && trailData ? trailData.color : PAL.accent;
+      const antGlowAlpha = isTrailAnt ? 0.45 : 0.3;
+
       // Glow
       const glowGrad = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, ant.size * 5 * zoom);
-      glowGrad.addColorStop(0, "hsla(16,85%,56%,0.3)");
+      glowGrad.addColorStop(0, antColor.replace(")", `,${antGlowAlpha})`).replace("hsl(", "hsla("));
       glowGrad.addColorStop(1, "transparent");
       ctx.beginPath();
-      ctx.arc(sp.x, sp.y, ant.size * 5 * zoom, 0, Math.PI * 2);
+      ctx.arc(sp.x, sp.y, ant.size * (isTrailAnt ? 6 : 5) * zoom, 0, Math.PI * 2);
       ctx.fillStyle = glowGrad;
       ctx.fill();
 
       // Body segments
-      const sz = ant.size * zoom;
-      ctx.fillStyle = PAL.accent;
+      const sz = ant.size * (isTrailAnt ? 1.3 : 1) * zoom;
+      ctx.fillStyle = antColor;
       ctx.beginPath(); ctx.arc(sp.x, sp.y, sz, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(sp.x - sz * 1.3, sp.y, sz * 0.7, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(sp.x + sz * 1.3, sp.y, sz * 0.65, 0, Math.PI * 2); ctx.fill();
