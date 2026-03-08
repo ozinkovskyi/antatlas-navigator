@@ -90,7 +90,7 @@ const Hero = () => (
           style={{ animationDelay: "0.35s" }}
         >
           <Button variant="hero-primary" asChild>
-            <a href="#pilot">Request Demo</a>
+            <a href="#pilot"><span>Request Demo</span></a>
           </Button>
           <p className="text-xs text-muted-foreground/60 mt-3 tracking-wide">
             Free 2-week pilot · No credit card · Read-only access
