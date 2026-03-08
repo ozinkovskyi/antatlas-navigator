@@ -893,7 +893,7 @@ const AntColonyHero = () => {
     vignetteB.addColorStop(1, PAL.vignetteColor);
     ctx.fillStyle = vignetteB;
     ctx.fillRect(0, h - 50, w, 50);
-  }, [visibleNodes, visibleConns, worldToScreen, activeTrail, trailConnIds, trailNodeIds, trailData, isMobile, PAL, CONN_STYLES, isDark]);
+  }, [visibleNodes, visibleConns, worldToScreen, activeTrail, activeLayer, trailConnIds, trailNodeIds, trailData, isMobile, PAL, CONN_STYLES, isDark]);
 
   // ── Hit testing ──
   const hitTest = useCallback((sx: number, sy: number) => {
