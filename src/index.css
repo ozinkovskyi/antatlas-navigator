@@ -162,6 +162,7 @@
 
   .surface-card {
     @apply bg-card border border-border rounded-xl;
+    box-shadow: var(--card-shadow);
   }
 
   .gradient-text {
