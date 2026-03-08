@@ -154,7 +154,7 @@ export const CONNECTIONS: ColonyConnection[] = [
   { id: "c23", from: "bff-web",        to: "catalog-svc",  kind: "api",   label: "Aggregated catalog", layers: ["architecture", "api"], direction: "bi" },
   { id: "c24", from: "bff-web",        to: "pricing-svc",  kind: "api",   label: "Price bundle",       layers: ["architecture", "api"], direction: "bi" },
   { id: "c25", from: "bff-mobile",     to: "order-svc",    kind: "api",   label: "Mobile orders",      layers: ["architecture", "api"], direction: "bi" },
-  { id: "c26", from: "bff-mobile",     to: "notif-svc",    kind: "api",   label: "Push config",        layers: ["architecture", "api"], direction: "bi" },
+  { id: "c26", from: "bff-mobile",     to: "notif-svc",    kind: "api",   label: "Push config",        layers: ["architecture"], direction: "bi" },
 
   // ── Service → Service (uni = fire-and-forget command, bi = request/response) ──
   { id: "c27", from: "order-svc",      to: "payment-svc",  kind: "api",   label: "Process payment",    layers: ["architecture", "api"], direction: "bi" },
@@ -167,8 +167,8 @@ export const CONNECTIONS: ColonyConnection[] = [
   { id: "c34", from: "pricing-svc",    to: "inventory-svc",kind: "api",   label: "Stock-based price",  layers: ["architecture", "api"], direction: "bi" },
   { id: "c35", from: "catalog-svc",    to: "search-svc",   kind: "api",   label: "Index products",     layers: ["architecture", "api"], direction: "uni" },
   { id: "c36", from: "catalog-svc",    to: "recommend-svc",kind: "api",   label: "Product vectors",    layers: ["architecture", "api"], direction: "uni" },
-  { id: "c37", from: "notif-svc",      to: "email-svc",    kind: "api",   label: "Send email",         layers: ["architecture", "api"], direction: "uni" },
-  { id: "c38", from: "notif-svc",      to: "sms-svc",      kind: "api",   label: "Send SMS",           layers: ["architecture", "api"], direction: "uni" },
+  { id: "c37", from: "notif-svc",      to: "email-svc",    kind: "api",   label: "Send email",         layers: ["architecture"], direction: "uni" },
+  { id: "c38", from: "notif-svc",      to: "sms-svc",      kind: "api",   label: "Send SMS",           layers: ["architecture"], direction: "uni" },
   { id: "c39", from: "payment-svc",    to: "fraud-svc",    kind: "api",   label: "Fraud check",        layers: ["architecture", "api"], direction: "bi" },
   { id: "c40", from: "payment-svc",    to: "billing-svc",  kind: "api",   label: "Record payment",     layers: ["architecture", "api"], direction: "uni" },
   { id: "c41", from: "auth-svc",       to: "user-svc",     kind: "api",   label: "Identity lookup",    layers: ["architecture", "api"], direction: "bi" },
