@@ -523,6 +523,14 @@ const AntColonyHero = () => {
       const n2 = NODE_MAP.get(conn.to);
       if (!n1 || !n2) continue;
 
+      const isTrailAnt = trailConnIds.has(conn.id);
+      // When a trail is active, dim non-trail ants heavily
+      if (activeTrail && !isTrailAnt) {
+        ant.progress += ant.speed;
+        if (ant.progress >= 1) { ants.splice(i, 1); }
+        continue;
+      }
+
       const w1x = n1.x * vw, w1y = n1.y * vh;
       const w2x = n2.x * vw, w2y = n2.y * vh;
       const cpW = getControlPoint({ ...n1, x: w1x, y: w1y } as any, { ...n2, x: w2x, y: w2y } as any, 1, 1);
@@ -534,18 +542,21 @@ const AntColonyHero = () => {
         pheromones.push({ x: wp.x, y: wp.y, opacity: 0.8, size: ant.size * 1.5 });
       }
 
+      const antColor = isTrailAnt && trailData ? trailData.color : PAL.accent;
+      const antGlowAlpha = isTrailAnt ? 0.45 : 0.3;
+
       // Glow
       const glowGrad = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, ant.size * 5 * zoom);
-      glowGrad.addColorStop(0, "hsla(16,85%,56%,0.3)");
+      glowGrad.addColorStop(0, antColor.replace(")", `,${antGlowAlpha})`).replace("hsl(", "hsla("));
       glowGrad.addColorStop(1, "transparent");
       ctx.beginPath();
-      ctx.arc(sp.x, sp.y, ant.size * 5 * zoom, 0, Math.PI * 2);
+      ctx.arc(sp.x, sp.y, ant.size * (isTrailAnt ? 6 : 5) * zoom, 0, Math.PI * 2);
       ctx.fillStyle = glowGrad;
       ctx.fill();
 
       // Body segments
-      const sz = ant.size * zoom;
-      ctx.fillStyle = PAL.accent;
+      const sz = ant.size * (isTrailAnt ? 1.3 : 1) * zoom;
+      ctx.fillStyle = antColor;
       ctx.beginPath(); ctx.arc(sp.x, sp.y, sz, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(sp.x - sz * 1.3, sp.y, sz * 0.7, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(sp.x + sz * 1.3, sp.y, sz * 0.65, 0, Math.PI * 2); ctx.fill();
