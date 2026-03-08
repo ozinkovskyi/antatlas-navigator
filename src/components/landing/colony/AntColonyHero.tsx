@@ -45,9 +45,9 @@ const PAL_DARK = {
   cyan:        "hsl(195,75%,55%)",
   cyanGlow:    "hsla(195,75%,55%,0.30)",
   cyanSoft:    "hsla(195,75%,55%,0.10)",
-  rose:        "hsl(320,45%,65%)",
-  roseGlow:    "hsla(320,45%,65%,0.25)",
-  roseSoft:    "hsla(320,45%,65%,0.08)",
+  rose:        "hsl(85,55%,52%)",
+  roseGlow:    "hsla(85,55%,52%,0.28)",
+  roseSoft:    "hsla(85,55%,52%,0.10)",
   tunnelBase:  "hsla(220,20%,20%,0.40)",
   tunnelHover: "hsla(16,85%,56%,0.20)",
   nodeBody:    "hsl(222,25%,12%)",
@@ -56,7 +56,7 @@ const PAL_DARK = {
   mfeFill:     "hsl(195,22%,13%)",
   dbFill:      "hsl(222,28%,12%)",
   eventFill:   "hsl(222,22%,14%)",
-  svcFill:     "hsl(175,18%,12%)",
+  svcFill:     "hsl(85,15%,12%)",
   infraFill:   "hsl(258,22%,14%)",
   extFill:     "hsl(45,20%,14%)",
   bandAlt:     "hsla(220,20%,10%,0.3)",
@@ -94,9 +94,9 @@ const PAL_LIGHT = {
   cyan:        "hsl(195,65%,38%)",
   cyanGlow:    "hsla(195,65%,38%,0.25)",
   cyanSoft:    "hsla(195,65%,38%,0.08)",
-  rose:        "hsl(320,35%,48%)",
-  roseGlow:    "hsla(320,35%,48%,0.20)",
-  roseSoft:    "hsla(320,35%,48%,0.06)",
+  rose:        "hsl(85,40%,35%)",
+  roseGlow:    "hsla(85,40%,35%,0.22)",
+  roseSoft:    "hsla(85,40%,35%,0.07)",
   tunnelBase:  "hsla(220,14%,78%,0.60)",
   tunnelHover: "hsla(16,80%,46%,0.18)",
   nodeBody:    "hsl(0,0%,100%)",
@@ -104,7 +104,7 @@ const PAL_LIGHT = {
   mfeFill:     "hsl(195,18%,97%)",
   dbFill:      "hsl(220,25%,96%)",
   eventFill:   "hsl(16,20%,97%)",
-  svcFill:     "hsl(175,15%,97%)",
+  svcFill:     "hsl(85,12%,97%)",
   infraFill:   "hsl(258,18%,97%)",
   extFill:     "hsl(45,25%,97%)",
   bandAlt:     "hsla(225,14%,90%,0.6)",
@@ -124,7 +124,7 @@ function getKindStyle(PAL: Palette, kind: string) {
     case "event-bus":       return { fill: PAL.eventFill, border: PAL.accent, borderAlpha: 0.55, glow: PAL.accentSoft, accentColor: PAL.accent };
     case "infrastructure":  return { fill: PAL.infraFill, border: PAL.purple, borderAlpha: 0.55, glow: PAL.purpleSoft, accentColor: PAL.purple };
     case "external":        return { fill: PAL.extFill, border: PAL.amber, borderAlpha: 0.55, glow: PAL.amberSoft, accentColor: PAL.amber };
-    default:                return { fill: PAL.svcFill, border: PAL.teal, borderAlpha: 0.45, glow: PAL.tealSoft, accentColor: PAL.teal };
+    default:                return { fill: PAL.svcFill, border: PAL.rose, borderAlpha: 0.5, glow: PAL.roseSoft, accentColor: PAL.rose };
   }
 }
 
