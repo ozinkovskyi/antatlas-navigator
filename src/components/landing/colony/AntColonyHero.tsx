@@ -1349,30 +1349,29 @@ const AntColonyHero = () => {
         )}
       </div>
 
-      {/* Enhanced legend */}
+      {/* Enhanced legend — clickable */}
       <div className="absolute bottom-3 right-3 z-20 hidden sm:block">
         <div className="flex flex-col gap-1.5 px-3 py-2.5 rounded-lg bg-card/70 backdrop-blur-sm border border-border/50">
-          {/* Node types */}
-          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">Nodes</p>
+          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">Nodes <span className="opacity-50 normal-case font-normal">(click for info)</span></p>
           <div className="flex items-center gap-3 text-[10px] text-muted-foreground flex-wrap">
-            <span className="flex items-center gap-1.5">
+            <button onClick={() => setSelectedKind(selectedKind === "microfrontend" ? null : "microfrontend")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "microfrontend" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <svg viewBox="0 0 16 12" className="w-4 h-3"><rect x="1" y="1" width="14" height="10" rx="2" fill="none" stroke={PAL.teal} strokeWidth="1.2" /><line x1="1" y1="4" x2="15" y2="4" stroke={PAL.teal} strokeWidth="0.8" opacity="0.5" /><circle cx="3.5" cy="2.5" r="0.8" fill="hsl(0,70%,55%)" /><circle cx="5.5" cy="2.5" r="0.8" fill="hsl(45,80%,55%)" /><circle cx="7.5" cy="2.5" r="0.8" fill="hsl(130,55%,45%)" /></svg> MFE
-            </span>
-            <span className="flex items-center gap-1.5">
+            </button>
+            <button onClick={() => setSelectedKind(selectedKind === "service" ? null : "service")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "service" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13.5,3.5 13.5,8.5 7,11.5 0.5,8.5 0.5,3.5" fill="none" stroke={PAL.borderLt} strokeWidth="1.2" /></svg> Service
-            </span>
-            <span className="flex items-center gap-1.5">
+            </button>
+            <button onClick={() => setSelectedKind(selectedKind === "database" ? null : "database")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "database" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <svg viewBox="0 0 12 16" className="w-3 h-4"><ellipse cx="6" cy="5" rx="5" ry="3.5" fill="none" stroke={PAL.blue} strokeWidth="1.2" /><path d="M1 5v6c0 2 2.2 3.5 5 3.5s5-1.5 5-3.5V5" fill="none" stroke={PAL.blue} strokeWidth="1.2" /></svg> DB
-            </span>
-            <span className="flex items-center gap-1.5">
+            </button>
+            <button onClick={() => setSelectedKind(selectedKind === "event-bus" ? null : "event-bus")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "event-bus" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <svg viewBox="0 0 16 10" className="w-4 h-2.5"><polygon points="2,1 12,1 15,5 12,9 2,9 5,5" fill="none" stroke={PAL.accent} strokeWidth="1.2" /></svg> Event Bus
-            </span>
-            <span className="flex items-center gap-1.5">
+            </button>
+            <button onClick={() => setSelectedKind(selectedKind === "infrastructure" ? null : "infrastructure")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "infrastructure" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <svg viewBox="0 0 14 14" className="w-3.5 h-3.5"><polygon points="7,0.5 13,2 13.5,7.5 10,13 4,13 0.5,7.5 1,2" fill="none" stroke={PAL.purple} strokeWidth="1.2" /></svg> Infra
-            </span>
-            <span className="flex items-center gap-1.5">
+            </button>
+            <button onClick={() => setSelectedKind(selectedKind === "external" ? null : "external")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "external" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <svg viewBox="0 0 16 12" className="w-4 h-3"><ellipse cx="8" cy="8" rx="6.5" ry="3.5" fill="none" stroke={PAL.amber} strokeWidth="1" /><circle cx="8" cy="4" r="3.5" fill="none" stroke={PAL.amber} strokeWidth="1" /><circle cx="4" cy="6.5" r="2.5" fill="none" stroke={PAL.amber} strokeWidth="0.8" /><circle cx="12" cy="6.5" r="2.5" fill="none" stroke={PAL.amber} strokeWidth="0.8" /></svg> External
-            </span>
+            </button>
           </div>
           {/* Connection types */}
           <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Connections</p>
@@ -1399,6 +1398,174 @@ const AntColonyHero = () => {
           </div>
         </div>
       </div>
+
+      {/* Entity kind explanation panel */}
+      {selectedKind && (() => {
+        const ENTITY_EXPLANATIONS: Record<string, { title: string; shape: string; standard: string; color: string; definition: string; responsibilities: string[]; patterns: string[]; examples: string[]; whyThisShape: string }> = {
+          microfrontend: {
+            title: "Micro-Frontend (MFE)",
+            shape: "Rounded Rectangle with Browser Bar",
+            standard: "C4 Model / UML Component Diagram",
+            color: PAL.teal,
+            definition: "An independently deployable frontend module that owns a specific business domain's UI. Each MFE is developed, tested, and deployed by an autonomous team, composed at runtime via Module Federation or iframe isolation.",
+            responsibilities: [
+              "Own a vertical slice of the UI (e.g., Checkout, Catalog, Account)",
+              "Independent deployment without affecting other MFEs",
+              "Share common dependencies via the App Shell",
+              "Communicate with other MFEs via custom events or shared state",
+            ],
+            patterns: ["Module Federation (Webpack 5)", "Single-SPA", "Web Components", "iFrame isolation", "App Shell pattern"],
+            examples: ["Checkout MFE", "Catalog MFE", "Account MFE", "Admin Panel"],
+            whyThisShape: "The rounded rectangle with a browser tab bar (three colored dots) visually represents a browser window — the natural home of a frontend component. This is the C4 Model convention for UI components.",
+          },
+          service: {
+            title: "Service (Microservice)",
+            shape: "Hexagon",
+            standard: "Hexagonal Architecture (Ports & Adapters)",
+            color: PAL.accent,
+            definition: "A self-contained backend service that encapsulates a specific business capability. Each service owns its data, exposes APIs, and communicates with other services via synchronous (REST/gRPC) or asynchronous (events) protocols.",
+            responsibilities: [
+              "Encapsulate a single business domain (e.g., Orders, Payments, Auth)",
+              "Own its database — no shared DB across services",
+              "Expose well-defined API contracts (REST, gRPC, GraphQL)",
+              "Publish domain events for eventual consistency",
+            ],
+            patterns: ["Hexagonal Architecture (Ports & Adapters)", "Domain-Driven Design (DDD)", "CQRS", "Saga pattern", "Circuit Breaker", "Outbox pattern"],
+            examples: ["Auth Service", "Order Service", "Payment Service", "Notification Service"],
+            whyThisShape: "The hexagon comes from Alistair Cockburn's Hexagonal Architecture (2005). Each side of the hexagon represents a port — an entry/exit point for the service. This is the de facto standard for visualizing microservices.",
+          },
+          database: {
+            title: "Database / Data Store",
+            shape: "Cylinder",
+            standard: "UML / ER Diagram (since 1970s)",
+            color: PAL.blue,
+            definition: "A persistent data store responsible for durable storage of domain data. Each service owns its database (Database-per-Service pattern). Different data stores are chosen based on access patterns: RDBMS for ACID transactions, NoSQL for flexible schemas, caches for low-latency reads.",
+            responsibilities: [
+              "Persistent data storage with ACID guarantees (RDBMS) or BASE (NoSQL)",
+              "Query optimization via indexes, materialized views",
+              "Data replication for high availability",
+              "Backup, point-in-time recovery, and disaster recovery",
+            ],
+            patterns: ["Database-per-Service", "CQRS Read Models", "Event Store", "Cache-Aside", "Sharding", "Read Replicas"],
+            examples: ["PostgreSQL (Orders DB)", "MongoDB (Reviews)", "Redis (Cache)", "Elasticsearch (Search Index)", "S3 (Object Storage)"],
+            whyThisShape: "The cylinder has been the universal symbol for databases since Peter Chen's ER diagrams in the 1970s. It represents a physical disk/storage device — instantly recognizable across all system design notations.",
+          },
+          "event-bus": {
+            title: "Event Bus / Message Broker",
+            shape: "Arrow-Tube (Pipeline)",
+            standard: "AWS Architecture / AsyncAPI",
+            color: PAL.accent,
+            definition: "An asynchronous messaging infrastructure that decouples producers from consumers. Events flow through topics/queues, enabling eventual consistency, event sourcing, and reactive architectures. The arrow-tube shape represents the directional flow of messages.",
+            responsibilities: [
+              "Decouple services via publish/subscribe messaging",
+              "Guarantee message ordering within partitions",
+              "Enable event sourcing and CQRS patterns",
+              "Handle backpressure and dead-letter routing",
+            ],
+            patterns: ["Pub/Sub", "Event Sourcing", "CQRS", "Competing Consumers", "Dead Letter Queue", "Saga (choreography)", "Outbox pattern"],
+            examples: ["Apache Kafka (50K events/sec)", "AWS SQS (async jobs)", "Dead Letter Queue", "Schema Registry"],
+            whyThisShape: "The arrow-tube/pipeline shape (from AWS architecture diagrams) visually communicates directional message flow — data enters one side, gets processed, and exits the other. The pointed ends indicate unidirectional streaming.",
+          },
+          infrastructure: {
+            title: "Infrastructure / Platform",
+            shape: "Octagon",
+            standard: "ArchiMate 3.x (Technology Layer)",
+            color: PAL.purple,
+            definition: "Cross-cutting platform components that provide foundational capabilities to all services. Infrastructure nodes handle concerns like networking, security, observability, and service discovery — they are not business-domain specific but enable the entire system to function.",
+            responsibilities: [
+              "Service discovery and health checking",
+              "Mutual TLS and zero-trust networking",
+              "Secret management and rotation",
+              "Observability (metrics, tracing, logging)",
+            ],
+            patterns: ["Service Mesh (Sidecar)", "Infrastructure as Code", "GitOps", "Zero-Trust Security", "Observability stack (RED/USE methods)"],
+            examples: ["Service Mesh (Istio)", "WAF", "Load Balancer", "Secret Manager", "Monitoring (Prometheus)"],
+            whyThisShape: "The octagon comes from ArchiMate's Technology Layer notation. Its gear-like appearance suggests infrastructure machinery — the underlying platform that powers everything. Stop-sign shape also implies 'gatekeeper' (security, access control).",
+          },
+          external: {
+            title: "External System",
+            shape: "Cloud",
+            standard: "C4 Model / UML Deployment Diagram",
+            color: PAL.amber,
+            definition: "A third-party system or actor outside the system boundary. External systems include end users, partner APIs, SaaS integrations (Stripe, Twilio), and CDN providers. They are outside your control and require defensive programming (timeouts, retries, circuit breakers).",
+            responsibilities: [
+              "Provide or consume APIs across trust boundaries",
+              "Enforce SLA agreements and rate limits",
+              "Handle authentication (API keys, OAuth, mTLS)",
+              "Monitor third-party availability and latency",
+            ],
+            patterns: ["Anti-Corruption Layer", "Circuit Breaker", "Adapter pattern", "Webhook with retry", "Idempotency keys"],
+            examples: ["Stripe (payments)", "Twilio (SMS)", "SendGrid (email)", "CDN Edge", "Partner APIs"],
+            whyThisShape: "The cloud shape is the C4 Model and UML standard for external systems — something outside your system boundary that you interact with but don't control. Cloud = 'out there, beyond your infrastructure.'",
+          },
+        };
+        const info = ENTITY_EXPLANATIONS[selectedKind];
+        if (!info) return null;
+        return (
+          <div className="absolute bottom-3 left-3 z-40 w-[340px] max-h-[80%] overflow-y-auto rounded-xl border border-border bg-card/95 backdrop-blur-md shadow-2xl animate-in slide-in-from-bottom-2 fade-in-0 duration-200">
+            {/* Header */}
+            <div className="sticky top-0 bg-card/95 backdrop-blur-md px-4 py-3 border-b border-border flex items-center justify-between z-10">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full" style={{ background: info.color }} />
+                  <h3 className="text-sm font-bold text-foreground">{info.title}</h3>
+                </div>
+                <p className="text-[10px] text-muted-foreground mt-0.5 ml-5">
+                  Shape: {info.shape} · {info.standard}
+                </p>
+              </div>
+              <button onClick={() => setSelectedKind(null)} className="w-6 h-6 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors">
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* Definition */}
+            <div className="px-4 py-3 border-b border-border/50">
+              <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider mb-1.5">Definition</p>
+              <p className="text-[11px] text-muted-foreground leading-relaxed">{info.definition}</p>
+            </div>
+
+            {/* Responsibilities */}
+            <div className="px-4 py-3 border-b border-border/50">
+              <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider mb-1.5">Core Responsibilities</p>
+              <ul className="space-y-1">
+                {info.responsibilities.map((r, i) => (
+                  <li key={i} className="flex items-start gap-2 text-[11px] text-muted-foreground leading-relaxed">
+                    <span className="w-1 h-1 rounded-full mt-[6px] shrink-0" style={{ background: info.color }} />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Design Patterns */}
+            <div className="px-4 py-3 border-b border-border/50">
+              <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider mb-1.5">Related Patterns</p>
+              <div className="flex flex-wrap gap-1">
+                {info.patterns.map((p, i) => (
+                  <span key={i} className="text-[10px] px-2 py-0.5 rounded-full bg-secondary/80 text-foreground/80 font-medium border border-border/30">{p}</span>
+                ))}
+              </div>
+            </div>
+
+            {/* Examples on this map */}
+            <div className="px-4 py-3 border-b border-border/50">
+              <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider mb-1.5">Examples on This Map</p>
+              <div className="flex flex-wrap gap-1">
+                {info.examples.map((ex, i) => (
+                  <span key={i} className="text-[10px] px-2 py-0.5 rounded-full border font-medium" style={{ borderColor: info.color + "40", color: info.color }}>{ex}</span>
+                ))}
+              </div>
+            </div>
+
+            {/* Why this shape */}
+            <div className="px-4 py-3">
+              <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider mb-1.5">Why This Shape?</p>
+              <p className="text-[11px] text-muted-foreground leading-relaxed italic">{info.whyThisShape}</p>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Ambient glow */}
       <div className="absolute -inset-4 -z-10 bg-accent/6 blur-3xl rounded-full pointer-events-none" />
