@@ -11,6 +11,11 @@ const MAX_ANTS = 30;
 const MAX_PHEROMONES = 400;
 const MOBILE_BREAKPOINT = 640;
 
+// ─── Precomputed lookups ─────────────────────────────────────────────────────
+
+const NODE_MAP = new Map<string, ColonyNode>();
+for (const n of NODES) NODE_MAP.set(n.id, n);
+
 // ─── Palette (HSL matching design tokens) ────────────────────────────────────
 
 const PAL_DARK = {
@@ -31,10 +36,16 @@ const PAL_DARK = {
   blue:        "hsl(220,80%,62%)",
   blueGlow:    "hsla(220,80%,62%,0.30)",
   blueSoft:    "hsla(220,80%,62%,0.10)",
+  purple:      "hsl(260,65%,60%)",
   tunnelBase:  "hsla(220,20%,20%,0.40)",
   tunnelHover: "hsla(16,85%,56%,0.20)",
   nodeBody:    "hsl(222,25%,12%)",
   nodeBodyHov: "hsl(222,22%,16%)",
+  // Tinted fills per kind
+  mfeFill:     "hsl(222,25%,13%)",
+  dbFill:      "hsl(222,28%,12%)",
+  eventFill:   "hsl(222,22%,14%)",
+  svcFill:     "hsl(222,25%,12%)",
   bandAlt:     "hsla(220,20%,10%,0.3)",
   bandSep:     "hsla(220,18%,22%,0.3)",
   bgGrad0:     "hsl(222,28%,8%)",
@@ -61,10 +72,15 @@ const PAL_LIGHT = {
   blue:        "hsl(220,65%,45%)",
   blueGlow:    "hsla(220,65%,45%,0.25)",
   blueSoft:    "hsla(220,65%,45%,0.08)",
+  purple:      "hsl(260,55%,50%)",
   tunnelBase:  "hsla(220,14%,78%,0.60)",
   tunnelHover: "hsla(16,80%,46%,0.18)",
   nodeBody:    "hsl(0,0%,100%)",
   nodeBodyHov: "hsl(220,18%,96%)",
+  mfeFill:     "hsl(175,20%,97%)",
+  dbFill:      "hsl(220,25%,96%)",
+  eventFill:   "hsl(16,20%,97%)",
+  svcFill:     "hsl(0,0%,100%)",
   bandAlt:     "hsla(225,14%,90%,0.6)",
   bandSep:     "hsla(220,12%,76%,0.5)",
   bgGrad0:     "hsl(225,14%,94%)",
@@ -75,26 +91,24 @@ const PAL_LIGHT = {
 
 type Palette = typeof PAL_DARK;
 
-function getKindColors(PAL: Palette) {
-  return {
-    service:        { fill: PAL.nodeBody, border: PAL.borderLt,  glow: PAL.accentSoft },
-    microfrontend:  { fill: PAL.nodeBody, border: PAL.tealGlow.replace("0.30","0.35").replace("0.20","0.35"), glow: PAL.tealSoft },
-    database:       { fill: PAL.nodeBody, border: PAL.blueGlow.replace("0.30","0.35").replace("0.20","0.35"), glow: PAL.blueSoft },
-    "event-bus":    { fill: PAL.nodeBody, border: PAL.accentGlow.replace("0.35","0.35").replace("0.25","0.35"), glow: PAL.accentSoft },
-  };
+function getKindStyle(PAL: Palette, kind: string) {
+  switch (kind) {
+    case "microfrontend": return { fill: PAL.mfeFill, border: PAL.teal, borderAlpha: 0.55, glow: PAL.tealSoft, accentColor: PAL.teal };
+    case "database":      return { fill: PAL.dbFill,  border: PAL.blue, borderAlpha: 0.55, glow: PAL.blueSoft, accentColor: PAL.blue };
+    case "event-bus":     return { fill: PAL.eventFill, border: PAL.accent, borderAlpha: 0.55, glow: PAL.accentSoft, accentColor: PAL.accent };
+    default:              return { fill: PAL.svcFill, border: PAL.borderLt, borderAlpha: 0.8, glow: PAL.accentSoft, accentColor: PAL.accent };
+  }
 }
 
 function getConnStyles(PAL: Palette, isDark: boolean) {
   return {
-    api:   { color: PAL.borderLt, dash: [] as number[], width: isDark ? 1 : 1.2 },
-    event: { color: isDark ? "hsla(16,85%,56%,0.3)" : "hsla(16,80%,46%,0.35)", dash: [6, 4], width: isDark ? 1 : 1.2 },
-    data:  { color: isDark ? "hsla(220,80%,62%,0.25)" : "hsla(220,65%,45%,0.30)", dash: [3, 5], width: isDark ? 1 : 1.2 },
+    api:   { color: isDark ? "hsla(220,18%,35%,0.5)" : "hsla(220,12%,60%,0.5)", dash: [] as number[], width: isDark ? 1 : 1.2, label: "API" },
+    event: { color: isDark ? "hsla(16,85%,56%,0.4)" : "hsla(16,80%,46%,0.4)", dash: [6, 4], width: isDark ? 1.2 : 1.4, label: "Event" },
+    data:  { color: isDark ? "hsla(220,80%,62%,0.3)" : "hsla(220,65%,45%,0.35)", dash: [3, 5], width: isDark ? 1 : 1.2, label: "Data" },
   };
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
-
-function lerp(a: number, b: number, t: number) { return a + (b - a) * t; }
 
 function quadBezier(ax: number, ay: number, cx: number, cy: number, bx: number, by: number, t: number) {
   const u = 1 - t;
@@ -126,20 +140,15 @@ function distToQuadBezier(px: number, py: number, ax: number, ay: number, cx: nu
 function drawNodeShape(ctx: CanvasRenderingContext2D, kind: string, x: number, y: number, w: number, h: number) {
   switch (kind) {
     case "microfrontend": {
-      // Pill / capsule
-      const r = h / 2;
+      // Rounded rectangle with extra radius (pill-like)
+      const r = Math.min(h / 2, 10);
       ctx.beginPath();
-      ctx.moveTo(x - w / 2 + r, y - h / 2);
-      ctx.lineTo(x + w / 2 - r, y - h / 2);
-      ctx.arc(x + w / 2 - r, y, r, -Math.PI / 2, Math.PI / 2);
-      ctx.lineTo(x - w / 2 + r, y + h / 2);
-      ctx.arc(x - w / 2 + r, y, r, Math.PI / 2, -Math.PI / 2);
-      ctx.closePath();
+      ctx.roundRect(x - w / 2, y - h / 2, w, h, r);
       break;
     }
     case "database": {
-      // Cylinder shape (simplified as rounded rect with flat top/bottom arcs)
-      const ry = h * 0.18;
+      // Cylinder body
+      const ry = h * 0.2;
       ctx.beginPath();
       ctx.ellipse(x, y - h / 2 + ry, w / 2, ry, 0, Math.PI, 0);
       ctx.lineTo(x + w / 2, y + h / 2 - ry);
@@ -148,26 +157,49 @@ function drawNodeShape(ctx: CanvasRenderingContext2D, kind: string, x: number, y
       break;
     }
     case "event-bus": {
-      // Hexagon
-      const r = Math.min(w, h) / 2;
+      // Diamond / rhombus
       ctx.beginPath();
-      for (let i = 0; i < 6; i++) {
-        const angle = (Math.PI / 3) * i - Math.PI / 6;
-        const px = x + r * Math.cos(angle);
-        const py = y + r * Math.sin(angle);
-        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      }
+      ctx.moveTo(x, y - h / 2);
+      ctx.lineTo(x + w / 2, y);
+      ctx.lineTo(x, y + h / 2);
+      ctx.lineTo(x - w / 2, y);
       ctx.closePath();
       break;
     }
     default: {
-      // Rounded rectangle (service)
-      const rr = 6;
+      // Service: standard rounded rectangle
       ctx.beginPath();
-      ctx.roundRect(x - w / 2, y - h / 2, w, h, rr);
+      ctx.roundRect(x - w / 2, y - h / 2, w, h, 6);
       break;
     }
   }
+}
+
+/** Draw the database top ellipse cap */
+function drawCylinderCap(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, fillColor: string, strokeColor: string, lineWidth: number) {
+  const ry = h * 0.2;
+  ctx.beginPath();
+  ctx.ellipse(x, y - h / 2 + ry, w / 2, ry, 0, 0, Math.PI * 2);
+  ctx.fillStyle = fillColor;
+  ctx.fill();
+  ctx.strokeStyle = strokeColor;
+  ctx.lineWidth = lineWidth;
+  ctx.stroke();
+}
+
+/** Draw a small directional arrow at the end of a connection */
+function drawArrow(ctx: CanvasRenderingContext2D, x: number, y: number, angle: number, size: number, color: string) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(angle);
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(-size, -size * 0.45);
+  ctx.lineTo(-size, size * 0.45);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.restore();
 }
 
 // ─── Component ───────────────────────────────────────────────────────────────
@@ -180,12 +212,10 @@ const AntColonyHero = () => {
   const dprRef = useRef(1);
   const sizeRef = useRef({ w: 0, h: 0 });
 
-  // Camera
   const camRef = useRef<Camera>({ x: 0, y: 0, zoom: 1 });
   const camInitRef = useRef(false);
   const dragRef = useRef<{ dragging: boolean; lastX: number; lastY: number }>({ dragging: false, lastX: 0, lastY: 0 });
 
-  // State
   const antsRef = useRef<Ant[]>([]);
   const pheromoneRef = useRef<PheromoneSegment[]>([]);
   const hoveredNodeRef = useRef<string | null>(null);
@@ -200,7 +230,6 @@ const AntColonyHero = () => {
   const [selectedNode, setSelectedNode] = useState<ColonyNode | null>(null);
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
 
-  // Watch theme changes
   useEffect(() => {
     const check = () => setIsDark(document.documentElement.classList.contains("dark"));
     const observer = new MutationObserver(check);
@@ -209,14 +238,12 @@ const AntColonyHero = () => {
   }, []);
 
   const PAL = isDark ? PAL_DARK : PAL_LIGHT;
-  const KIND_COLORS = useMemo(() => getKindColors(PAL), [PAL]);
   const CONN_STYLES = useMemo(() => getConnStyles(PAL, isDark), [PAL, isDark]);
 
   const getNodeTrails = useCallback((nodeId: string) => {
     return FEATURE_TRAILS.filter(t => t.path.includes(nodeId));
   }, []);
 
-  // Filtered data
   const visibleNodes = useMemo(() => NODES.filter(n => n.layers.includes(activeLayer)), [activeLayer]);
   const visibleConns = useMemo(() => {
     const nodeIds = new Set(visibleNodes.map(n => n.id));
@@ -228,7 +255,6 @@ const AntColonyHero = () => {
     return FEATURE_TRAILS.find(t => t.id === activeTrail) ?? null;
   }, [activeTrail]);
 
-  // Trail-related connection ids for highlighting
   const trailConnIds = useMemo(() => {
     if (!trailData) return new Set<string>();
     const ids = new Set<string>();
@@ -245,14 +271,11 @@ const AntColonyHero = () => {
 
   // ── Resize ──
   const centerCamera = useCallback((w: number, h: number) => {
-    // Content spans x: 0.04..0.96, y: 0.03..0.92 in normalized coords
-    // World coords = normalized * canvas size
     const contentCenterX = 0.5 * w;
     const contentCenterY = 0.48 * h;
-    // Fit zoom: content spans ~0.92 of w and ~0.89 of h
     const zoomX = w / (0.96 * w);
     const zoomY = h / (0.92 * h);
-    const fitZoom = Math.min(zoomX, zoomY) * 0.88; // slight padding
+    const fitZoom = Math.min(zoomX, zoomY) * 0.88;
     camRef.current = { x: contentCenterX, y: contentCenterY, zoom: fitZoom };
   }, []);
 
@@ -275,7 +298,6 @@ const AntColonyHero = () => {
     }
   }, [centerCamera]);
 
-  // ── Spawn ant ──
   const spawnAnt = useCallback(() => {
     if (antsRef.current.length >= (isMobile ? 10 : MAX_ANTS)) return;
     const conns = visibleConns;
@@ -290,7 +312,6 @@ const AntColonyHero = () => {
     });
   }, [visibleConns, isMobile]);
 
-  // ── World ↔ Screen transforms ──
   const worldToScreen = useCallback((wx: number, wy: number) => {
     const cam = camRef.current;
     return {
@@ -321,12 +342,9 @@ const AntColonyHero = () => {
     const hovNode = hoveredNodeRef.current;
     const hovConn = hoveredConnRef.current;
     const mobile = w < MOBILE_BREAKPOINT;
+    const vw = w, vh = h;
 
-    // Virtual canvas size
-    const vw = w;
-    const vh = h;
-
-    // ── Background gradient ──
+    // ── Background ──
     const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
     bgGrad.addColorStop(0, PAL.bgGrad0);
     bgGrad.addColorStop(0.4, PAL.bgGrad1);
@@ -334,7 +352,7 @@ const AntColonyHero = () => {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // ── Depth layers (subtle horizontal bands) ──
+    // ── Depth layers ──
     ctx.save();
     ctx.globalAlpha = 0.25;
     const layerBands = [
@@ -351,7 +369,6 @@ const AntColonyHero = () => {
         ctx.fillStyle = PAL.bandAlt;
         ctx.fillRect(0, sy, w, sh);
       }
-      // Separator
       if (i > 0) {
         ctx.strokeStyle = PAL.bandSep;
         ctx.lineWidth = 1;
@@ -362,10 +379,9 @@ const AntColonyHero = () => {
         ctx.stroke();
         ctx.setLineDash([]);
       }
-      // Label
       if (!mobile) {
         ctx.fillStyle = PAL.textMuted;
-        ctx.globalAlpha = 0.45;
+        ctx.globalAlpha = 0.5;
         ctx.font = `600 ${Math.max(9, 10 * zoom)}px "Space Grotesk", system-ui, sans-serif`;
         ctx.textAlign = "left";
         ctx.fillText(band.label, 14, sy + 18 * zoom);
@@ -374,9 +390,9 @@ const AntColonyHero = () => {
     }
     ctx.restore();
 
-    // ── Helper: get node screen position ──
+    // ── Helper: get node screen position (using Map) ──
     const getNodePos = (nodeId: string) => {
-      const n = NODES.find(nd => nd.id === nodeId);
+      const n = NODE_MAP.get(nodeId);
       if (!n) return { x: 0, y: 0 };
       return worldToScreen(n.x * vw, n.y * vh);
     };
@@ -386,10 +402,10 @@ const AntColonyHero = () => {
       return base * (n.size ?? 1) * zoom;
     };
 
-    // ── Draw connections (tunnels) ──
+    // ── Draw connections ──
     for (const conn of conns) {
-      const n1 = NODES.find(n => n.id === conn.from);
-      const n2 = NODES.find(n => n.id === conn.to);
+      const n1 = NODE_MAP.get(conn.from);
+      const n2 = NODE_MAP.get(conn.to);
       if (!n1 || !n2) continue;
 
       const p1 = getNodePos(conn.from);
@@ -415,7 +431,6 @@ const AntColonyHero = () => {
         ctx.globalAlpha = 0.6 + Math.sin(t * 3) * 0.2;
         ctx.setLineDash([]);
         ctx.stroke();
-        // Glow
         ctx.strokeStyle = trailData.color;
         ctx.lineWidth = 8 * zoom;
         ctx.globalAlpha = 0.12 + Math.sin(t * 3) * 0.06;
@@ -441,6 +456,18 @@ const AntColonyHero = () => {
         ctx.globalAlpha = 1;
       }
       ctx.setLineDash([]);
+
+      // ── Directional arrow (at 85% of the curve) ──
+      if (!activeTrail || isTrail) {
+        const t85 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.82);
+        const t90 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.88);
+        const angle = Math.atan2(t90.y - t85.y, t90.x - t85.x);
+        const arrowSize = Math.max(3, 5 * zoom);
+        const arrowColor = isTrail && trailData ? trailData.color : (isHovered ? PAL.accent : style.color);
+        ctx.globalAlpha = isTrail ? 0.7 : (isHovered ? 0.8 : (activeTrail ? 0.15 : 0.4));
+        drawArrow(ctx, t90.x, t90.y, angle, arrowSize, arrowColor);
+        ctx.globalAlpha = 1;
+      }
     }
 
     // ── Pheromone trails ──
@@ -466,23 +493,22 @@ const AntColonyHero = () => {
       const conn = conns[ant.connectionIdx % conns.length];
       if (!conn) { ants.splice(i, 1); continue; }
 
-      const n1 = NODES.find(n => n.id === conn.from);
-      const n2 = NODES.find(n => n.id === conn.to);
+      const n1 = NODE_MAP.get(conn.from);
+      const n2 = NODE_MAP.get(conn.to);
       if (!n1 || !n2) continue;
 
       const w1x = n1.x * vw, w1y = n1.y * vh;
       const w2x = n2.x * vw, w2y = n2.y * vh;
-      const cp = getControlPoint({ ...n1, x: w1x, y: w1y } as any, { ...n2, x: w2x, y: w2y } as any, 1, 1);
+      const cpW = getControlPoint({ ...n1, x: w1x, y: w1y } as any, { ...n2, x: w2x, y: w2y } as any, 1, 1);
       const prog = ant.reverse ? 1 - ant.progress : ant.progress;
-      const wp = quadBezier(w1x, w1y, cp.cx, cp.cy, w2x, w2y, prog);
+      const wp = quadBezier(w1x, w1y, cpW.cx, cpW.cy, w2x, w2y, prog);
       const sp = worldToScreen(wp.x, wp.y);
 
-      // Pheromone deposit
       if (pheromones.length < MAX_PHEROMONES && Math.random() > 0.6) {
         pheromones.push({ x: wp.x, y: wp.y, opacity: 0.8, size: ant.size * 1.5 });
       }
 
-      // Ant glow
+      // Glow
       const glowGrad = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, ant.size * 5 * zoom);
       glowGrad.addColorStop(0, "hsla(16,85%,56%,0.3)");
       glowGrad.addColorStop(1, "transparent");
@@ -491,18 +517,12 @@ const AntColonyHero = () => {
       ctx.fillStyle = glowGrad;
       ctx.fill();
 
-      // Ant body (abstract: 3 segments)
+      // Body segments
       const sz = ant.size * zoom;
       ctx.fillStyle = PAL.accent;
-      ctx.beginPath();
-      ctx.arc(sp.x, sp.y, sz, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(sp.x - sz * 1.3, sp.y, sz * 0.7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(sp.x + sz * 1.3, sp.y, sz * 0.65, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.arc(sp.x, sp.y, sz, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(sp.x - sz * 1.3, sp.y, sz * 0.7, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(sp.x + sz * 1.3, sp.y, sz * 0.65, 0, Math.PI * 2); ctx.fill();
     }
 
     // ── Nodes ──
@@ -512,21 +532,21 @@ const AntColonyHero = () => {
       const isHov = hovNode === node.id;
       const isTrail = trailNodeIds.has(node.id);
       const dimmed = activeTrail && !isTrail && !isHov;
-      const colors = KIND_COLORS[node.kind] ?? KIND_COLORS.service;
+      const kindStyle = getKindStyle(PAL, node.kind);
       const pulse = Math.sin(t * 1.8 + node.x * 10 + node.y * 7) * 0.08 + 0.92;
 
-      const nw = node.kind === "event-bus" ? sz * 1.1 : sz * 1.6;
-      const nh = sz * 1.0;
+      const nw = node.kind === "event-bus" ? sz * 1.2 : sz * 1.6;
+      const nh = node.kind === "database" ? sz * 1.2 : sz * 1.0;
 
       ctx.save();
       if (dimmed) ctx.globalAlpha = 0.25;
 
-      // Outer glow
+      // Outer glow for hovered / trail nodes
       if (isHov || isTrail) {
         const glowR = Math.max(nw, nh) * 1.8 * pulse;
         const glowGrad = ctx.createRadialGradient(sp.x, sp.y, sz * 0.3, sp.x, sp.y, glowR);
-        const glowColor = isTrail && trailData ? trailData.color : PAL.accent;
-        glowGrad.addColorStop(0, glowColor.replace(")", ",0.20)").replace("hsl", "hsla"));
+        const glowColor = isTrail && trailData ? trailData.color : kindStyle.accentColor;
+        glowGrad.addColorStop(0, glowColor.replace(")", ",0.22)").replace("hsl(", "hsla("));
         glowGrad.addColorStop(1, "transparent");
         ctx.beginPath();
         ctx.arc(sp.x, sp.y, glowR, 0, Math.PI * 2);
@@ -534,28 +554,57 @@ const AntColonyHero = () => {
         ctx.fill();
       }
 
-      // Shape with shadow for light mode
+      // Shape fill with shadow
       drawNodeShape(ctx, node.kind, sp.x, sp.y, nw, nh);
       ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.08)";
-      ctx.shadowBlur = 8 * zoom;
-      ctx.shadowOffsetY = 2 * zoom;
-      ctx.fillStyle = isHov ? PAL.nodeBodyHov : colors.fill;
+      ctx.shadowColor = isDark ? "rgba(0,0,0,0.3)" : "rgba(0,0,0,0.1)";
+      ctx.shadowBlur = 10 * zoom;
+      ctx.shadowOffsetY = 3 * zoom;
+      ctx.fillStyle = isHov ? PAL.nodeBodyHov : kindStyle.fill;
       ctx.fill();
       ctx.restore();
-      // Re-draw shape path for stroke (shadow was applied to fill only)
-      drawNodeShape(ctx, node.kind, sp.x, sp.y, nw, nh);
-      ctx.strokeStyle = isTrail && trailData ? trailData.color : (isHov ? PAL.accent : colors.border);
-      ctx.lineWidth = isHov || isTrail ? 1.8 : 1;
-      ctx.stroke();
 
-      // Label (clipped to node bounds)
-      const fontSize = Math.max(7, (mobile ? 7 : 9) * zoom);
-      ctx.font = `500 ${fontSize}px "Space Grotesk", system-ui, sans-serif`;
+      // Shape stroke
+      drawNodeShape(ctx, node.kind, sp.x, sp.y, nw, nh);
+      const borderColor = isTrail && trailData ? trailData.color : (isHov ? kindStyle.accentColor : kindStyle.border);
+      ctx.strokeStyle = borderColor;
+      ctx.globalAlpha = isHov || isTrail ? 0.9 : kindStyle.borderAlpha;
+      ctx.lineWidth = isHov || isTrail ? 2 : 1.2;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Database cylinder top cap
+      if (node.kind === "database") {
+        const capFill = isDark ? "hsl(220,28%,15%)" : "hsl(220,20%,94%)";
+        drawCylinderCap(ctx, sp.x, sp.y, nw, nh, capFill, borderColor, isHov ? 2 : 1.2);
+      }
+
+      // ── Kind badge (top-left corner) ──
+      const badgeSize = Math.max(4, 5 * zoom);
+      const badgeX = sp.x - nw / 2 + badgeSize + 2;
+      const badgeY = sp.y - nh / 2 + badgeSize + 2;
+      ctx.beginPath();
+      ctx.arc(badgeX, badgeY, badgeSize, 0, Math.PI * 2);
+      ctx.fillStyle = kindStyle.accentColor;
+      ctx.globalAlpha = 0.8;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      // Kind initial in badge
+      const badgeInitial = node.kind === "microfrontend" ? "M" : node.kind === "database" ? "D" : node.kind === "event-bus" ? "E" : "S";
+      ctx.font = `700 ${Math.max(5, badgeSize * 1.1)}px "Space Grotesk", system-ui, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#fff";
+      ctx.fillText(badgeInitial, badgeX, badgeY + 0.5);
+
+      // ── Label ──
+      const fontSize = Math.max(8, (mobile ? 8 : 10) * zoom);
+      ctx.font = `${isHov ? 600 : 500} ${fontSize}px "Space Grotesk", system-ui, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillStyle = isHov ? PAL.text : PAL.textDim;
-      const maxTextW = nw - 8 * zoom;
+      const maxTextW = nw - 12 * zoom;
       let displayLabel = node.label;
       if (ctx.measureText(displayLabel).width > maxTextW) {
         while (displayLabel.length > 1 && ctx.measureText(displayLabel + "…").width > maxTextW) {
@@ -563,14 +612,17 @@ const AntColonyHero = () => {
         }
         displayLabel += "…";
       }
-      ctx.fillText(displayLabel, sp.x, sp.y);
+      ctx.fillText(displayLabel, sp.x, sp.y + (node.kind === "database" ? 3 * zoom : 0));
 
-      // Kind icon indicator (tiny dot)
-      const kindDotColor = node.kind === "microfrontend" ? PAL.teal : node.kind === "database" ? PAL.blue : node.kind === "event-bus" ? PAL.accent : PAL.textMuted;
-      ctx.beginPath();
-      ctx.arc(sp.x + nw / 2 - 4, sp.y - nh / 2 + 4, 2.5 * zoom, 0, Math.PI * 2);
-      ctx.fillStyle = kindDotColor;
-      ctx.fill();
+      // Owner label (below node on hover)
+      if (isHov && node.owner) {
+        const ownerFontSize = Math.max(7, 8 * zoom);
+        ctx.font = `400 ${ownerFontSize}px "Space Grotesk", system-ui, sans-serif`;
+        ctx.fillStyle = PAL.textMuted;
+        ctx.globalAlpha = 0.7;
+        ctx.fillText(node.owner, sp.x, sp.y + nh / 2 + ownerFontSize + 2);
+        ctx.globalAlpha = 1;
+      }
 
       ctx.restore();
     }
@@ -587,7 +639,7 @@ const AntColonyHero = () => {
     vignetteB.addColorStop(1, PAL.vignetteColor);
     ctx.fillStyle = vignetteB;
     ctx.fillRect(0, h - 50, w, 50);
-  }, [visibleNodes, visibleConns, worldToScreen, activeTrail, trailConnIds, trailNodeIds, trailData, isMobile, PAL, KIND_COLORS, CONN_STYLES]);
+  }, [visibleNodes, visibleConns, worldToScreen, activeTrail, trailConnIds, trailNodeIds, trailData, isMobile, PAL, CONN_STYLES, isDark]);
 
   // ── Hit testing ──
   const hitTest = useCallback((sx: number, sy: number) => {
@@ -596,27 +648,25 @@ const AntColonyHero = () => {
     const wp = screenToWorld(sx, sy);
     const mobile = w < MOBILE_BREAKPOINT;
 
-    // Nodes
     for (const node of visibleNodes) {
       const nx = node.x * vw, ny = node.y * vh;
       const sz = (mobile ? 28 : 38) * (node.size ?? 1);
-      const nw = node.kind === "event-bus" ? sz * 1.1 : sz * 1.6;
-      const nh = sz;
+      const nw = node.kind === "event-bus" ? sz * 1.2 : sz * 1.6;
+      const nh = node.kind === "database" ? sz * 1.2 : sz;
       if (Math.abs(wp.x - nx) < nw / 2 + 8 && Math.abs(wp.y - ny) < nh / 2 + 8) {
         return { type: "node" as const, id: node.id, node };
       }
     }
 
-    // Connections
     for (const conn of visibleConns) {
-      const n1 = NODES.find(n => n.id === conn.from);
-      const n2 = NODES.find(n => n.id === conn.to);
+      const n1 = NODE_MAP.get(conn.from);
+      const n2 = NODE_MAP.get(conn.to);
       if (!n1 || !n2) continue;
-      const cp = getControlPoint(
+      const cpW = getControlPoint(
         { ...n1, x: n1.x * vw, y: n1.y * vh } as any,
         { ...n2, x: n2.x * vw, y: n2.y * vh } as any, 1, 1
       );
-      const d = distToQuadBezier(wp.x, wp.y, n1.x * vw, n1.y * vh, cp.cx, cp.cy, n2.x * vw, n2.y * vh);
+      const d = distToQuadBezier(wp.x, wp.y, n1.x * vw, n1.y * vh, cpW.cx, cpW.cy, n2.x * vw, n2.y * vh);
       if (d < 14) return { type: "connection" as const, id: conn.id, conn };
     }
 
@@ -630,7 +680,6 @@ const AntColonyHero = () => {
     resize();
     window.addEventListener("resize", resize);
 
-    // Mouse move
     let mouseDown = false;
     let dragStartX = 0, dragStartY = 0;
     let isDragging = false;
@@ -640,7 +689,6 @@ const AntColonyHero = () => {
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
 
-      // Detect drag start
       if (mouseDown && !isDragging) {
         if (Math.abs(e.clientX - dragStartX) > 3 || Math.abs(e.clientY - dragStartY) > 3) {
           isDragging = true;
@@ -648,7 +696,6 @@ const AntColonyHero = () => {
         }
       }
 
-      // Drag
       if (isDragging) {
         const dx = e.clientX - dragRef.current.lastX;
         const dy = e.clientY - dragRef.current.lastY;
@@ -685,7 +732,7 @@ const AntColonyHero = () => {
           x: mx,
           y: my - 16,
           text: hit.conn.label,
-          subtext: hit.conn.kind,
+          subtext: `${hit.conn.kind} connection`,
         });
       } else {
         hoveredNodeRef.current = null;
@@ -744,7 +791,6 @@ const AntColonyHero = () => {
       setTooltip(prev => prev.visible ? { ...prev, visible: false } : prev);
     };
 
-    // Touch events for mobile
     let lastTouchDist = 0;
     const onTouchStart = (e: TouchEvent) => {
       if (e.touches.length === 1) {
@@ -789,11 +835,9 @@ const AntColonyHero = () => {
     canvas.addEventListener("touchmove", onTouchMove, { passive: false });
     canvas.addEventListener("touchend", onTouchEnd);
 
-    // Ant spawning
     for (let i = 0; i < 12; i++) spawnAnt();
     const spawnTimer = setInterval(() => spawnAnt(), 500);
 
-    // Animation loop
     const loop = () => {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
@@ -820,16 +864,9 @@ const AntColonyHero = () => {
   }, [resize, draw, hitTest, spawnAnt, getNodeTrails]);
 
   // ── Zoom controls ──
-  const zoomIn = () => {
-    camRef.current.zoom = Math.min(MAX_ZOOM, camRef.current.zoom * 1.3);
-  };
-  const zoomOut = () => {
-    camRef.current.zoom = Math.max(MIN_ZOOM, camRef.current.zoom / 1.3);
-  };
-  const resetView = () => {
-    const { w, h } = sizeRef.current;
-    centerCamera(w, h);
-  };
+  const zoomIn = () => { camRef.current.zoom = Math.min(MAX_ZOOM, camRef.current.zoom * 1.3); };
+  const zoomOut = () => { camRef.current.zoom = Math.max(MIN_ZOOM, camRef.current.zoom / 1.3); };
+  const resetView = () => { const { w, h } = sizeRef.current; centerCamera(w, h); };
 
   const LAYER_OPTIONS: { key: LayerType; label: string }[] = [
     { key: "architecture", label: "Architecture" },
@@ -860,8 +897,11 @@ const AntColonyHero = () => {
         <div className="absolute top-3 left-3 z-40 w-72 max-h-[85%] overflow-y-auto rounded-xl border border-border bg-card/95 backdrop-blur-md shadow-2xl animate-in slide-in-from-left-2 fade-in-0 duration-200">
           <div className="sticky top-0 bg-card/95 backdrop-blur-md px-4 py-3 border-b border-border flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-foreground">{selectedNode.label}</h3>
-              <p className="text-[10px] text-muted-foreground mt-0.5">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full" style={{ background: getKindStyle(PAL, selectedNode.kind).accentColor }} />
+                <h3 className="text-sm font-bold text-foreground">{selectedNode.label}</h3>
+              </div>
+              <p className="text-[10px] text-muted-foreground mt-0.5 ml-[18px]">
                 {selectedNode.kind} · {selectedNode.owner}
               </p>
             </div>
@@ -890,7 +930,7 @@ const AntColonyHero = () => {
                   <div className="mb-2">
                     <p className="text-[10px] text-muted-foreground mb-1">Outbound ({outbound.length})</p>
                     {outbound.map(c => {
-                      const target = NODES.find(n => n.id === c.to);
+                      const target = NODE_MAP.get(c.to);
                       return (
                         <div key={c.id} className="flex items-center gap-1.5 py-0.5">
                           <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{
@@ -907,7 +947,7 @@ const AntColonyHero = () => {
                   <div>
                     <p className="text-[10px] text-muted-foreground mb-1">Inbound ({inbound.length})</p>
                     {inbound.map(c => {
-                      const source = NODES.find(n => n.id === c.from);
+                      const source = NODE_MAP.get(c.from);
                       return (
                         <div key={c.id} className="flex items-center gap-1.5 py-0.5">
                           <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{
@@ -966,78 +1006,109 @@ const AntColonyHero = () => {
 
       {/* Layer toggle */}
       <div className="absolute top-3 left-3 z-20 flex gap-1.5">
-        <div className="relative">
-          <button
-            onClick={() => { setShowLayerMenu(!showLayerMenu); setShowTrailMenu(false); }}
-            className="h-8 px-3 rounded-md bg-card/80 backdrop-blur-sm border border-border flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-card transition-colors"
-          >
-            <Layers className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">{LAYER_OPTIONS.find(l => l.key === activeLayer)?.label}</span>
-          </button>
-          {showLayerMenu && (
-            <div className="absolute top-full left-0 mt-1 py-1 rounded-lg bg-card/95 backdrop-blur-sm border border-border shadow-xl min-w-[140px]">
-              {LAYER_OPTIONS.map(opt => (
-                <button
-                  key={opt.key}
-                  onClick={() => { setActiveLayer(opt.key); setShowLayerMenu(false); }}
-                  className={`w-full text-left px-3 py-1.5 text-[11px] transition-colors ${
-                    activeLayer === opt.key ? "text-accent font-semibold bg-accent/5" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="relative">
-          <button
-            onClick={() => { setShowTrailMenu(!showTrailMenu); setShowLayerMenu(false); }}
-            className={`h-8 px-3 rounded-md backdrop-blur-sm border flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
-              !activeTrail ? "bg-card/80 border-border text-muted-foreground hover:text-foreground hover:bg-card" : ""
-            }`}
-            style={trailData?.color ? {
-              borderColor: trailData.color.replace(/\)$/, ", 0.35)").replace(/^hsl\(/, "hsla("),
-              backgroundColor: trailData.color.replace(/\)$/, ", 0.12)").replace(/^hsl\(/, "hsla("),
-            } : undefined}
-          >
-            <Route className="w-3.5 h-3.5 shrink-0" style={trailData?.color ? { color: trailData.color } : undefined} />
-            <span className="hidden sm:inline" style={trailData?.color ? { color: trailData.color } : undefined}>Trails</span>
-          </button>
-          {showTrailMenu && (
-            <div className="absolute top-full left-0 mt-1 py-1 rounded-lg bg-card/95 backdrop-blur-sm border border-border shadow-xl min-w-[160px]">
+        {!selectedNode && (
+          <>
+            <div className="relative">
               <button
-                onClick={() => { setActiveTrail(null); setShowTrailMenu(false); }}
-                className={`w-full text-left px-3 py-1.5 text-[11px] transition-colors ${
-                  !activeTrail ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                }`}
+                onClick={() => { setShowLayerMenu(!showLayerMenu); setShowTrailMenu(false); }}
+                className="h-8 px-3 rounded-md bg-card/80 backdrop-blur-sm border border-border flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-card transition-colors"
               >
-                All connections
+                <Layers className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">{LAYER_OPTIONS.find(l => l.key === activeLayer)?.label}</span>
               </button>
-              {FEATURE_TRAILS.map(trail => (
-                <button
-                  key={trail.id}
-                  onClick={() => { setActiveTrail(trail.id); setShowTrailMenu(false); }}
-                  className={`w-full text-left px-3 py-1.5 text-[11px] flex items-center gap-2 transition-colors ${
-                    activeTrail === trail.id ? "font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                  }`}
-                >
-                  <span className="w-2 h-2 rounded-full shrink-0" style={{ background: trail.color }} />
-                  {trail.name}
-                </button>
-              ))}
+              {showLayerMenu && (
+                <div className="absolute top-full left-0 mt-1 py-1 rounded-lg bg-card/95 backdrop-blur-sm border border-border shadow-xl min-w-[140px]">
+                  {LAYER_OPTIONS.map(opt => (
+                    <button
+                      key={opt.key}
+                      onClick={() => { setActiveLayer(opt.key); setShowLayerMenu(false); }}
+                      className={`w-full text-left px-3 py-1.5 text-[11px] transition-colors ${
+                        activeLayer === opt.key ? "text-accent font-semibold bg-accent/5" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
-        </div>
+
+            <div className="relative">
+              <button
+                onClick={() => { setShowTrailMenu(!showTrailMenu); setShowLayerMenu(false); }}
+                className={`h-8 px-3 rounded-md backdrop-blur-sm border flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
+                  !activeTrail ? "bg-card/80 border-border text-muted-foreground hover:text-foreground hover:bg-card" : ""
+                }`}
+                style={trailData?.color ? {
+                  borderColor: trailData.color.replace(/\)$/, ", 0.35)").replace(/^hsl\(/, "hsla("),
+                  backgroundColor: trailData.color.replace(/\)$/, ", 0.12)").replace(/^hsl\(/, "hsla("),
+                } : undefined}
+              >
+                <Route className="w-3.5 h-3.5 shrink-0" style={trailData?.color ? { color: trailData.color } : undefined} />
+                <span className="hidden sm:inline" style={trailData?.color ? { color: trailData.color } : undefined}>Trails</span>
+              </button>
+              {showTrailMenu && (
+                <div className="absolute top-full left-0 mt-1 py-1 rounded-lg bg-card/95 backdrop-blur-sm border border-border shadow-xl min-w-[160px]">
+                  <button
+                    onClick={() => { setActiveTrail(null); setShowTrailMenu(false); }}
+                    className={`w-full text-left px-3 py-1.5 text-[11px] transition-colors ${
+                      !activeTrail ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                    }`}
+                  >
+                    All connections
+                  </button>
+                  {FEATURE_TRAILS.map(trail => (
+                    <button
+                      key={trail.id}
+                      onClick={() => { setActiveTrail(trail.id); setShowTrailMenu(false); }}
+                      className={`w-full text-left px-3 py-1.5 text-[11px] flex items-center gap-2 transition-colors ${
+                        activeTrail === trail.id ? "font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                      }`}
+                    >
+                      <span className="w-2 h-2 rounded-full shrink-0" style={{ background: trail.color }} />
+                      {trail.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </div>
 
-      {/* Legend */}
-      <div className="absolute bottom-3 right-3 z-20 hidden sm:flex items-center gap-3 px-3 py-1.5 rounded-md bg-card/60 backdrop-blur-sm border border-border/50 text-[10px] text-muted-foreground">
-        <span className="flex items-center gap-1"><span className="w-3 h-2 rounded-sm border" style={{ borderColor: "hsla(175,65%,48%,0.5)" }} /> MFE</span>
-        <span className="flex items-center gap-1"><span className="w-3 h-2 rounded-sm border" style={{ borderColor: PAL.borderLt }} /> Service</span>
-        <span className="flex items-center gap-1"><span className="w-3 h-2 rounded-full border" style={{ borderColor: "hsla(220,80%,62%,0.5)" }} /> Database</span>
-        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rotate-45 border" style={{ borderColor: "hsla(16,85%,56%,0.5)" }} /> Event Bus</span>
+      {/* Enhanced legend */}
+      <div className="absolute bottom-3 right-3 z-20 hidden sm:block">
+        <div className="flex flex-col gap-1.5 px-3 py-2.5 rounded-lg bg-card/70 backdrop-blur-sm border border-border/50">
+          {/* Node types */}
+          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">Nodes</p>
+          <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
+            <span className="flex items-center gap-1.5">
+              <span className="w-4 h-2.5 rounded-[3px] border" style={{ borderColor: PAL.teal, background: PAL.tealSoft }} /> MFE
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-3 h-2.5 rounded-[3px] border" style={{ borderColor: PAL.borderLt }} /> Service
+            </span>
+            <span className="flex items-center gap-1.5">
+              <svg viewBox="0 0 12 16" className="w-3 h-4"><ellipse cx="6" cy="5" rx="5" ry="3.5" fill="none" stroke={PAL.blue} strokeWidth="1.2" /><path d="M1 5v6c0 2 2.2 3.5 5 3.5s5-1.5 5-3.5V5" fill="none" stroke={PAL.blue} strokeWidth="1.2" /></svg> DB
+            </span>
+            <span className="flex items-center gap-1.5">
+              <svg viewBox="0 0 12 12" className="w-3 h-3"><polygon points="6,1 11,6 6,11 1,6" fill="none" stroke={PAL.accent} strokeWidth="1.3" /></svg> Event
+            </span>
+          </div>
+          {/* Connection types */}
+          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Connections</p>
+          <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
+            <span className="flex items-center gap-1.5">
+              <span className="w-4 h-0 border-t" style={{ borderColor: CONN_STYLES.api.color }} /> API
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-4 h-0 border-t border-dashed" style={{ borderColor: CONN_STYLES.event.color }} /> Event
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-4 h-0 border-t border-dotted" style={{ borderColor: CONN_STYLES.data.color }} /> Data
+            </span>
+          </div>
+        </div>
       </div>
 
       {/* Ambient glow */}
