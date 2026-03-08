@@ -579,12 +579,17 @@ const AntColonyHero = () => {
       }
       ctx.setLineDash([]);
 
-      // ── Connection label (shown on hover or trail) ──
-      if ((isHovered || isTrail) && conn.label) {
+      // ── Connection label ──
+      // Show on hover, trail, OR always for event connections in Events view
+      const isEventConn = conn.kind === "event";
+      const isEventsLayer = activeLayer === "events";
+      const showLabel = (isHovered || isTrail) || (isEventConn && isEventsLayer && !activeTrail);
+
+      if (showLabel && conn.label) {
         const labelT = 0.5;
         const labelPos = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, labelT);
-        const labelFontSize = Math.max(7, 9 * zoom);
-        ctx.font = `500 ${labelFontSize}px "Space Grotesk", system-ui, sans-serif`;
+        const labelFontSize = Math.max(7, (isEventConn && isEventsLayer ? 8 : 9) * zoom);
+        ctx.font = `${isEventConn ? 600 : 500} ${labelFontSize}px "Space Grotesk", system-ui, sans-serif`;
         const labelText = conn.label;
         const textW = ctx.measureText(labelText).width;
         const padX = 5 * zoom;
@@ -594,12 +599,20 @@ const AntColonyHero = () => {
 
         // Label background pill
         ctx.save();
-        ctx.globalAlpha = isTrail ? 0.9 : 0.85;
+        ctx.globalAlpha = isTrail ? 0.9 : (isEventConn && isEventsLayer ? 0.85 : 0.85);
         ctx.beginPath();
         ctx.roundRect(labelPos.x - bgW / 2, labelPos.y - bgH / 2, bgW, bgH, bgH / 2);
-        ctx.fillStyle = isDark ? PAL.surface : PAL.surfaceLt;
+        const eventPillBg = isDark ? "hsl(16,30%,12%)" : "hsl(16,30%,96%)";
+        ctx.fillStyle = isEventConn && isEventsLayer
+          ? eventPillBg
+          : (isDark ? PAL.surface : PAL.surfaceLt);
         ctx.fill();
-        ctx.strokeStyle = isTrail && trailData ? trailData.color : (isHovered ? PAL.accent : PAL.border);
+        const pillBorder = isTrail && trailData
+          ? trailData.color
+          : isEventConn && isEventsLayer
+            ? (isDark ? "hsla(16,85%,56%,0.5)" : "hsla(16,80%,46%,0.5)")
+            : (isHovered ? PAL.accent : PAL.border);
+        ctx.strokeStyle = pillBorder;
         ctx.lineWidth = 1;
         ctx.globalAlpha = isTrail ? 0.8 : 0.6;
         ctx.stroke();
@@ -607,25 +620,43 @@ const AntColonyHero = () => {
 
         // Label text
         ctx.save();
-        ctx.globalAlpha = isTrail ? 0.95 : 0.9;
+        ctx.globalAlpha = isTrail ? 0.95 : (isEventConn && isEventsLayer ? 0.8 : 0.9);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = isTrail && trailData ? trailData.color : PAL.text;
+        ctx.fillStyle = isTrail && trailData
+          ? trailData.color
+          : isEventConn && isEventsLayer
+            ? PAL.accent
+            : PAL.text;
         ctx.fillText(labelText, labelPos.x, labelPos.y);
         ctx.restore();
 
-        // Protocol badge for API connections
-        if (conn.kind === "api" && !isTrail) {
+        // Protocol/type badge below label
+        if (!isTrail) {
           const badgeFontSize = Math.max(6, 7 * zoom);
           ctx.save();
           ctx.font = `600 ${badgeFontSize}px "Space Grotesk", system-ui, sans-serif`;
-          const dirLabel = conn.direction === "bi" ? "⇄" : "→";
           const badgeY = labelPos.y + bgH / 2 + badgeFontSize + 2;
           ctx.globalAlpha = 0.5;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillStyle = PAL.textMuted;
-          ctx.fillText(dirLabel + " " + conn.kind.toUpperCase(), labelPos.x, badgeY);
+
+          if (isEventConn && isEventsLayer) {
+            // Show pub/sub indicator and bus type
+            const fromNode = NODE_MAP.get(conn.from);
+            const toNode = NODE_MAP.get(conn.to);
+            const isPublish = toNode?.kind === "event-bus";
+            const busLabel = (isPublish ? toNode : fromNode)?.label?.includes("SQS") ? "SQS" : "Kafka";
+            const dirLabel = isPublish ? "⬆ PUB" : "⬇ SUB";
+            ctx.fillStyle = isPublish
+              ? (isDark ? "hsla(130,55%,55%,0.7)" : "hsla(130,55%,35%,0.7)")
+              : (isDark ? "hsla(220,70%,65%,0.7)" : "hsla(220,65%,45%,0.7)");
+            ctx.fillText(`${dirLabel} · ${busLabel}`, labelPos.x, badgeY);
+          } else if (conn.kind === "api") {
+            const dirLabel = conn.direction === "bi" ? "⇄" : "→";
+            ctx.fillText(dirLabel + " " + conn.kind.toUpperCase(), labelPos.x, badgeY);
+          }
           ctx.restore();
         }
       }
