@@ -317,7 +317,7 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
     id: "user-onboarding",
     name: "User Onboarding",
     path: ["ext-mobile-users", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "user-svc", "event-bus-2", "email-svc", "ext-sendgrid"],
-    color: "hsl(280,70%,60%)",
+    color: "hsl(330,70%,60%)",
   },
   {
     id: "order-fulfillment",
