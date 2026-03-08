@@ -107,7 +107,7 @@ const PilotOffer = () => {
                     </SelectContent>
                   </Select>
                   <Input placeholder="Number of repos / services (optional)" />
-                  <Input placeholder="Primary tech stack — e.g. Java, React, Go (optional)" />
+                  
                   <Button variant="accent" className="w-full" size="lg" type="submit">
                     Request Demo
                   </Button>
