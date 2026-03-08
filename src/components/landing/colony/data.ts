@@ -266,6 +266,29 @@ export const CONNECTIONS: ColonyConnection[] = [
   { id: "o11", from: "review-svc",     to: "object-storage",kind: "data",  label: "Review media",       layers: ["architecture"], direction: "uni" },
   { id: "o12", from: "analytics-svc",  to: "object-storage",kind: "data",  label: "Report exports",     layers: ["architecture"], direction: "uni" },
   { id: "o13", from: "etl-svc",        to: "object-storage",kind: "data",  label: "Data lake files",    layers: ["architecture"], direction: "uni" },
+
+  // ── External actor connections ──
+  { id: "x1",  from: "ext-web-users",  to: "shell",         kind: "api",   label: "HTTPS",              layers: ["architecture", "api"], direction: "bi" },
+  { id: "x2",  from: "ext-mobile-users",to: "shell",        kind: "api",   label: "HTTPS / gRPC-Web",   layers: ["architecture", "api"], direction: "bi" },
+  { id: "x3",  from: "ext-partners",   to: "api-gateway",   kind: "api",   label: "Public REST API",    layers: ["architecture", "api"], direction: "bi" },
+  { id: "x4",  from: "notif-svc",      to: "ext-webhooks",  kind: "event", label: "Webhook delivery",   layers: ["architecture", "api", "events"], direction: "uni" },
+  { id: "x5",  from: "ext-cdn",        to: "shell",         kind: "api",   label: "Static assets",      layers: ["architecture"], direction: "uni" },
+  { id: "x6",  from: "cache-cdn",      to: "ext-cdn",       kind: "data",  label: "Origin pull",        layers: ["architecture"], direction: "bi" },
+
+  // ── External integration connections ──
+  { id: "x7",  from: "payment-svc",    to: "ext-stripe",    kind: "api",   label: "Charge / Refund",    layers: ["architecture", "api"], direction: "bi" },
+  { id: "x8",  from: "email-svc",      to: "ext-sendgrid",  kind: "api",   label: "SMTP / API",         layers: ["architecture", "events"], direction: "uni" },
+  { id: "x9",  from: "sms-svc",        to: "ext-twilio",    kind: "api",   label: "SMS API",            layers: ["architecture", "events"], direction: "uni" },
+  { id: "x10", from: "shipping-svc",   to: "ext-shipping",  kind: "api",   label: "Rate / Label API",   layers: ["architecture", "api"], direction: "bi" },
+
+  // ── Rate limiter connections ──
+  { id: "x11", from: "api-gateway",    to: "rate-limiter",  kind: "api",   label: "Rate check",         layers: ["architecture", "api"], direction: "bi" },
+  { id: "x12", from: "rate-limiter",   to: "cache-redis",   kind: "data",  label: "Token buckets",      layers: ["architecture"], direction: "bi" },
+
+  // ── CQRS connections ──
+  { id: "x13", from: "event-bus",      to: "cqrs-read",     kind: "event", label: "Order projections",  layers: ["architecture", "events"], direction: "uni" },
+  { id: "x14", from: "cqrs-read",      to: "orders-db",     kind: "data",  label: "Read replica",       layers: ["architecture"], direction: "bi" },
+  { id: "x15", from: "api-gateway",    to: "cqrs-read",     kind: "api",   label: "Order queries",      layers: ["architecture", "api"], direction: "bi" },
 ];
 
 // ─── Feature Trails ──────────────────────────────────────────────────────────
