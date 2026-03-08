@@ -546,11 +546,35 @@ const AntColonyHero = () => {
         ctx.stroke();
         ctx.globalAlpha = 1;
       } else {
-        ctx.setLineDash(style.dash.map(d => d * zoom));
-        ctx.strokeStyle = style.color;
-        ctx.lineWidth = (style.width ?? 1) * zoom;
-        ctx.globalAlpha = activeTrail ? 0.15 : (isDark ? 0.5 : 0.65);
-        ctx.stroke();
+        const isEventConn = conn.kind === "event";
+        const isEventsLayer = activeLayer === "events";
+
+        if (isEventConn && isEventsLayer) {
+          // ── Enhanced event connection in Events view: animated flowing dashes ──
+          // Soft glow underlay
+          ctx.setLineDash([]);
+          ctx.strokeStyle = style.color;
+          ctx.lineWidth = 6 * zoom;
+          ctx.globalAlpha = 0.08 + Math.sin(t * 1.5 + p1.x * 0.01) * 0.03;
+          ctx.stroke();
+
+          // Animated marching dashes (flow direction)
+          const dashLen = 8 * zoom;
+          const gapLen = 6 * zoom;
+          ctx.setLineDash([dashLen, gapLen]);
+          ctx.lineDashOffset = -t * 40; // animated flow
+          ctx.strokeStyle = style.color;
+          ctx.lineWidth = (style.width ?? 1.4) * zoom * 1.2;
+          ctx.globalAlpha = activeTrail ? 0.15 : 0.65;
+          ctx.stroke();
+          ctx.lineDashOffset = 0;
+        } else {
+          ctx.setLineDash(style.dash.map(d => d * zoom));
+          ctx.strokeStyle = style.color;
+          ctx.lineWidth = (style.width ?? 1) * zoom;
+          ctx.globalAlpha = activeTrail ? 0.15 : (isDark ? 0.5 : 0.65);
+          ctx.stroke();
+        }
         ctx.globalAlpha = 1;
       }
       ctx.setLineDash([]);
