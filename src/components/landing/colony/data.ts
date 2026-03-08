@@ -52,6 +52,22 @@ export const NODES: ColonyNode[] = [
   { id: "fraud-svc",       label: "Fraud Detect",         kind: "service", x: 0.04, y: 0.56, layers: ["architecture", "events", "api"],    owner: "Risk", description: "Real-time fraud scoring using ML models and rule-based heuristics" },
 
   // ══════════════════════════════════════════════════════════════════════════
+  // CROSS-CUTTING INFRASTRUCTURE (positioned alongside relevant layers)
+  // ══════════════════════════════════════════════════════════════════════════
+  // Edge / Ingress (y ~0.17)
+  { id: "waf",             label: "WAF",                  kind: "infrastructure", x: 0.36, y: 0.17, layers: ["architecture", "api"],              owner: "Security",  description: "Web Application Firewall — OWASP Top 10 protection, bot mitigation, and geo-blocking" },
+  { id: "load-balancer",   label: "Load Balancer",        kind: "infrastructure", x: 0.64, y: 0.17, layers: ["architecture", "api"],              owner: "Platform",  description: "L7 load balancer with SSL termination, health checks, and weighted routing" },
+
+  // Cross-cutting services (y ~0.56–0.58)
+  { id: "service-mesh",    label: "Service Mesh",         kind: "infrastructure", x: 0.50, y: 0.56, layers: ["architecture", "api"],              owner: "Platform",  size: 1.2, description: "Istio/Envoy sidecar mesh — mTLS, retries, circuit breaking, and traffic shaping" },
+  { id: "service-registry",label: "Service Registry",     kind: "infrastructure", x: 0.38, y: 0.56, layers: ["architecture", "api"],              owner: "Platform",  description: "Consul-based service discovery with health checking and DNS interface" },
+  { id: "secret-manager",  label: "Secret Manager",       kind: "infrastructure", x: 0.18, y: 0.58, layers: ["architecture"],                    owner: "Security",  description: "HashiCorp Vault — dynamic secrets, PKI, and encryption-as-a-service" },
+
+  // Event infrastructure additions (y ~0.60–0.66)
+  { id: "schema-registry", label: "Schema Registry",      kind: "infrastructure", x: 0.28, y: 0.64, layers: ["architecture", "events"],           owner: "Platform",  description: "Confluent Schema Registry — Avro/Protobuf schema versioning and compatibility checks" },
+  { id: "dlq",             label: "Dead Letter Q",        kind: "event-bus",      x: 0.50, y: 0.68, layers: ["architecture", "events"],           owner: "Platform",  description: "Dead-letter queue for failed event processing with retry policies and alerting" },
+
+  // ══════════════════════════════════════════════════════════════════════════
   // EVENT INFRASTRUCTURE (y 0.60 – 0.66)
   // ══════════════════════════════════════════════════════════════════════════
   { id: "event-bus",       label: "Kafka Bus",            kind: "event-bus", x: 0.40, y: 0.62, layers: ["architecture", "events"], owner: "Platform", size: 1.4, description: "Apache Kafka cluster handling 50K+ events/sec across 120 topics" },
@@ -60,7 +76,15 @@ export const NODES: ColonyNode[] = [
   { id: "etl-svc",         label: "ETL Pipeline",         kind: "service",   x: 0.92, y: 0.64, layers: ["architecture", "events"], owner: "Data", description: "Batch and streaming ETL jobs syncing data to the analytics warehouse" },
 
   // ══════════════════════════════════════════════════════════════════════════
-  // DATA LAYER — Databases & caches (y 0.72 – 0.95)
+  // OBSERVABILITY LAYER (y 0.94 – 0.98) — bottom of data layer
+  // ══════════════════════════════════════════════════════════════════════════
+  { id: "monitoring",      label: "Monitoring",           kind: "infrastructure", x: 0.10, y: 0.94, layers: ["architecture"],                    owner: "Platform",  description: "Prometheus + Grafana — metrics collection, dashboards, and SLA alerting" },
+  { id: "tracing",         label: "Dist. Tracing",        kind: "infrastructure", x: 0.24, y: 0.96, layers: ["architecture"],                    owner: "Platform",  description: "Jaeger/OpenTelemetry — distributed tracing across 60+ services, 99th percentile latency tracking" },
+  { id: "log-aggregator",  label: "Log Aggregator",       kind: "infrastructure", x: 0.40, y: 0.98, layers: ["architecture"],                    owner: "Platform",  description: "ELK Stack — centralized logging with structured log parsing and 30-day retention" },
+  { id: "object-storage",  label: "Object Storage",       kind: "database",       x: 0.70, y: 0.94, layers: ["architecture"],                    owner: "Platform",  description: "S3-compatible object storage for images, documents, backups, and ML model artifacts" },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // DATA LAYER — Databases & caches (y 0.72 – 0.92)
   // ══════════════════════════════════════════════════════════════════════════
   { id: "orders-db",       label: "Orders DB",            kind: "database", x: 0.24, y: 0.73, layers: ["architecture", "ownership"], owner: "Commerce", description: "PostgreSQL — order records, line items, and fulfillment status" },
   { id: "users-db",        label: "Users DB",             kind: "database", x: 0.10, y: 0.71, layers: ["architecture", "ownership"], owner: "Identity", description: "PostgreSQL — user accounts, credentials, and profile data" },
