@@ -1616,7 +1616,7 @@ const AntColonyHero = () => {
                 <svg viewBox="0 0 16 12" className="w-4 h-3"><rect x="1" y="1" width="14" height="10" rx="2" fill="none" stroke={PAL.teal} strokeWidth="1.2" /><line x1="1" y1="4" x2="15" y2="4" stroke={PAL.teal} strokeWidth="0.8" opacity="0.5" /><circle cx="3.5" cy="2.5" r="0.8" fill="hsl(0,70%,55%)" /><circle cx="5.5" cy="2.5" r="0.8" fill="hsl(45,80%,55%)" /><circle cx="7.5" cy="2.5" r="0.8" fill="hsl(130,55%,45%)" /></svg> MFE
               </button>
               <button onClick={() => setSelectedKind(selectedKind === "service" ? null : "service")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "service" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
-                <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13.5,3.5 13.5,8.5 7,11.5 0.5,8.5 0.5,3.5" fill="none" stroke={PAL.borderLt} strokeWidth="1.2" /></svg> Service
+                <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13.5,3.5 13.5,8.5 7,11.5 0.5,8.5 0.5,3.5" fill="none" stroke={PAL.rose} strokeWidth="1.2" /></svg> Service
               </button>
               <button onClick={() => setSelectedKind(selectedKind === "database" ? null : "database")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "database" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
                 <svg viewBox="0 0 12 16" className="w-3 h-4"><ellipse cx="6" cy="5" rx="5" ry="3.5" fill="none" stroke={PAL.blue} strokeWidth="1.2" /><path d="M1 5v6c0 2 2.2 3.5 5 3.5s5-1.5 5-3.5V5" fill="none" stroke={PAL.blue} strokeWidth="1.2" /></svg> DB
