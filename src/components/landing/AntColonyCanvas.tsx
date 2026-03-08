@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef, useCallback, useState } from "react";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -30,26 +30,59 @@ interface Particle {
   size: number;
 }
 
-// ─── Colours (HSL matching design tokens) ────────────────────────────────────
+// ─── Colours (theme-aware) ───────────────────────────────────────────────────
 
-const COLORS = {
-  accent: "hsl(16,85%,56%)",       // orange accent
-  accentDim: "hsl(16,85%,56%,0.25)",
-  teal: "hsl(175,65%,45%)",
-  tealDim: "hsl(175,65%,45%,0.2)",
-  blue: "hsl(220,80%,60%)",
-  blueDim: "hsl(220,80%,60%,0.15)",
-  node: "hsl(220,25%,18%)",
-  nodeBorder: "hsl(220,20%,28%)",
-  tunnel: "hsl(220,20%,16%,0.6)",
-  tunnelStroke: "hsl(220,15%,30%,0.4)",
-  text: "hsl(210,30%,85%)",
-  textDim: "hsl(215,15%,55%)",
-  bg: "hsl(222,30%,6%)",
-  surface: "hsl(222,25%,10%)",
-  antBody: "hsl(16,85%,56%)",
-  antGlow: "hsl(16,85%,56%,0.5)",
-};
+function getColors(dark: boolean) {
+  return dark ? {
+    accent: "hsl(16,85%,56%)",
+    accentDim: "hsl(16,85%,56%,0.25)",
+    teal: "hsl(175,65%,45%)",
+    tealDim: "hsl(175,65%,45%,0.2)",
+    blue: "hsl(220,80%,60%)",
+    blueDim: "hsl(220,80%,60%,0.15)",
+    node: "hsl(220,25%,18%)",
+    nodeHov: "hsl(222,25%,14%)",
+    nodeBorder: "hsl(220,20%,28%)",
+    tunnel: "hsl(220,20%,16%,0.6)",
+    tunnelStroke: "hsl(220,15%,30%,0.4)",
+    text: "hsl(210,30%,85%)",
+    textDim: "hsl(215,15%,55%)",
+    bg: "hsl(222,30%,6%)",
+    antBody: "hsl(16,85%,56%)",
+    antGlow: "hsl(16,85%,56%,0.5)",
+    layerBg: [
+      "hsl(222,25%,9%)",
+      "hsl(222,28%,7%)",
+      "hsl(222,30%,5.5%)",
+      "hsl(222,32%,4.5%)",
+    ],
+    separator: "hsl(220,20%,14%,0.5)",
+  } : {
+    accent: "hsl(16,85%,50%)",
+    accentDim: "hsl(16,85%,50%,0.18)",
+    teal: "hsl(175,65%,38%)",
+    tealDim: "hsl(175,65%,38%,0.12)",
+    blue: "hsl(220,70%,50%)",
+    blueDim: "hsl(220,70%,50%,0.10)",
+    node: "hsl(0,0%,100%)",
+    nodeHov: "hsl(220,20%,97%)",
+    nodeBorder: "hsl(220,14%,78%)",
+    tunnel: "hsl(220,16%,82%,0.5)",
+    tunnelStroke: "hsl(220,14%,72%,0.4)",
+    text: "hsl(222,25%,12%)",
+    textDim: "hsl(220,12%,40%)",
+    bg: "hsl(220,20%,97%)",
+    antBody: "hsl(16,85%,50%)",
+    antGlow: "hsl(16,85%,50%,0.35)",
+    layerBg: [
+      "hsl(220,18%,96%)",
+      "hsl(218,22%,93%)",
+      "hsl(220,20%,95%)",
+      "hsl(218,22%,93%)",
+    ],
+    separator: "hsl(220,14%,80%,0.5)",
+  };
+}
 
 // ─── Layout ──────────────────────────────────────────────────────────────────
 
@@ -110,6 +143,16 @@ const AntColonyCanvas = () => {
   const hoveredRef = useRef<number>(-1);
   const timeRef = useRef(0);
   const dprRef = useRef(1);
+  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
+
+  useEffect(() => {
+    const check = () => setIsDark(document.documentElement.classList.contains("dark"));
+    const observer = new MutationObserver(check);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
+  const COLORS = getColors(isDark);
 
   const resize = useCallback(() => {
     const canvas = canvasRef.current;
@@ -151,10 +194,10 @@ const AntColonyCanvas = () => {
 
     // ── Soil texture layers (horizontal bands) ──
     const layers = [
-      { y: 0, h: ch * 0.22, color: "hsl(222,25%,9%)" },
-      { y: ch * 0.22, h: ch * 0.28, color: "hsl(222,28%,7%)" },
-      { y: ch * 0.50, h: ch * 0.30, color: "hsl(222,30%,5.5%)" },
-      { y: ch * 0.80, h: ch * 0.20, color: "hsl(222,32%,4.5%)" },
+      { y: 0, h: ch * 0.22, color: COLORS.layerBg[0] },
+      { y: ch * 0.22, h: ch * 0.28, color: COLORS.layerBg[1] },
+      { y: ch * 0.50, h: ch * 0.30, color: COLORS.layerBg[2] },
+      { y: ch * 0.80, h: ch * 0.20, color: COLORS.layerBg[3] },
     ];
     for (const l of layers) {
       ctx.fillStyle = l.color;
@@ -162,7 +205,7 @@ const AntColonyCanvas = () => {
     }
 
     // Subtle horizontal separator lines
-    ctx.strokeStyle = "hsl(220,20%,14%,0.5)";
+    ctx.strokeStyle = COLORS.separator;
     ctx.lineWidth = 1;
     ctx.setLineDash([8, 12]);
     for (const yFrac of [0.22, 0.50, 0.80]) {
@@ -303,7 +346,7 @@ const AntColonyCanvas = () => {
       // Node body
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-      ctx.fillStyle = isHov ? "hsl(222,25%,14%)" : COLORS.node;
+      ctx.fillStyle = isHov ? COLORS.nodeHov : COLORS.node;
       ctx.fill();
       ctx.strokeStyle = isHov ? layerColor.glow : layerColor.border;
       ctx.lineWidth = isHov ? 2 : 1;
@@ -317,7 +360,7 @@ const AntColonyCanvas = () => {
       ctx.fillStyle = isHov ? COLORS.text : COLORS.textDim;
       ctx.fillText(n.label, n.x, n.y);
     }
-  }, []);
+  }, [COLORS]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -378,7 +421,7 @@ const AntColonyCanvas = () => {
       canvas.removeEventListener("mousemove", handleMove);
       canvas.removeEventListener("mouseleave", handleLeave);
     };
-  }, [resize, draw, spawnAnt]);
+  }, [resize, draw, spawnAnt, isDark]);
 
   return (
     <div className="relative w-full rounded-xl overflow-hidden border border-border neon-glow-accent-strong">
