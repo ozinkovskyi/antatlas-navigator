@@ -104,7 +104,7 @@ const PAL_LIGHT = {
   mfeFill:     "hsl(195,18%,97%)",
   dbFill:      "hsl(220,25%,96%)",
   eventFill:   "hsl(16,20%,97%)",
-  svcFill:     "hsl(320,15%,97%)",
+  svcFill:     "hsl(0,0%,100%)",
   infraFill:   "hsl(258,18%,97%)",
   extFill:     "hsl(45,25%,97%)",
   bandAlt:     "hsla(225,14%,90%,0.6)",
