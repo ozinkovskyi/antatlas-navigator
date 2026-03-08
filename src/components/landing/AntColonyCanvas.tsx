@@ -360,7 +360,7 @@ const AntColonyCanvas = () => {
       ctx.fillStyle = isHov ? COLORS.text : COLORS.textDim;
       ctx.fillText(n.label, n.x, n.y);
     }
-  }, []);
+  }, [COLORS]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
