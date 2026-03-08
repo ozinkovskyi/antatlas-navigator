@@ -421,7 +421,7 @@ const AntColonyCanvas = () => {
       canvas.removeEventListener("mousemove", handleMove);
       canvas.removeEventListener("mouseleave", handleLeave);
     };
-  }, [resize, draw, spawnAnt]);
+  }, [resize, draw, spawnAnt, isDark]);
 
   return (
     <div className="relative w-full rounded-xl overflow-hidden border border-border neon-glow-accent-strong">
