@@ -655,8 +655,8 @@ const AntColonyHero = () => {
       const kindStyle = getKindStyle(PAL, node.kind);
       const pulse = Math.sin(t * 1.8 + node.x * 10 + node.y * 7) * 0.08 + 0.92;
 
-      const nw = node.kind === "event-bus" ? sz * 1.2 : node.kind === "external" ? sz * 1.4 : sz * 1.6;
-      const nh = node.kind === "database" ? sz * 1.2 : node.kind === "external" ? sz * 0.9 : sz * 1.0;
+      const nw = node.kind === "event-bus" ? sz * 1.6 : node.kind === "external" ? sz * 1.4 : node.kind === "infrastructure" ? sz * 1.1 : sz * 1.6;
+      const nh = node.kind === "database" ? sz * 1.2 : node.kind === "event-bus" ? sz * 0.8 : node.kind === "external" ? sz * 1.0 : node.kind === "infrastructure" ? sz * 1.1 : sz * 1.0;
 
       ctx.save();
       if (dimmed) ctx.globalAlpha = 0.25;
