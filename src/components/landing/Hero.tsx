@@ -47,8 +47,8 @@ const Hero = () => (
                 <path d="M68 36 Q80 18 90 10" stroke="hsl(16 85% 56%)" strokeWidth="2.5" strokeLinecap="round" />
                 <circle cx="90" cy="10" r="3.5" fill="hsl(16 85% 56%)" />
               </g>
-              <circle cx="52" cy="41" r="5" fill="hsl(222 30% 6%)" />
-              <circle cx="68" cy="41" r="5" fill="hsl(222 30% 6%)" />
+              <circle cx="52" cy="41" r="5" className="fill-foreground" />
+              <circle cx="68" cy="41" r="5" className="fill-foreground" />
               <circle cx="53" cy="40" r="2" fill="hsl(175 65% 45%)" />
               <circle cx="69" cy="40" r="2" fill="hsl(175 65% 45%)" />
               <path d="M53 54 Q48 60 44 58" stroke="hsl(16 85% 56%)" strokeWidth="2" strokeLinecap="round" />
