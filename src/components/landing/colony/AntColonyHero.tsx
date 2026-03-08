@@ -56,7 +56,7 @@ const PAL_DARK = {
   mfeFill:     "hsl(195,22%,13%)",
   dbFill:      "hsl(222,28%,12%)",
   eventFill:   "hsl(222,22%,14%)",
-  svcFill:     "hsl(320,18%,13%)",
+  svcFill:     "hsl(222,25%,12%)",
   infraFill:   "hsl(258,22%,14%)",
   extFill:     "hsl(45,20%,14%)",
   bandAlt:     "hsla(220,20%,10%,0.3)",
@@ -104,7 +104,7 @@ const PAL_LIGHT = {
   mfeFill:     "hsl(195,18%,97%)",
   dbFill:      "hsl(220,25%,96%)",
   eventFill:   "hsl(16,20%,97%)",
-  svcFill:     "hsl(320,15%,97%)",
+  svcFill:     "hsl(0,0%,100%)",
   infraFill:   "hsl(258,18%,97%)",
   extFill:     "hsl(45,25%,97%)",
   bandAlt:     "hsla(225,14%,90%,0.6)",
@@ -124,7 +124,7 @@ function getKindStyle(PAL: Palette, kind: string) {
     case "event-bus":       return { fill: PAL.eventFill, border: PAL.accent, borderAlpha: 0.55, glow: PAL.accentSoft, accentColor: PAL.accent };
     case "infrastructure":  return { fill: PAL.infraFill, border: PAL.purple, borderAlpha: 0.55, glow: PAL.purpleSoft, accentColor: PAL.purple };
     case "external":        return { fill: PAL.extFill, border: PAL.amber, borderAlpha: 0.55, glow: PAL.amberSoft, accentColor: PAL.amber };
-    default:                return { fill: PAL.svcFill, border: PAL.rose, borderAlpha: 0.55, glow: PAL.roseSoft, accentColor: PAL.rose };
+    default:                return { fill: PAL.svcFill, border: PAL.borderLt, borderAlpha: 0.8, glow: PAL.accentSoft, accentColor: PAL.accent };
   }
 }
 
