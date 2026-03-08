@@ -156,15 +156,20 @@ function distToQuadBezier(px: number, py: number, ax: number, ay: number, cx: nu
 function drawNodeShape(ctx: CanvasRenderingContext2D, kind: string, x: number, y: number, w: number, h: number) {
   switch (kind) {
     case "microfrontend": {
-      // Rounded rectangle with extra radius (pill-like)
-      const r = Math.min(h / 2, 10);
+      // ── C4/UML: UI Component — rounded rect with "browser tab" bar on top ──
+      const r = Math.min(h * 0.15, 8);
+      const barH = h * 0.22;
+      // Main body
       ctx.beginPath();
       ctx.roundRect(x - w / 2, y - h / 2, w, h, r);
+      // Tab bar line (drawn as part of shape for fill)
+      ctx.moveTo(x - w / 2, y - h / 2 + barH);
+      ctx.lineTo(x + w / 2, y - h / 2 + barH);
       break;
     }
     case "database": {
-      // Cylinder body
-      const ry = h * 0.2;
+      // ── UML/ER Standard: Cylinder (since 1970s) ──
+      const ry = h * 0.22;
       ctx.beginPath();
       ctx.ellipse(x, y - h / 2 + ry, w / 2, ry, 0, Math.PI, 0);
       ctx.lineTo(x + w / 2, y + h / 2 - ry);
@@ -173,22 +178,25 @@ function drawNodeShape(ctx: CanvasRenderingContext2D, kind: string, x: number, y
       break;
     }
     case "event-bus": {
-      // Diamond / rhombus
+      // ── AWS/AsyncAPI: Arrow-tube / pipeline shape (async messaging) ──
+      const aw = w * 0.18; // arrow point width
       ctx.beginPath();
-      ctx.moveTo(x, y - h / 2);
+      ctx.moveTo(x - w / 2, y - h / 2);
+      ctx.lineTo(x + w / 2 - aw, y - h / 2);
       ctx.lineTo(x + w / 2, y);
-      ctx.lineTo(x, y + h / 2);
-      ctx.lineTo(x - w / 2, y);
+      ctx.lineTo(x + w / 2 - aw, y + h / 2);
+      ctx.lineTo(x - w / 2, y + h / 2);
+      ctx.lineTo(x - w / 2 + aw, y);
       ctx.closePath();
       break;
     }
     case "infrastructure": {
-      // Hexagon — cross-cutting infrastructure
-      ctx.beginPath();
+      // ── ArchiMate: Octagon (platform/infra) with gear-like feel ──
       const r = Math.min(w, h) / 2;
-      for (let i = 0; i < 6; i++) {
-        const angle = (Math.PI / 3) * i - Math.PI / 6;
-        const px = x + r * 1.1 * Math.cos(angle);
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const angle = (Math.PI / 4) * i - Math.PI / 8;
+        const px = x + r * Math.cos(angle);
         const py = y + r * Math.sin(angle);
         if (i === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
@@ -197,19 +205,35 @@ function drawNodeShape(ctx: CanvasRenderingContext2D, kind: string, x: number, y
       break;
     }
     case "external": {
-      // Cloud-like shape (rounded octagon)
-      const rr = Math.min(w, h) * 0.15;
+      // ── C4 Model: Cloud shape (external system) ──
+      const cw = w * 0.5;
+      const ch = h * 0.45;
       ctx.beginPath();
-      ctx.roundRect(x - w / 2, y - h / 2, w, h, [rr, rr * 2, rr, rr * 2]);
-      // Add small "cloud bump" on top
-      ctx.moveTo(x - w * 0.15, y - h / 2);
-      ctx.arc(x, y - h / 2 - h * 0.12, w * 0.2, Math.PI, 0);
+      // Base ellipse
+      ctx.ellipse(x, y + ch * 0.2, cw, ch * 0.7, 0, 0, Math.PI * 2);
+      // Top-center bump
+      ctx.moveTo(x + cw * 0.45, y - ch * 0.15);
+      ctx.arc(x, y - ch * 0.35, cw * 0.48, 0, Math.PI, true);
+      // Left bump
+      ctx.moveTo(x - cw * 0.25, y - ch * 0.1);
+      ctx.arc(x - cw * 0.5, y + ch * 0.05, cw * 0.35, -Math.PI * 0.4, Math.PI * 0.9, true);
+      // Right bump
+      ctx.moveTo(x + cw * 0.65, y + ch * 0.05);
+      ctx.arc(x + cw * 0.5, y + ch * 0.05, cw * 0.35, -Math.PI * 0.5, Math.PI * 0.8, true);
       break;
     }
     default: {
-      // Service: standard rounded rectangle
+      // ── Hexagonal Architecture: Hexagon for Services (Ports & Adapters) ──
+      const r = Math.min(w, h) / 2;
       ctx.beginPath();
-      ctx.roundRect(x - w / 2, y - h / 2, w, h, 6);
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI / 3) * i - Math.PI / 6;
+        const px = x + r * 1.15 * Math.cos(angle);
+        const py = y + r * 0.95 * Math.sin(angle);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
       break;
     }
   }
@@ -631,8 +655,8 @@ const AntColonyHero = () => {
       const kindStyle = getKindStyle(PAL, node.kind);
       const pulse = Math.sin(t * 1.8 + node.x * 10 + node.y * 7) * 0.08 + 0.92;
 
-      const nw = node.kind === "event-bus" ? sz * 1.2 : node.kind === "external" ? sz * 1.4 : sz * 1.6;
-      const nh = node.kind === "database" ? sz * 1.2 : node.kind === "external" ? sz * 0.9 : sz * 1.0;
+      const nw = node.kind === "event-bus" ? sz * 1.6 : node.kind === "external" ? sz * 1.4 : node.kind === "infrastructure" ? sz * 1.1 : sz * 1.6;
+      const nh = node.kind === "database" ? sz * 1.2 : node.kind === "event-bus" ? sz * 0.8 : node.kind === "external" ? sz * 1.0 : node.kind === "infrastructure" ? sz * 1.1 : sz * 1.0;
 
       ctx.save();
       if (dimmed) ctx.globalAlpha = 0.25;
@@ -673,6 +697,32 @@ const AntColonyHero = () => {
       if (node.kind === "database") {
         const capFill = isDark ? "hsl(220,28%,15%)" : "hsl(220,20%,94%)";
         drawCylinderCap(ctx, sp.x, sp.y, nw, nh, capFill, borderColor, isHov ? 2 : 1.2);
+      }
+
+      // MFE browser-bar decoration (3 dots + separator line)
+      if (node.kind === "microfrontend") {
+        const barH = nh * 0.22;
+        const barY = sp.y - nh / 2 + barH / 2;
+        const dotR = Math.max(1.2, 2 * zoom);
+        const dotStartX = sp.x - nw / 2 + dotR * 2.5;
+        const dotColors = ["hsl(0,70%,55%)", "hsl(45,80%,55%)", "hsl(130,55%,45%)"];
+        for (let d = 0; d < 3; d++) {
+          ctx.beginPath();
+          ctx.arc(dotStartX + d * dotR * 3, barY, dotR, 0, Math.PI * 2);
+          ctx.fillStyle = dotColors[d];
+          ctx.globalAlpha = 0.6;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        // Bar separator line
+        ctx.beginPath();
+        ctx.moveTo(sp.x - nw / 2 + 2, sp.y - nh / 2 + barH);
+        ctx.lineTo(sp.x + nw / 2 - 2, sp.y - nh / 2 + barH);
+        ctx.strokeStyle = borderColor;
+        ctx.globalAlpha = 0.3;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
       }
 
       // ── Kind badge (top-left corner) ──
@@ -1183,22 +1233,22 @@ const AntColonyHero = () => {
           <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">Nodes</p>
           <div className="flex items-center gap-3 text-[10px] text-muted-foreground flex-wrap">
             <span className="flex items-center gap-1.5">
-              <span className="w-4 h-2.5 rounded-[3px] border" style={{ borderColor: PAL.teal, background: PAL.tealSoft }} /> MFE
+              <svg viewBox="0 0 16 12" className="w-4 h-3"><rect x="1" y="1" width="14" height="10" rx="2" fill="none" stroke={PAL.teal} strokeWidth="1.2" /><line x1="1" y1="4" x2="15" y2="4" stroke={PAL.teal} strokeWidth="0.8" opacity="0.5" /><circle cx="3.5" cy="2.5" r="0.8" fill="hsl(0,70%,55%)" /><circle cx="5.5" cy="2.5" r="0.8" fill="hsl(45,80%,55%)" /><circle cx="7.5" cy="2.5" r="0.8" fill="hsl(130,55%,45%)" /></svg> MFE
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-2.5 rounded-[3px] border" style={{ borderColor: PAL.borderLt }} /> Service
+              <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13.5,3.5 13.5,8.5 7,11.5 0.5,8.5 0.5,3.5" fill="none" stroke={PAL.borderLt} strokeWidth="1.2" /></svg> Service
             </span>
             <span className="flex items-center gap-1.5">
               <svg viewBox="0 0 12 16" className="w-3 h-4"><ellipse cx="6" cy="5" rx="5" ry="3.5" fill="none" stroke={PAL.blue} strokeWidth="1.2" /><path d="M1 5v6c0 2 2.2 3.5 5 3.5s5-1.5 5-3.5V5" fill="none" stroke={PAL.blue} strokeWidth="1.2" /></svg> DB
             </span>
             <span className="flex items-center gap-1.5">
-              <svg viewBox="0 0 12 12" className="w-3 h-3"><polygon points="6,1 11,6 6,11 1,6" fill="none" stroke={PAL.accent} strokeWidth="1.3" /></svg> Event
+              <svg viewBox="0 0 16 10" className="w-4 h-2.5"><polygon points="2,1 12,1 15,5 12,9 2,9 5,5" fill="none" stroke={PAL.accent} strokeWidth="1.2" /></svg> Event Bus
             </span>
             <span className="flex items-center gap-1.5">
-              <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13,3 13,9 7,11.5 1,9 1,3" fill="none" stroke={PAL.purple} strokeWidth="1.2" /></svg> Infra
+              <svg viewBox="0 0 14 14" className="w-3.5 h-3.5"><polygon points="7,0.5 13,2 13.5,7.5 10,13 4,13 0.5,7.5 1,2" fill="none" stroke={PAL.purple} strokeWidth="1.2" /></svg> Infra
             </span>
             <span className="flex items-center gap-1.5">
-              <svg viewBox="0 0 14 10" className="w-3.5 h-2.5"><rect x="1" y="2" width="12" height="7" rx="3" fill="none" stroke={PAL.amber} strokeWidth="1.2" /><circle cx="7" cy="1.5" r="2.5" fill="none" stroke={PAL.amber} strokeWidth="1" /></svg> External
+              <svg viewBox="0 0 16 12" className="w-4 h-3"><ellipse cx="8" cy="8" rx="6.5" ry="3.5" fill="none" stroke={PAL.amber} strokeWidth="1" /><circle cx="8" cy="4" r="3.5" fill="none" stroke={PAL.amber} strokeWidth="1" /><circle cx="4" cy="6.5" r="2.5" fill="none" stroke={PAL.amber} strokeWidth="0.8" /><circle cx="12" cy="6.5" r="2.5" fill="none" stroke={PAL.amber} strokeWidth="0.8" /></svg> External
             </span>
           </div>
           {/* Connection types */}
