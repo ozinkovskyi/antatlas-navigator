@@ -304,6 +304,22 @@ const AntColonyHero = () => {
     return () => observer.disconnect();
   }, []);
 
+  // Re-trigger resize when fullscreen changes
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      window.dispatchEvent(new Event("resize"));
+    }, 50);
+    return () => clearTimeout(timer);
+  }, [isFullscreen]);
+
+  // Escape key to exit fullscreen
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") setIsFullscreen(false); };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [isFullscreen]);
+
   const PAL = isDark ? PAL_DARK : PAL_LIGHT;
   const CONN_STYLES = useMemo(() => getConnStyles(PAL, isDark), [PAL, isDark]);
 
