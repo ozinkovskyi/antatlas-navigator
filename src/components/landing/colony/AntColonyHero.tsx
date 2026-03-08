@@ -1145,6 +1145,8 @@ const AntColonyHero = () => {
           <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">Nodes</p>
           <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
             <span className="flex items-center gap-1.5">
+              <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13,3 13,9 7,11.5 1,9 1,3" fill="none" stroke={PAL.purple} strokeWidth="1.2" /></svg> Infra
+            </span>
               <span className="w-4 h-2.5 rounded-[3px] border" style={{ borderColor: PAL.teal, background: PAL.tealSoft }} /> MFE
             </span>
             <span className="flex items-center gap-1.5">
