@@ -304,7 +304,7 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "search-discovery",
     name: "Search & Discovery",
-    path: ["ext-web-users", "search-mfe", "shell", "waf", "load-balancer", "api-gateway", "search-svc", "search-index", "catalog-svc", "products-db", "recommend-svc", "cache-redis"],
+    path: ["ext-web-users", "shell", "waf", "load-balancer", "api-gateway", "search-svc", "catalog-svc", "recommend-svc", "cache-redis"],
     color: "hsl(175,65%,48%)",
   },
   {
