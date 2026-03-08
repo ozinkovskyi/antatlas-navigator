@@ -196,6 +196,16 @@ function drawNodeShape(ctx: CanvasRenderingContext2D, kind: string, x: number, y
       ctx.closePath();
       break;
     }
+    case "external": {
+      // Cloud-like shape (rounded octagon)
+      const rr = Math.min(w, h) * 0.15;
+      ctx.beginPath();
+      ctx.roundRect(x - w / 2, y - h / 2, w, h, [rr, rr * 2, rr, rr * 2]);
+      // Add small "cloud bump" on top
+      ctx.moveTo(x - w * 0.15, y - h / 2);
+      ctx.arc(x, y - h / 2 - h * 0.12, w * 0.2, Math.PI, 0);
+      break;
+    }
     default: {
       // Service: standard rounded rectangle
       ctx.beginPath();
