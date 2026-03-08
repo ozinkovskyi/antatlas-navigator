@@ -154,7 +154,7 @@ export const CONNECTIONS: ColonyConnection[] = [
   { id: "c23", from: "bff-web",        to: "catalog-svc",  kind: "api",   label: "Aggregated catalog", layers: ["architecture", "api"], direction: "bi" },
   { id: "c24", from: "bff-web",        to: "pricing-svc",  kind: "api",   label: "Price bundle",       layers: ["architecture", "api"], direction: "bi" },
   { id: "c25", from: "bff-mobile",     to: "order-svc",    kind: "api",   label: "Mobile orders",      layers: ["architecture", "api"], direction: "bi" },
-  { id: "c26", from: "bff-mobile",     to: "notif-svc",    kind: "api",   label: "Push config",        layers: ["architecture", "api"], direction: "bi" },
+  { id: "c26", from: "bff-mobile",     to: "notif-svc",    kind: "api",   label: "Push config",        layers: ["architecture"], direction: "bi" },
 
   // ── Service → Service (uni = fire-and-forget command, bi = request/response) ──
   { id: "c27", from: "order-svc",      to: "payment-svc",  kind: "api",   label: "Process payment",    layers: ["architecture", "api"], direction: "bi" },
