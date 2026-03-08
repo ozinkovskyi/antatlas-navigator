@@ -1506,6 +1506,10 @@ const AntColonyHero = () => {
         <button onClick={resetView} className="w-8 h-8 rounded-md bg-card/80 backdrop-blur-sm border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-card transition-colors" aria-label="Reset view">
           <RotateCcw className="w-3.5 h-3.5" />
         </button>
+        <div className="w-full h-px bg-border/50 my-0.5" />
+        <button onClick={() => setIsFullscreen(f => !f)} className="w-8 h-8 rounded-md bg-card/80 backdrop-blur-sm border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-card transition-colors" aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}>
+          {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+        </button>
       </div>
 
       {/* Layer toggle */}
