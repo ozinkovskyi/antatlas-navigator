@@ -198,8 +198,20 @@ const AntColonyHero = () => {
   const [showTrailMenu, setShowTrailMenu] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [selectedNode, setSelectedNode] = useState<ColonyNode | null>(null);
+  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
 
-  // Get trails for a node
+  // Watch theme changes
+  useEffect(() => {
+    const check = () => setIsDark(document.documentElement.classList.contains("dark"));
+    const observer = new MutationObserver(check);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
+  const PAL = isDark ? PAL_DARK : PAL_LIGHT;
+  const KIND_COLORS = useMemo(() => getKindColors(PAL), [PAL]);
+  const CONN_STYLES = useMemo(() => getConnStyles(PAL), [PAL]);
+
   const getNodeTrails = useCallback((nodeId: string) => {
     return FEATURE_TRAILS.filter(t => t.path.includes(nodeId));
   }, []);
