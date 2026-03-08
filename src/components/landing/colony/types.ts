@@ -4,6 +4,25 @@ export type NodeKind = "service" | "microfrontend" | "database" | "event-bus" | 
 export type ConnectionKind = "api" | "event" | "data";
 export type LayerType = "architecture" | "api" | "events" | "ownership";
 
+export interface NodeDetails {
+  /** Key responsibilities */
+  responsibilities?: string[];
+  /** Tech stack used */
+  techStack?: string[];
+  /** Design patterns applied */
+  patterns?: string[];
+  /** Key metrics / SLAs */
+  metrics?: string[];
+  /** Communication protocols */
+  protocols?: string[];
+  /** Scaling strategy */
+  scaling?: string;
+  /** Security considerations */
+  security?: string;
+  /** Failure / resilience strategy */
+  resilience?: string;
+}
+
 export interface ColonyNode {
   id: string;
   label: string;
@@ -19,6 +38,8 @@ export interface ColonyNode {
   description?: string;
   /** Size multiplier (1 = default) */
   size?: number;
+  /** Rich detail info shown on click */
+  details?: NodeDetails;
 }
 
 export type ConnectionDirection = "uni" | "bi";
