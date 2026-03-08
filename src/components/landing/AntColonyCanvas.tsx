@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback } from "react";
+import { useEffect, useRef, useCallback, useState } from "react";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -30,26 +30,59 @@ interface Particle {
   size: number;
 }
 
-// ─── Colours (HSL matching design tokens) ────────────────────────────────────
+// ─── Colours (theme-aware) ───────────────────────────────────────────────────
 
-const COLORS = {
-  accent: "hsl(16,85%,56%)",       // orange accent
-  accentDim: "hsl(16,85%,56%,0.25)",
-  teal: "hsl(175,65%,45%)",
-  tealDim: "hsl(175,65%,45%,0.2)",
-  blue: "hsl(220,80%,60%)",
-  blueDim: "hsl(220,80%,60%,0.15)",
-  node: "hsl(220,25%,18%)",
-  nodeBorder: "hsl(220,20%,28%)",
-  tunnel: "hsl(220,20%,16%,0.6)",
-  tunnelStroke: "hsl(220,15%,30%,0.4)",
-  text: "hsl(210,30%,85%)",
-  textDim: "hsl(215,15%,55%)",
-  bg: "hsl(222,30%,6%)",
-  surface: "hsl(222,25%,10%)",
-  antBody: "hsl(16,85%,56%)",
-  antGlow: "hsl(16,85%,56%,0.5)",
-};
+function getColors(dark: boolean) {
+  return dark ? {
+    accent: "hsl(16,85%,56%)",
+    accentDim: "hsl(16,85%,56%,0.25)",
+    teal: "hsl(175,65%,45%)",
+    tealDim: "hsl(175,65%,45%,0.2)",
+    blue: "hsl(220,80%,60%)",
+    blueDim: "hsl(220,80%,60%,0.15)",
+    node: "hsl(220,25%,18%)",
+    nodeHov: "hsl(222,25%,14%)",
+    nodeBorder: "hsl(220,20%,28%)",
+    tunnel: "hsl(220,20%,16%,0.6)",
+    tunnelStroke: "hsl(220,15%,30%,0.4)",
+    text: "hsl(210,30%,85%)",
+    textDim: "hsl(215,15%,55%)",
+    bg: "hsl(222,30%,6%)",
+    antBody: "hsl(16,85%,56%)",
+    antGlow: "hsl(16,85%,56%,0.5)",
+    layerBg: [
+      "hsl(222,25%,9%)",
+      "hsl(222,28%,7%)",
+      "hsl(222,30%,5.5%)",
+      "hsl(222,32%,4.5%)",
+    ],
+    separator: "hsl(220,20%,14%,0.5)",
+  } : {
+    accent: "hsl(16,85%,50%)",
+    accentDim: "hsl(16,85%,50%,0.18)",
+    teal: "hsl(175,65%,38%)",
+    tealDim: "hsl(175,65%,38%,0.12)",
+    blue: "hsl(220,70%,50%)",
+    blueDim: "hsl(220,70%,50%,0.10)",
+    node: "hsl(0,0%,100%)",
+    nodeHov: "hsl(220,20%,97%)",
+    nodeBorder: "hsl(220,14%,78%)",
+    tunnel: "hsl(220,16%,82%,0.5)",
+    tunnelStroke: "hsl(220,14%,72%,0.4)",
+    text: "hsl(222,25%,12%)",
+    textDim: "hsl(220,12%,40%)",
+    bg: "hsl(220,20%,97%)",
+    antBody: "hsl(16,85%,50%)",
+    antGlow: "hsl(16,85%,50%,0.35)",
+    layerBg: [
+      "hsl(220,18%,96%)",
+      "hsl(218,22%,93%)",
+      "hsl(220,20%,95%)",
+      "hsl(218,22%,93%)",
+    ],
+    separator: "hsl(220,14%,80%,0.5)",
+  };
+}
 
 // ─── Layout ──────────────────────────────────────────────────────────────────
 
