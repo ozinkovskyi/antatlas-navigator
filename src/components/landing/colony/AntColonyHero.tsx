@@ -570,14 +570,14 @@ const AntColonyHero = () => {
 
     // ── Vignette edges ──
     const vignetteT = ctx.createLinearGradient(0, 0, 0, 40);
-    vignetteT.addColorStop(0, "hsl(222,30%,6%)");
+    vignetteT.addColorStop(0, PAL.vignetteColor);
     vignetteT.addColorStop(1, "transparent");
     ctx.fillStyle = vignetteT;
     ctx.fillRect(0, 0, w, 40);
 
     const vignetteB = ctx.createLinearGradient(0, h - 50, 0, h);
     vignetteB.addColorStop(0, "transparent");
-    vignetteB.addColorStop(1, "hsl(222,30%,6%)");
+    vignetteB.addColorStop(1, PAL.vignetteColor);
     ctx.fillStyle = vignetteB;
     ctx.fillRect(0, h - 50, w, 50);
   }, [visibleNodes, visibleConns, worldToScreen, activeTrail, trailConnIds, trailNodeIds, trailData, isMobile]);
