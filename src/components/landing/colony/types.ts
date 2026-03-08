@@ -40,6 +40,8 @@ export interface ColonyNode {
   size?: number;
   /** Rich detail info shown on click */
   details?: NodeDetails;
+  /** Which BFF this MFE routes through (if any) */
+  bff?: "bff-web" | "bff-mobile" | "direct";
 }
 
 export type ConnectionDirection = "uni" | "bi";

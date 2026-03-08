@@ -831,6 +831,70 @@ const AntColonyHero = () => {
         ctx.lineWidth = 0.8;
         ctx.stroke();
         ctx.globalAlpha = 1;
+
+        // BFF routing badge (bottom-right of MFE node)
+        if (node.bff && node.bff !== "direct") {
+          const bffLabel = node.bff === "bff-web" ? "BFF Web" : "BFF Mobile";
+          const bffColor = node.bff === "bff-web" ? "hsl(220,70%,55%)" : "hsl(280,60%,55%)";
+          const bffFontSize = Math.max(6, 7 * zoom);
+          ctx.font = `600 ${bffFontSize}px "Space Grotesk", system-ui, sans-serif`;
+          const bffTextW = ctx.measureText(bffLabel).width;
+          const bffPadX = 4 * zoom;
+          const bffPadY = 2 * zoom;
+          const bffPillW = bffTextW + bffPadX * 2;
+          const bffPillH = bffFontSize + bffPadY * 2;
+          const bffPillX = sp.x + nw / 2 - bffPillW - 2 * zoom;
+          const bffPillY = sp.y + nh / 2 - bffPillH - 2 * zoom;
+
+          ctx.beginPath();
+          ctx.roundRect(bffPillX, bffPillY, bffPillW, bffPillH, bffPillH / 2);
+          ctx.fillStyle = bffColor;
+          ctx.globalAlpha = isDark ? 0.2 : 0.15;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+
+          ctx.beginPath();
+          ctx.roundRect(bffPillX, bffPillY, bffPillW, bffPillH, bffPillH / 2);
+          ctx.strokeStyle = bffColor;
+          ctx.globalAlpha = isDark ? 0.6 : 0.5;
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = bffColor;
+          ctx.globalAlpha = isDark ? 0.9 : 0.8;
+          ctx.fillText(bffLabel, bffPillX + bffPillW / 2, bffPillY + bffPillH / 2);
+          ctx.globalAlpha = 1;
+        } else if (node.bff === "direct") {
+          const directLabel = "→ API GW";
+          const directColor = PAL.textMuted;
+          const dFontSize = Math.max(6, 7 * zoom);
+          ctx.font = `500 ${dFontSize}px "Space Grotesk", system-ui, sans-serif`;
+          const dTextW = ctx.measureText(directLabel).width;
+          const dPadX = 4 * zoom;
+          const dPadY = 2 * zoom;
+          const dPillW = dTextW + dPadX * 2;
+          const dPillH = dFontSize + dPadY * 2;
+          const dPillX = sp.x + nw / 2 - dPillW - 2 * zoom;
+          const dPillY = sp.y + nh / 2 - dPillH - 2 * zoom;
+
+          ctx.beginPath();
+          ctx.roundRect(dPillX, dPillY, dPillW, dPillH, dPillH / 2);
+          ctx.fillStyle = directColor;
+          ctx.globalAlpha = isDark ? 0.12 : 0.08;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = directColor;
+          ctx.globalAlpha = isDark ? 0.6 : 0.5;
+          ctx.font = `500 ${dFontSize}px "Space Grotesk", system-ui, sans-serif`;
+          ctx.fillText(directLabel, dPillX + dPillW / 2, dPillY + dPillH / 2);
+          ctx.globalAlpha = 1;
+        }
       }
 
       // ── Kind badge (top-left corner) ──
