@@ -119,7 +119,7 @@ function getKindStyle(PAL: Palette, kind: string) {
 function getConnStyles(PAL: Palette, isDark: boolean) {
   return {
     api:   { color: isDark ? "hsla(220,18%,35%,0.5)" : "hsla(220,12%,60%,0.5)", dash: [] as number[], width: isDark ? 1 : 1.2, label: "API" },
-    event: { color: isDark ? "hsla(16,85%,56%,0.4)" : "hsla(16,80%,46%,0.4)", dash: [6, 4], width: isDark ? 1.2 : 1.4, label: "Event" },
+    event: { color: isDark ? "hsla(16,85%,56%,0.45)" : "hsla(16,80%,46%,0.45)", dash: [6, 4], width: isDark ? 1.4 : 1.6, label: "Event" },
     data:  { color: isDark ? "hsla(220,80%,62%,0.3)" : "hsla(220,65%,45%,0.35)", dash: [3, 5], width: isDark ? 1 : 1.2, label: "Data" },
   };
 }
