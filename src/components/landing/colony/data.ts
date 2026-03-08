@@ -175,6 +175,7 @@ export const CONNECTIONS: ColonyConnection[] = [
   { id: "c42", from: "user-svc",       to: "loyalty-svc",  kind: "api",   label: "Loyalty tier",       layers: ["architecture", "api"], direction: "bi" },
   { id: "c43", from: "config-svc",     to: "feature-flag-svc", kind: "api", label: "Flag evaluation",  layers: ["architecture", "api"], direction: "bi" },
   { id: "c44", from: "shipping-svc",   to: "inventory-svc",kind: "api",   label: "Fulfill stock",      layers: ["architecture", "api"], direction: "uni" },
+  { id: "c45", from: "cart-svc",       to: "order-svc",    kind: "api",   label: "Submit order",       layers: ["architecture", "api"], direction: "uni" },
 
   // ── Events (always unidirectional — publish or consume) ──
   { id: "e1",  from: "order-svc",      to: "event-bus",    kind: "event", label: "OrderPlaced",        layers: ["architecture", "events"], direction: "uni" },
@@ -297,7 +298,7 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "checkout-flow",
     name: "Checkout Flow",
-    path: ["ext-web-users", "checkout-mfe", "shell", "waf", "load-balancer", "api-gateway", "rate-limiter", "auth-svc", "cart-svc", "pricing-svc", "order-svc", "orders-db", "payment-svc", "fraud-svc", "ext-stripe", "event-bus", "notif-svc", "email-svc", "ext-sendgrid"],
+    path: ["ext-web-users", "shell", "waf", "load-balancer", "api-gateway", "cart-svc", "order-svc", "payment-svc", "event-bus", "notif-svc", "email-svc", "ext-sendgrid"],
     color: "hsl(16,85%,56%)",
   },
   {
