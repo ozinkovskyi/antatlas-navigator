@@ -1125,6 +1125,16 @@ const AntColonyHero = () => {
               <span className="w-4 h-0 border-t border-dotted" style={{ borderColor: CONN_STYLES.data.color }} /> Data
             </span>
           </div>
+          {/* Direction */}
+          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Direction</p>
+          <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
+            <span className="flex items-center gap-1.5">
+              <svg viewBox="0 0 20 8" className="w-5 h-2"><line x1="2" y1="4" x2="18" y2="4" stroke="currentColor" strokeWidth="1.2" /><polygon points="18,4 14,2 14,6" fill="currentColor" /></svg> Uni
+            </span>
+            <span className="flex items-center gap-1.5">
+              <svg viewBox="0 0 20 8" className="w-5 h-2"><line x1="5" y1="4" x2="15" y2="4" stroke="currentColor" strokeWidth="1.2" /><polygon points="18,4 14,2 14,6" fill="currentColor" /><polygon points="2,4 6,2 6,6" fill="currentColor" /></svg> Bi
+            </span>
+          </div>
         </div>
       </div>
 
