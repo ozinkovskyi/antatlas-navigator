@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback, useState, useMemo } from "react";
-import { ZoomIn, ZoomOut, Layers, Route, RotateCcw, X, Shield, Zap, Server, Database, Globe, Cpu, Activity, RefreshCw, Map as MapIcon, Maximize2, Minimize2 } from "lucide-react";
+import { ZoomIn, ZoomOut, Layers, Route, RotateCcw, X, Shield, Zap, Server, Database, Globe, Cpu, Activity, RefreshCw, Map as MapIcon } from "lucide-react";
 import type { Camera, Ant, PheromoneSegment, TooltipState, LayerType, ColonyNode, ColonyConnection } from "./types";
 import { NODES, CONNECTIONS, FEATURE_TRAILS } from "./data";
 
@@ -295,7 +295,7 @@ const AntColonyHero = () => {
   const [selectedKind, setSelectedKind] = useState<string | null>(null);
   const [showLegend, setShowLegend] = useState(false);
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  
 
   useEffect(() => {
     const check = () => setIsDark(document.documentElement.classList.contains("dark"));
@@ -304,29 +304,6 @@ const AntColonyHero = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Re-trigger resize + lock body scroll when fullscreen changes
-  useEffect(() => {
-    if (isFullscreen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    const timer = setTimeout(() => {
-      window.dispatchEvent(new Event("resize"));
-    }, 50);
-    return () => {
-      clearTimeout(timer);
-      document.body.style.overflow = "";
-    };
-  }, [isFullscreen]);
-
-  // Escape key to exit fullscreen
-  useEffect(() => {
-    if (!isFullscreen) return;
-    const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") setIsFullscreen(false); };
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [isFullscreen]);
 
   const PAL = isDark ? PAL_DARK : PAL_LIGHT;
   const CONN_STYLES = useMemo(() => getConnStyles(PAL, isDark), [PAL, isDark]);
@@ -1282,7 +1259,7 @@ const AntColonyHero = () => {
   ];
 
   return (
-    <div ref={containerRef} className={`relative overflow-hidden border border-border neon-glow-accent transition-all duration-300 ${isFullscreen ? "!fixed !inset-0 !z-[9999] !rounded-none !border-0 !w-screen !h-screen bg-background" : "w-full rounded-xl"}`} style={isFullscreen ? {} : { height: "min(600px, 60vw)" }}>
+    <div ref={containerRef} className="relative w-full overflow-hidden border border-border neon-glow-accent rounded-xl" style={{ height: "min(600px, 60vw)" }}>
       <canvas ref={canvasRef} className="block w-full h-full" style={{ touchAction: "none" }} />
 
       {/* Tooltip */}
@@ -1529,10 +1506,6 @@ const AntColonyHero = () => {
         </button>
         <button onClick={resetView} className="w-8 h-8 rounded-md bg-card/80 backdrop-blur-sm border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-card transition-colors" aria-label="Reset view">
           <RotateCcw className="w-3.5 h-3.5" />
-        </button>
-        <div className="w-full h-px bg-border/50 my-0.5" />
-        <button onClick={() => setIsFullscreen(f => !f)} className="w-8 h-8 rounded-md bg-card/80 backdrop-blur-sm border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-card transition-colors" aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}>
-          {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
         </button>
       </div>
 
