@@ -87,8 +87,13 @@ const PilotOffer = () => {
                   <p className="text-sm text-muted-foreground mb-6">
                     Tell us a bit about your setup. We'll get back within 2 business days.
                   </p>
+                  <div className="grid grid-cols-2 gap-4">
+                    <Input placeholder="First name" required />
+                    <Input placeholder="Last name" required />
+                  </div>
                   <Input placeholder="Work email" type="email" required />
                   <Input placeholder="Company name" required />
+                  <Input placeholder="Job title" required />
                   <Select name="companySize" value={companySize} onValueChange={setCompanySize}>
                     <SelectTrigger>
                       <SelectValue placeholder="Company size (people)" />
@@ -101,7 +106,8 @@ const PilotOffer = () => {
                       ))}
                     </SelectContent>
                   </Select>
-                  <Input placeholder="Number of apps / services (optional)" />
+                  <Input placeholder="Number of repos / services (optional)" />
+                  <Input placeholder="Primary tech stack — e.g. Java, React, Go (optional)" />
                   <Button variant="accent" className="w-full" size="lg" type="submit">
                     Request Demo
                   </Button>
