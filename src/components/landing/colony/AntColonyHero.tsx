@@ -275,7 +275,7 @@ const AntColonyHero = () => {
     const contentCenterY = 0.48 * h;
     const zoomX = w / (0.96 * w);
     const zoomY = h / (0.92 * h);
-    const fitZoom = Math.min(zoomX, zoomY) * 0.88;
+    const fitZoom = Math.min(zoomX, zoomY) * 0.88 / 1.3;
     camRef.current = { x: contentCenterX, y: contentCenterY, zoom: fitZoom };
   }, []);
 
