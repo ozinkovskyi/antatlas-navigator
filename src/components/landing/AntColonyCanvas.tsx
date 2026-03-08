@@ -194,10 +194,10 @@ const AntColonyCanvas = () => {
 
     // ── Soil texture layers (horizontal bands) ──
     const layers = [
-      { y: 0, h: ch * 0.22, color: "hsl(222,25%,9%)" },
-      { y: ch * 0.22, h: ch * 0.28, color: "hsl(222,28%,7%)" },
-      { y: ch * 0.50, h: ch * 0.30, color: "hsl(222,30%,5.5%)" },
-      { y: ch * 0.80, h: ch * 0.20, color: "hsl(222,32%,4.5%)" },
+      { y: 0, h: ch * 0.22, color: COLORS.layerBg[0] },
+      { y: ch * 0.22, h: ch * 0.28, color: COLORS.layerBg[1] },
+      { y: ch * 0.50, h: ch * 0.30, color: COLORS.layerBg[2] },
+      { y: ch * 0.80, h: ch * 0.20, color: COLORS.layerBg[3] },
     ];
     for (const l of layers) {
       ctx.fillStyle = l.color;
@@ -205,7 +205,7 @@ const AntColonyCanvas = () => {
     }
 
     // Subtle horizontal separator lines
-    ctx.strokeStyle = "hsl(220,20%,14%,0.5)";
+    ctx.strokeStyle = COLORS.separator;
     ctx.lineWidth = 1;
     ctx.setLineDash([8, 12]);
     for (const yFrac of [0.22, 0.50, 0.80]) {
