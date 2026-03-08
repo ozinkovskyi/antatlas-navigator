@@ -580,7 +580,7 @@ const AntColonyHero = () => {
     vignetteB.addColorStop(1, PAL.vignetteColor);
     ctx.fillStyle = vignetteB;
     ctx.fillRect(0, h - 50, w, 50);
-  }, [visibleNodes, visibleConns, worldToScreen, activeTrail, trailConnIds, trailNodeIds, trailData, isMobile]);
+  }, [visibleNodes, visibleConns, worldToScreen, activeTrail, trailConnIds, trailNodeIds, trailData, isMobile, PAL, KIND_COLORS, CONN_STYLES]);
 
   // ── Hit testing ──
   const hitTest = useCallback((sx: number, sy: number) => {
