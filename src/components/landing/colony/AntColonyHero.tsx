@@ -1044,16 +1044,18 @@ const AntColonyHero = () => {
 
       {/* Node detail panel */}
       {selectedNode && (
-        <div className="absolute top-3 left-3 z-40 w-72 max-h-[85%] overflow-y-auto rounded-xl border border-border bg-card/95 backdrop-blur-md shadow-2xl animate-in slide-in-from-left-2 fade-in-0 duration-200">
-          <div className="sticky top-0 bg-card/95 backdrop-blur-md px-4 py-3 border-b border-border flex items-center justify-between">
+        <div className="absolute top-3 left-3 z-40 w-80 max-h-[90%] overflow-y-auto rounded-xl border border-border bg-card/95 backdrop-blur-md shadow-2xl animate-in slide-in-from-left-2 fade-in-0 duration-200 scrollbar-thin">
+          {/* Header */}
+          <div className="sticky top-0 bg-card/95 backdrop-blur-md px-4 py-3 border-b border-border flex items-center justify-between z-10">
             <div>
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full" style={{ background: getKindStyle(PAL, selectedNode.kind).accentColor }} />
                 <h3 className="text-sm font-bold text-foreground">{selectedNode.label}</h3>
               </div>
-              <p className="text-[10px] text-muted-foreground mt-0.5 ml-[18px]">
-                {selectedNode.kind} · {selectedNode.owner}
-              </p>
+              <div className="flex items-center gap-1.5 mt-0.5 ml-[18px]">
+                <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground font-medium">{selectedNode.kind}</span>
+                {selectedNode.owner && <span className="text-[10px] text-muted-foreground">· {selectedNode.owner}</span>}
+              </div>
             </div>
             <button
               onClick={() => setSelectedNode(null)}
@@ -1063,9 +1065,129 @@ const AntColonyHero = () => {
             </button>
           </div>
 
+          {/* Description */}
           {selectedNode.description && (
             <div className="px-4 py-3 border-b border-border/50">
               <p className="text-[11px] text-muted-foreground leading-relaxed">{selectedNode.description}</p>
+            </div>
+          )}
+
+          {/* Responsibilities */}
+          {selectedNode.details?.responsibilities && selectedNode.details.responsibilities.length > 0 && (
+            <div className="px-4 py-3 border-b border-border/50">
+              <div className="flex items-center gap-1.5 mb-2">
+                <Zap className="w-3 h-3 text-accent" />
+                <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider">Responsibilities</p>
+              </div>
+              <ul className="space-y-1">
+                {selectedNode.details.responsibilities.map((r, i) => (
+                  <li key={i} className="flex items-start gap-2 text-[11px] text-muted-foreground leading-relaxed">
+                    <span className="w-1 h-1 rounded-full bg-accent/60 mt-[6px] shrink-0" />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Tech Stack */}
+          {selectedNode.details?.techStack && selectedNode.details.techStack.length > 0 && (
+            <div className="px-4 py-3 border-b border-border/50">
+              <div className="flex items-center gap-1.5 mb-2">
+                <Server className="w-3 h-3 text-blue-400" />
+                <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider">Tech Stack</p>
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {selectedNode.details.techStack.map((tech, i) => (
+                  <span key={i} className="text-[10px] px-2 py-0.5 rounded-full bg-secondary/80 text-foreground/80 font-medium border border-border/30">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Design Patterns */}
+          {selectedNode.details?.patterns && selectedNode.details.patterns.length > 0 && (
+            <div className="px-4 py-3 border-b border-border/50">
+              <div className="flex items-center gap-1.5 mb-2">
+                <Cpu className="w-3 h-3 text-purple-400" />
+                <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider">Patterns</p>
+              </div>
+              <ul className="space-y-1">
+                {selectedNode.details.patterns.map((p, i) => (
+                  <li key={i} className="text-[11px] text-muted-foreground flex items-start gap-2">
+                    <span className="text-purple-400/70 shrink-0">◆</span> {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Protocols */}
+          {selectedNode.details?.protocols && selectedNode.details.protocols.length > 0 && (
+            <div className="px-4 py-3 border-b border-border/50">
+              <div className="flex items-center gap-1.5 mb-2">
+                <Globe className="w-3 h-3 text-teal-400" />
+                <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider">Protocols</p>
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {selectedNode.details.protocols.map((proto, i) => (
+                  <span key={i} className="text-[10px] px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-600 dark:text-teal-400 border border-teal-500/20 font-medium">
+                    {proto}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Metrics */}
+          {selectedNode.details?.metrics && selectedNode.details.metrics.length > 0 && (
+            <div className="px-4 py-3 border-b border-border/50">
+              <div className="flex items-center gap-1.5 mb-2">
+                <Activity className="w-3 h-3 text-green-400" />
+                <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider">Key Metrics</p>
+              </div>
+              <div className="grid grid-cols-1 gap-1">
+                {selectedNode.details.metrics.map((m, i) => (
+                  <div key={i} className="text-[11px] text-muted-foreground flex items-center gap-2">
+                    <span className="text-green-400/70">▸</span> {m}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Scaling, Security, Resilience */}
+          {(selectedNode.details?.scaling || selectedNode.details?.security || selectedNode.details?.resilience) && (
+            <div className="px-4 py-3 border-b border-border/50 space-y-2">
+              {selectedNode.details?.scaling && (
+                <div>
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <Database className="w-3 h-3 text-blue-400" />
+                    <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider">Scaling</p>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed ml-[18px]">{selectedNode.details.scaling}</p>
+                </div>
+              )}
+              {selectedNode.details?.security && (
+                <div>
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <Shield className="w-3 h-3 text-amber-400" />
+                    <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider">Security</p>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed ml-[18px]">{selectedNode.details.security}</p>
+                </div>
+              )}
+              {selectedNode.details?.resilience && (
+                <div>
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <RefreshCw className="w-3 h-3 text-red-400" />
+                    <p className="text-[10px] font-semibold text-foreground uppercase tracking-wider">Resilience</p>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed ml-[18px]">{selectedNode.details.resilience}</p>
+                </div>
+              )}
             </div>
           )}
 
@@ -1082,7 +1204,7 @@ const AntColonyHero = () => {
                     {outbound.map(c => {
                       const target = NODE_MAP.get(c.to);
                       return (
-                        <div key={c.id} className="flex items-center gap-1.5 py-0.5">
+                        <div key={c.id} className="flex items-center gap-1.5 py-0.5 cursor-pointer hover:bg-secondary/30 rounded px-1 -mx-1 transition-colors" onClick={() => { const n = NODE_MAP.get(c.to); if (n) setSelectedNode(n); }}>
                           <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{
                             background: c.kind === "api" ? PAL.accent : c.kind === "event" ? PAL.teal : PAL.blue
                           }} />
@@ -1099,7 +1221,7 @@ const AntColonyHero = () => {
                     {inbound.map(c => {
                       const source = NODE_MAP.get(c.from);
                       return (
-                        <div key={c.id} className="flex items-center gap-1.5 py-0.5">
+                        <div key={c.id} className="flex items-center gap-1.5 py-0.5 cursor-pointer hover:bg-secondary/30 rounded px-1 -mx-1 transition-colors" onClick={() => { const n = NODE_MAP.get(c.from); if (n) setSelectedNode(n); }}>
                           <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{
                             background: c.kind === "api" ? PAL.accent : c.kind === "event" ? PAL.teal : PAL.blue
                           }} />
