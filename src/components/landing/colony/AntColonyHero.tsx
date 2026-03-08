@@ -1197,6 +1197,9 @@ const AntColonyHero = () => {
             <span className="flex items-center gap-1.5">
               <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13,3 13,9 7,11.5 1,9 1,3" fill="none" stroke={PAL.purple} strokeWidth="1.2" /></svg> Infra
             </span>
+            <span className="flex items-center gap-1.5">
+              <svg viewBox="0 0 14 10" className="w-3.5 h-2.5"><rect x="1" y="2" width="12" height="7" rx="3" fill="none" stroke={PAL.amber} strokeWidth="1.2" /><circle cx="7" cy="1.5" r="2.5" fill="none" stroke={PAL.amber} strokeWidth="1" /></svg> External
+            </span>
           </div>
           {/* Connection types */}
           <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Connections</p>
