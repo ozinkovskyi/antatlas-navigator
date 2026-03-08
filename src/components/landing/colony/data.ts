@@ -297,13 +297,13 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "checkout-flow",
     name: "Checkout Flow",
-    path: ["checkout-mfe", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "cart-svc", "pricing-svc", "order-svc", "payment-svc", "fraud-svc", "event-bus", "notif-svc", "email-svc", "orders-db"],
+    path: ["ext-web-users", "checkout-mfe", "shell", "waf", "load-balancer", "api-gateway", "rate-limiter", "auth-svc", "cart-svc", "pricing-svc", "order-svc", "payment-svc", "ext-stripe", "fraud-svc", "event-bus", "notif-svc", "email-svc", "ext-sendgrid", "orders-db"],
     color: "hsl(16,85%,56%)",
   },
   {
     id: "search-discovery",
     name: "Search & Discovery",
-    path: ["search-mfe", "shell", "waf", "load-balancer", "api-gateway", "search-svc", "search-index", "catalog-svc", "products-db", "recommend-svc", "cache-redis"],
+    path: ["ext-web-users", "search-mfe", "shell", "waf", "load-balancer", "api-gateway", "search-svc", "search-index", "catalog-svc", "products-db", "recommend-svc", "cache-redis"],
     color: "hsl(175,65%,48%)",
   },
   {
@@ -315,13 +315,13 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "user-onboarding",
     name: "User Onboarding",
-    path: ["onboarding-mfe", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "user-svc", "event-bus-2", "email-svc", "loyalty-svc", "users-db"],
+    path: ["ext-mobile-users", "onboarding-mfe", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "user-svc", "event-bus-2", "email-svc", "ext-sendgrid", "loyalty-svc", "users-db"],
     color: "hsl(280,70%,60%)",
   },
   {
     id: "order-fulfillment",
     name: "Order Fulfillment",
-    path: ["order-svc", "shipping-svc", "inventory-svc", "event-bus", "notif-svc", "sms-svc", "products-db", "orders-db"],
+    path: ["order-svc", "shipping-svc", "ext-shipping", "inventory-svc", "event-bus", "notif-svc", "sms-svc", "ext-twilio", "products-db", "orders-db"],
     color: "hsl(45,90%,55%)",
   },
   {
@@ -333,7 +333,13 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "security-flow",
     name: "Security Chain",
-    path: ["shell", "waf", "load-balancer", "api-gateway", "secret-manager", "auth-svc", "service-mesh"],
+    path: ["ext-web-users", "shell", "ext-cdn", "waf", "load-balancer", "api-gateway", "secret-manager", "auth-svc", "service-mesh"],
     color: "hsl(0,70%,55%)",
+  },
+  {
+    id: "cqrs-flow",
+    name: "CQRS Read Path",
+    path: ["order-svc", "event-bus", "cqrs-read", "orders-db", "api-gateway", "ext-partners"],
+    color: "hsl(160,70%,50%)",
   },
 ];
