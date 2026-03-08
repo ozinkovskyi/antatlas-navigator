@@ -1233,22 +1233,22 @@ const AntColonyHero = () => {
           <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">Nodes</p>
           <div className="flex items-center gap-3 text-[10px] text-muted-foreground flex-wrap">
             <span className="flex items-center gap-1.5">
-              <span className="w-4 h-2.5 rounded-[3px] border" style={{ borderColor: PAL.teal, background: PAL.tealSoft }} /> MFE
+              <svg viewBox="0 0 16 12" className="w-4 h-3"><rect x="1" y="1" width="14" height="10" rx="2" fill="none" stroke={PAL.teal} strokeWidth="1.2" /><line x1="1" y1="4" x2="15" y2="4" stroke={PAL.teal} strokeWidth="0.8" opacity="0.5" /><circle cx="3.5" cy="2.5" r="0.8" fill="hsl(0,70%,55%)" /><circle cx="5.5" cy="2.5" r="0.8" fill="hsl(45,80%,55%)" /><circle cx="7.5" cy="2.5" r="0.8" fill="hsl(130,55%,45%)" /></svg> MFE
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-2.5 rounded-[3px] border" style={{ borderColor: PAL.borderLt }} /> Service
+              <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13.5,3.5 13.5,8.5 7,11.5 0.5,8.5 0.5,3.5" fill="none" stroke={PAL.borderLt} strokeWidth="1.2" /></svg> Service
             </span>
             <span className="flex items-center gap-1.5">
               <svg viewBox="0 0 12 16" className="w-3 h-4"><ellipse cx="6" cy="5" rx="5" ry="3.5" fill="none" stroke={PAL.blue} strokeWidth="1.2" /><path d="M1 5v6c0 2 2.2 3.5 5 3.5s5-1.5 5-3.5V5" fill="none" stroke={PAL.blue} strokeWidth="1.2" /></svg> DB
             </span>
             <span className="flex items-center gap-1.5">
-              <svg viewBox="0 0 12 12" className="w-3 h-3"><polygon points="6,1 11,6 6,11 1,6" fill="none" stroke={PAL.accent} strokeWidth="1.3" /></svg> Event
+              <svg viewBox="0 0 16 10" className="w-4 h-2.5"><polygon points="2,1 12,1 15,5 12,9 2,9 5,5" fill="none" stroke={PAL.accent} strokeWidth="1.2" /></svg> Event Bus
             </span>
             <span className="flex items-center gap-1.5">
-              <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13,3 13,9 7,11.5 1,9 1,3" fill="none" stroke={PAL.purple} strokeWidth="1.2" /></svg> Infra
+              <svg viewBox="0 0 14 14" className="w-3.5 h-3.5"><polygon points="7,0.5 13,2 13.5,7.5 10,13 4,13 0.5,7.5 1,2" fill="none" stroke={PAL.purple} strokeWidth="1.2" /></svg> Infra
             </span>
             <span className="flex items-center gap-1.5">
-              <svg viewBox="0 0 14 10" className="w-3.5 h-2.5"><rect x="1" y="2" width="12" height="7" rx="3" fill="none" stroke={PAL.amber} strokeWidth="1.2" /><circle cx="7" cy="1.5" r="2.5" fill="none" stroke={PAL.amber} strokeWidth="1" /></svg> External
+              <svg viewBox="0 0 16 12" className="w-4 h-3"><ellipse cx="8" cy="8" rx="6.5" ry="3.5" fill="none" stroke={PAL.amber} strokeWidth="1" /><circle cx="8" cy="4" r="3.5" fill="none" stroke={PAL.amber} strokeWidth="1" /><circle cx="4" cy="6.5" r="2.5" fill="none" stroke={PAL.amber} strokeWidth="0.8" /><circle cx="12" cy="6.5" r="2.5" fill="none" stroke={PAL.amber} strokeWidth="0.8" /></svg> External
             </span>
           </div>
           {/* Connection types */}
