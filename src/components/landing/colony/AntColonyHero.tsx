@@ -668,7 +668,7 @@ const AntColonyHero = () => {
       ctx.globalAlpha = 1;
 
       // Kind initial in badge
-      const badgeInitial = node.kind === "microfrontend" ? "M" : node.kind === "database" ? "D" : node.kind === "event-bus" ? "E" : "S";
+      const badgeInitial = node.kind === "microfrontend" ? "M" : node.kind === "database" ? "D" : node.kind === "event-bus" ? "E" : node.kind === "infrastructure" ? "I" : node.kind === "external" ? "X" : "S";
       ctx.font = `700 ${Math.max(5, badgeSize * 1.1)}px "Space Grotesk", system-ui, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
