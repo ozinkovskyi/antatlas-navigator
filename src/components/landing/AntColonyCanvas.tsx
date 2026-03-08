@@ -143,6 +143,16 @@ const AntColonyCanvas = () => {
   const hoveredRef = useRef<number>(-1);
   const timeRef = useRef(0);
   const dprRef = useRef(1);
+  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
+
+  useEffect(() => {
+    const check = () => setIsDark(document.documentElement.classList.contains("dark"));
+    const observer = new MutationObserver(check);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
+  const COLORS = getColors(isDark);
 
   const resize = useCallback(() => {
     const canvas = canvasRef.current;
