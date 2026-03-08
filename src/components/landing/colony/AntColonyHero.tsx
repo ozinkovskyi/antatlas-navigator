@@ -1681,7 +1681,7 @@ const AntColonyHero = () => {
             title: "Service (Microservice)",
             shape: "Hexagon",
             standard: "Hexagonal Architecture (Ports & Adapters)",
-            color: PAL.accent,
+            color: PAL.rose,
             definition: "A self-contained backend service that encapsulates a specific business capability. Each service owns its data, exposes APIs, and communicates with other services via synchronous (REST/gRPC) or asynchronous (events) protocols.",
             responsibilities: [
               "Encapsulate a single business domain (e.g., Orders, Payments, Auth)",
