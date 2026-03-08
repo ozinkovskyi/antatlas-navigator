@@ -88,6 +88,7 @@ const PAL_LIGHT = {
   eventFill:   "hsl(16,20%,97%)",
   svcFill:     "hsl(0,0%,100%)",
   infraFill:   "hsl(258,18%,97%)",
+  extFill:     "hsl(45,25%,97%)",
   bandAlt:     "hsla(225,14%,90%,0.6)",
   bandSep:     "hsla(220,12%,76%,0.5)",
   bgGrad0:     "hsl(225,14%,94%)",
