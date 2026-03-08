@@ -21,6 +21,8 @@ export interface ColonyNode {
   size?: number;
 }
 
+export type ConnectionDirection = "uni" | "bi";
+
 export interface ColonyConnection {
   id: string;
   from: string;
@@ -28,6 +30,8 @@ export interface ColonyConnection {
   kind: ConnectionKind;
   label: string;
   layers: LayerType[];
+  /** "uni" = one-way (from→to), "bi" = bidirectional. Defaults to "uni" */
+  direction?: ConnectionDirection;
 }
 
 export interface FeatureTrail {

@@ -457,15 +457,28 @@ const AntColonyHero = () => {
       }
       ctx.setLineDash([]);
 
-      // ── Directional arrow (at 85% of the curve) ──
+      // ── Directional arrows ──
       if (!activeTrail || isTrail) {
-        const t85 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.82);
-        const t90 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.88);
-        const angle = Math.atan2(t90.y - t85.y, t90.x - t85.x);
-        const arrowSize = Math.max(3, 5 * zoom);
+        const isBi = conn.direction === "bi";
+        const arrowAlpha = isTrail ? 0.7 : (isHovered ? 0.8 : (activeTrail ? 0.15 : 0.5));
+        const arrowSize = Math.max(4, 6 * zoom);
         const arrowColor = isTrail && trailData ? trailData.color : (isHovered ? PAL.accent : style.color);
-        ctx.globalAlpha = isTrail ? 0.7 : (isHovered ? 0.8 : (activeTrail ? 0.15 : 0.4));
-        drawArrow(ctx, t90.x, t90.y, angle, arrowSize, arrowColor);
+        ctx.globalAlpha = arrowAlpha;
+
+        // Forward arrow (from → to) at 85%
+        const t82 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.80);
+        const t88 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.86);
+        const angleFwd = Math.atan2(t88.y - t82.y, t88.x - t82.x);
+        drawArrow(ctx, t88.x, t88.y, angleFwd, arrowSize, arrowColor);
+
+        // Reverse arrow (to → from) at 15% for bidirectional
+        if (isBi) {
+          const t12 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.14);
+          const t18 = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, 0.20);
+          const angleRev = Math.atan2(t12.y - t18.y, t12.x - t18.x);
+          drawArrow(ctx, t12.x, t12.y, angleRev, arrowSize * 0.85, arrowColor);
+        }
+
         ctx.globalAlpha = 1;
       }
     }
@@ -727,12 +740,16 @@ const AntColonyHero = () => {
         hoveredConnRef.current = hit.id;
         hoveredNodeRef.current = null;
         canvas.style.cursor = "pointer";
+        const dirLabel = hit.conn.direction === "bi" ? "↔ bidirectional" : "→ unidirectional";
+        const fromNode = NODE_MAP.get(hit.conn.from);
+        const toNode = NODE_MAP.get(hit.conn.to);
+        const flowLabel = fromNode && toNode ? `${fromNode.label} → ${toNode.label}` : "";
         setTooltip({
           visible: true,
           x: mx,
           y: my - 16,
-          text: hit.conn.label,
-          subtext: `${hit.conn.kind} connection`,
+          text: `${hit.conn.label}  (${hit.conn.kind})`,
+          subtext: `${flowLabel}  •  ${dirLabel}`,
         });
       } else {
         hoveredNodeRef.current = null;
@@ -1106,6 +1123,16 @@ const AntColonyHero = () => {
             </span>
             <span className="flex items-center gap-1.5">
               <span className="w-4 h-0 border-t border-dotted" style={{ borderColor: CONN_STYLES.data.color }} /> Data
+            </span>
+          </div>
+          {/* Direction */}
+          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Direction</p>
+          <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
+            <span className="flex items-center gap-1.5">
+              <svg viewBox="0 0 20 8" className="w-5 h-2"><line x1="2" y1="4" x2="18" y2="4" stroke="currentColor" strokeWidth="1.2" /><polygon points="18,4 14,2 14,6" fill="currentColor" /></svg> Uni
+            </span>
+            <span className="flex items-center gap-1.5">
+              <svg viewBox="0 0 20 8" className="w-5 h-2"><line x1="5" y1="4" x2="15" y2="4" stroke="currentColor" strokeWidth="1.2" /><polygon points="18,4 14,2 14,6" fill="currentColor" /><polygon points="2,4 6,2 6,6" fill="currentColor" /></svg> Bi
             </span>
           </div>
         </div>
