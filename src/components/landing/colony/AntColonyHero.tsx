@@ -1143,10 +1143,8 @@ const AntColonyHero = () => {
         <div className="flex flex-col gap-1.5 px-3 py-2.5 rounded-lg bg-card/70 backdrop-blur-sm border border-border/50">
           {/* Node types */}
           <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">Nodes</p>
-          <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
+          <div className="flex items-center gap-3 text-[10px] text-muted-foreground flex-wrap">
             <span className="flex items-center gap-1.5">
-              <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13,3 13,9 7,11.5 1,9 1,3" fill="none" stroke={PAL.purple} strokeWidth="1.2" /></svg> Infra
-            </span>
               <span className="w-4 h-2.5 rounded-[3px] border" style={{ borderColor: PAL.teal, background: PAL.tealSoft }} /> MFE
             </span>
             <span className="flex items-center gap-1.5">
@@ -1157,6 +1155,9 @@ const AntColonyHero = () => {
             </span>
             <span className="flex items-center gap-1.5">
               <svg viewBox="0 0 12 12" className="w-3 h-3"><polygon points="6,1 11,6 6,11 1,6" fill="none" stroke={PAL.accent} strokeWidth="1.3" /></svg> Event
+            </span>
+            <span className="flex items-center gap-1.5">
+              <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13,3 13,9 7,11.5 1,9 1,3" fill="none" stroke={PAL.purple} strokeWidth="1.2" /></svg> Infra
             </span>
           </div>
           {/* Connection types */}
