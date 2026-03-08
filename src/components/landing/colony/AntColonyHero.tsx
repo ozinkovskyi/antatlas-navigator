@@ -124,7 +124,7 @@ function getKindStyle(PAL: Palette, kind: string) {
     case "event-bus":       return { fill: PAL.eventFill, border: PAL.accent, borderAlpha: 0.55, glow: PAL.accentSoft, accentColor: PAL.accent };
     case "infrastructure":  return { fill: PAL.infraFill, border: PAL.purple, borderAlpha: 0.55, glow: PAL.purpleSoft, accentColor: PAL.purple };
     case "external":        return { fill: PAL.extFill, border: PAL.amber, borderAlpha: 0.55, glow: PAL.amberSoft, accentColor: PAL.amber };
-    default:                return { fill: PAL.svcFill, border: PAL.rose, borderAlpha: 0.55, glow: PAL.roseSoft, accentColor: PAL.rose };
+    default:                return { fill: PAL.svcFill, border: PAL.borderLt, borderAlpha: 0.8, glow: PAL.accentSoft, accentColor: PAL.accent };
   }
 }
 
