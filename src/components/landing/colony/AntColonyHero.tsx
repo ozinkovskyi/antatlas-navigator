@@ -295,6 +295,7 @@ const AntColonyHero = () => {
   const [selectedKind, setSelectedKind] = useState<string | null>(null);
   const [showLegend, setShowLegend] = useState(false);
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
     const check = () => setIsDark(document.documentElement.classList.contains("dark"));
