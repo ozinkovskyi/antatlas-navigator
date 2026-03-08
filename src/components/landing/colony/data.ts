@@ -205,6 +205,51 @@ export const CONNECTIONS: ColonyConnection[] = [
   { id: "d22", from: "event-bus-2",    to: "events-store", kind: "data",  label: "Persist SQS events", layers: ["architecture", "events"], direction: "uni" },
   { id: "d23", from: "fraud-svc",      to: "orders-db",    kind: "data",  label: "Flag orders",        layers: ["architecture"], direction: "bi" },
   { id: "d24", from: "shipping-svc",   to: "orders-db",    kind: "data",  label: "Tracking data",      layers: ["architecture"], direction: "uni" },
+
+  // ── Infrastructure connections ──
+  // Edge / Ingress
+  { id: "i1",  from: "shell",          to: "waf",           kind: "api",   label: "HTTPS ingress",      layers: ["architecture", "api"], direction: "uni" },
+  { id: "i2",  from: "waf",            to: "load-balancer", kind: "api",   label: "Filtered traffic",   layers: ["architecture", "api"], direction: "uni" },
+  { id: "i3",  from: "load-balancer",  to: "api-gateway",   kind: "api",   label: "Route request",      layers: ["architecture", "api"], direction: "uni" },
+  { id: "i4",  from: "load-balancer",  to: "bff-web",       kind: "api",   label: "Web route",          layers: ["architecture", "api"], direction: "uni" },
+  { id: "i5",  from: "load-balancer",  to: "bff-mobile",    kind: "api",   label: "Mobile route",       layers: ["architecture", "api"], direction: "uni" },
+
+  // Service Mesh (mTLS, discovery)
+  { id: "i6",  from: "service-mesh",   to: "api-gateway",   kind: "api",   label: "mTLS sidecar",       layers: ["architecture", "api"], direction: "bi" },
+  { id: "i7",  from: "service-mesh",   to: "order-svc",     kind: "api",   label: "Circuit breaker",    layers: ["architecture", "api"], direction: "bi" },
+  { id: "i8",  from: "service-mesh",   to: "payment-svc",   kind: "api",   label: "mTLS sidecar",       layers: ["architecture", "api"], direction: "bi" },
+  { id: "i9",  from: "service-mesh",   to: "catalog-svc",   kind: "api",   label: "Traffic shaping",    layers: ["architecture", "api"], direction: "bi" },
+  { id: "i10", from: "service-mesh",   to: "inventory-svc", kind: "api",   label: "Retry policy",       layers: ["architecture", "api"], direction: "bi" },
+  { id: "i11", from: "service-registry",to: "service-mesh",  kind: "api",   label: "Service discovery",  layers: ["architecture", "api"], direction: "bi" },
+  { id: "i12", from: "service-registry",to: "api-gateway",   kind: "api",   label: "Route registry",     layers: ["architecture", "api"], direction: "bi" },
+
+  // Secret Manager
+  { id: "i13", from: "secret-manager", to: "auth-svc",      kind: "api",   label: "JWT signing keys",   layers: ["architecture"], direction: "uni" },
+  { id: "i14", from: "secret-manager", to: "payment-svc",   kind: "api",   label: "Payment keys",       layers: ["architecture"], direction: "uni" },
+  { id: "i15", from: "secret-manager", to: "api-gateway",   kind: "api",   label: "TLS certs",          layers: ["architecture"], direction: "uni" },
+
+  // Schema Registry + DLQ
+  { id: "i16", from: "schema-registry",to: "event-bus",     kind: "api",   label: "Schema validation",  layers: ["architecture", "events"], direction: "bi" },
+  { id: "i17", from: "schema-registry",to: "event-bus-2",   kind: "api",   label: "Schema validation",  layers: ["architecture", "events"], direction: "bi" },
+  { id: "i18", from: "event-bus",      to: "dlq",           kind: "event", label: "Failed events",      layers: ["architecture", "events"], direction: "uni" },
+  { id: "i19", from: "event-bus-2",    to: "dlq",           kind: "event", label: "Failed jobs",        layers: ["architecture", "events"], direction: "uni" },
+
+  // Observability — all services emit metrics/traces/logs
+  { id: "o1",  from: "api-gateway",    to: "monitoring",    kind: "data",  label: "Metrics export",     layers: ["architecture"], direction: "uni" },
+  { id: "o2",  from: "order-svc",      to: "tracing",       kind: "data",  label: "Trace spans",        layers: ["architecture"], direction: "uni" },
+  { id: "o3",  from: "payment-svc",    to: "tracing",       kind: "data",  label: "Trace spans",        layers: ["architecture"], direction: "uni" },
+  { id: "o4",  from: "service-mesh",   to: "monitoring",    kind: "data",  label: "Mesh metrics",       layers: ["architecture"], direction: "uni" },
+  { id: "o5",  from: "event-bus",      to: "monitoring",    kind: "data",  label: "Broker metrics",     layers: ["architecture"], direction: "uni" },
+  { id: "o6",  from: "auth-svc",       to: "log-aggregator",kind: "data",  label: "Auth logs",          layers: ["architecture"], direction: "uni" },
+  { id: "o7",  from: "fraud-svc",      to: "log-aggregator",kind: "data",  label: "Fraud alerts log",   layers: ["architecture"], direction: "uni" },
+  { id: "o8",  from: "monitoring",     to: "log-aggregator",kind: "data",  label: "Alert events",       layers: ["architecture"], direction: "uni" },
+  { id: "o9",  from: "tracing",        to: "log-aggregator",kind: "data",  label: "Trace logs",         layers: ["architecture"], direction: "uni" },
+
+  // Object Storage
+  { id: "o10", from: "catalog-svc",    to: "object-storage",kind: "data",  label: "Product images",     layers: ["architecture"], direction: "uni" },
+  { id: "o11", from: "review-svc",     to: "object-storage",kind: "data",  label: "Review media",       layers: ["architecture"], direction: "uni" },
+  { id: "o12", from: "analytics-svc",  to: "object-storage",kind: "data",  label: "Report exports",     layers: ["architecture"], direction: "uni" },
+  { id: "o13", from: "etl-svc",        to: "object-storage",kind: "data",  label: "Data lake files",    layers: ["architecture"], direction: "uni" },
 ];
 
 // ─── Feature Trails ──────────────────────────────────────────────────────────
