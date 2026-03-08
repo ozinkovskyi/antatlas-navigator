@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 import AntConstellation from "./AntConstellation";
 import ThemeToggle from "./ThemeToggle";
 import ScrollIndicator from "./ScrollIndicator";
