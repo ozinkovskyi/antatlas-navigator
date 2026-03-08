@@ -1374,27 +1374,27 @@ const AntColonyHero = () => {
             </button>
           </div>
           {/* Connection types */}
-          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Connections</p>
+          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Connections <span className="opacity-50 normal-case font-normal">(click for info)</span></p>
           <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
-            <span className="flex items-center gap-1.5">
+            <button onClick={() => setSelectedKind(selectedKind === "conn-api" ? null : "conn-api")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "conn-api" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <span className="w-4 h-0 border-t" style={{ borderColor: CONN_STYLES.api.color }} /> API
-            </span>
-            <span className="flex items-center gap-1.5">
+            </button>
+            <button onClick={() => setSelectedKind(selectedKind === "conn-event" ? null : "conn-event")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "conn-event" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <span className="w-4 h-0 border-t border-dashed" style={{ borderColor: CONN_STYLES.event.color }} /> Event
-            </span>
-            <span className="flex items-center gap-1.5">
+            </button>
+            <button onClick={() => setSelectedKind(selectedKind === "conn-data" ? null : "conn-data")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "conn-data" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <span className="w-4 h-0 border-t border-dotted" style={{ borderColor: CONN_STYLES.data.color }} /> Data
-            </span>
+            </button>
           </div>
           {/* Direction */}
-          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Direction</p>
+          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Direction <span className="opacity-50 normal-case font-normal">(click for info)</span></p>
           <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
-            <span className="flex items-center gap-1.5">
+            <button onClick={() => setSelectedKind(selectedKind === "dir-uni" ? null : "dir-uni")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "dir-uni" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <svg viewBox="0 0 20 8" className="w-5 h-2"><line x1="2" y1="4" x2="18" y2="4" stroke="currentColor" strokeWidth="1.2" /><polygon points="18,4 14,2 14,6" fill="currentColor" /></svg> Uni
-            </span>
-            <span className="flex items-center gap-1.5">
+            </button>
+            <button onClick={() => setSelectedKind(selectedKind === "dir-bi" ? null : "dir-bi")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "dir-bi" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <svg viewBox="0 0 20 8" className="w-5 h-2"><line x1="5" y1="4" x2="15" y2="4" stroke="currentColor" strokeWidth="1.2" /><polygon points="18,4 14,2 14,6" fill="currentColor" /><polygon points="2,4 6,2 6,6" fill="currentColor" /></svg> Bi
-            </span>
+            </button>
           </div>
         </div>
       </div>
@@ -1497,6 +1497,91 @@ const AntColonyHero = () => {
             patterns: ["Anti-Corruption Layer", "Circuit Breaker", "Adapter pattern", "Webhook with retry", "Idempotency keys"],
             examples: ["Stripe (payments)", "Twilio (SMS)", "SendGrid (email)", "CDN Edge", "Partner APIs"],
             whyThisShape: "The cloud shape is the C4 Model and UML standard for external systems — something outside your system boundary that you interact with but don't control. Cloud = 'out there, beyond your infrastructure.'",
+          },
+          "conn-api": {
+            title: "API Connection (Synchronous)",
+            shape: "Solid Line",
+            standard: "C4 Model / UML Sequence Diagram",
+            color: CONN_STYLES.api.color,
+            definition: "A synchronous request/response communication channel between services. The caller sends a request and blocks (or awaits) until the callee returns a response. This is the most common integration pattern, using REST, gRPC, or GraphQL protocols. It creates temporal coupling — both services must be available simultaneously.",
+            responsibilities: [
+              "Request routing and load balancing",
+              "Contract enforcement (OpenAPI, Protobuf schemas)",
+              "Authentication & authorization per request",
+              "Timeout management and retry policies",
+              "API versioning and backward compatibility",
+            ],
+            patterns: ["Request/Response", "API Gateway", "Backend for Frontend (BFF)", "Service Mesh (mTLS)", "Circuit Breaker", "Bulkhead Isolation", "Retry with exponential backoff"],
+            examples: ["REST API calls", "gRPC service-to-service", "GraphQL queries", "BFF aggregation"],
+            whyThisShape: "The solid line represents a direct, reliable connection — like a phone call where both parties are present. Solid = synchronous, guaranteed delivery attempt. This is the UML standard for synchronous messages.",
+          },
+          "conn-event": {
+            title: "Event Connection (Asynchronous)",
+            shape: "Dashed Line",
+            standard: "AsyncAPI / EDA (Event-Driven Architecture)",
+            color: CONN_STYLES.event.color,
+            definition: "An asynchronous, fire-and-forget communication channel where the producer publishes an event to a message broker (Kafka, SQS) without waiting for consumers. This decouples services temporally and spatially — the producer doesn't need to know who consumes the event or when.",
+            responsibilities: [
+              "Event publishing with guaranteed delivery",
+              "Consumer group management and offset tracking",
+              "Schema evolution and backward compatibility",
+              "Dead-letter routing for failed processing",
+              "Ordering guarantees within partitions",
+            ],
+            patterns: ["Pub/Sub", "Event Sourcing", "CQRS", "Saga (Choreography)", "Outbox Pattern", "Competing Consumers", "Event Replay", "Dead Letter Queue"],
+            examples: ["OrderPlaced → Notification", "PaymentProcessed → Fulfillment", "UserUpdated → Analytics", "StockUpdated → Price recalculation"],
+            whyThisShape: "The dashed line represents asynchronous, non-blocking communication — like sending a letter vs making a phone call. Dashes = gaps in time between send and receive. This is the UML convention for asynchronous messages.",
+          },
+          "conn-data": {
+            title: "Data Connection (Persistence)",
+            shape: "Dotted Line",
+            standard: "UML / ER Diagram / C4 Model",
+            color: CONN_STYLES.data.color,
+            definition: "A data access connection between a service and its data store. Each service owns its database (Database-per-Service pattern). Data connections represent reads, writes, and cache operations. They are the most latency-sensitive connections in the system.",
+            responsibilities: [
+              "CRUD operations with ACID or BASE guarantees",
+              "Connection pooling and query optimization",
+              "Read replica routing for scalability",
+              "Cache invalidation strategies",
+              "Migration management and schema evolution",
+            ],
+            patterns: ["Database-per-Service", "Cache-Aside", "Write-Through Cache", "CQRS Read Models", "Sharding", "Read Replicas", "Connection Pooling (pgBouncer)", "Change Data Capture (CDC)"],
+            examples: ["Order Service → Orders DB", "Auth → Session Store (Redis)", "Catalog → Search Index (Elasticsearch)", "Analytics → Data Warehouse (BigQuery)"],
+            whyThisShape: "The dotted line represents data flow to/from persistence — a lower-level, infrastructure concern distinct from business logic communication. Dots = granular data operations (individual reads/writes). This differentiates data access from API and event flows.",
+          },
+          "dir-uni": {
+            title: "Unidirectional (One-Way)",
+            shape: "Single Arrow →",
+            standard: "UML / C4 Model / Flow Diagrams",
+            color: PAL.text,
+            definition: "A one-way communication where data flows from source to destination without a direct response on the same channel. Common in fire-and-forget commands, event publishing, write-only data flows, and webhook delivery. The sender doesn't expect or wait for a response.",
+            responsibilities: [
+              "Fire-and-forget message delivery",
+              "Event publishing to message brokers",
+              "Write-only data persistence (append-only logs)",
+              "Webhook/notification delivery",
+              "ETL data loading (source → warehouse)",
+            ],
+            patterns: ["Command pattern (fire-and-forget)", "Event notification", "Webhook delivery", "Stream processing", "Write-ahead log", "Append-only storage"],
+            examples: ["OrderPlaced → Kafka (event publish)", "Shipping → Orders DB (tracking update)", "ETL → Data Warehouse (load)", "Notification → Email/SMS (send)"],
+            whyThisShape: "The single arrow (→) is the universal symbol for one-way flow in every diagramming standard (UML, BPMN, flowcharts). It indicates that the initiator does not receive a response on this connection — data only moves in one direction.",
+          },
+          "dir-bi": {
+            title: "Bidirectional (Request/Response)",
+            shape: "Double Arrow ↔",
+            standard: "UML / C4 Model / Sequence Diagrams",
+            color: PAL.text,
+            definition: "A two-way communication where both parties send and receive data. The most common pattern is request/response: the client sends a request and receives a response. Also used for WebSocket connections, gRPC bidirectional streaming, and read/write database access.",
+            responsibilities: [
+              "Request/response lifecycle management",
+              "Bidirectional data synchronization",
+              "Read and write operations on data stores",
+              "Real-time communication (WebSocket, SSE)",
+              "gRPC bidirectional streaming",
+            ],
+            patterns: ["Request/Response", "Bidirectional streaming (gRPC)", "WebSocket (full-duplex)", "Read/Write splitting", "Optimistic locking", "Two-phase commit"],
+            examples: ["API Gateway ↔ Auth Service (auth check)", "Cart Service ↔ Pricing Engine (price lookup)", "Service ↔ Database (read/write)", "Shell ↔ BFF (queries)"],
+            whyThisShape: "The double arrow (↔) with arrowheads on both ends indicates data flows in both directions. In UML sequence diagrams, this represents a synchronous call with a return message. It's the visual shorthand for 'I send, you respond.'",
           },
         };
         const info = ENTITY_EXPLANATIONS[selectedKind];
