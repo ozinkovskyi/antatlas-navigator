@@ -84,11 +84,11 @@ function getKindColors(PAL: Palette) {
   };
 }
 
-function getConnStyles(PAL: Palette) {
+function getConnStyles(PAL: Palette, isDark: boolean) {
   return {
-    api:   { color: PAL.borderLt, dash: [] as number[] },
-    event: { color: PAL.accentSoft.replace(/[\d.]+\)$/, "0.3)"), dash: [6, 4] },
-    data:  { color: PAL.blueSoft.replace(/[\d.]+\)$/, "0.25)"), dash: [3, 5] },
+    api:   { color: PAL.borderLt, dash: [] as number[], width: isDark ? 1 : 1.2 },
+    event: { color: isDark ? "hsla(16,85%,56%,0.3)" : "hsla(16,80%,46%,0.35)", dash: [6, 4], width: isDark ? 1 : 1.2 },
+    data:  { color: isDark ? "hsla(220,80%,62%,0.25)" : "hsla(220,65%,45%,0.30)", dash: [3, 5], width: isDark ? 1 : 1.2 },
   };
 }
 
