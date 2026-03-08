@@ -1352,8 +1352,66 @@ const AntColonyHero = () => {
 
       {/* Enhanced legend — clickable */}
       <div className="absolute bottom-3 right-3 z-20 hidden sm:block">
-        <div className="flex flex-col gap-1.5 px-3 py-2.5 rounded-lg bg-card/70 backdrop-blur-sm border border-border/50">
-          <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">Nodes <span className="opacity-50 normal-case font-normal">(click for info)</span></p>
+        {!showLegend ? (
+          <button
+            onClick={() => setShowLegend(true)}
+            className="h-8 px-3 rounded-lg bg-card/80 backdrop-blur-sm border border-border/50 flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-card transition-colors"
+          >
+            <Layers className="w-3.5 h-3.5" />
+            Legend
+          </button>
+        ) : (
+          <div className="flex flex-col gap-1.5 px-3 py-2.5 rounded-lg bg-card/70 backdrop-blur-sm border border-border/50 animate-in slide-in-from-bottom-2 fade-in-0 duration-150">
+            <div className="flex items-center justify-between mb-0.5">
+              <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider">Nodes</p>
+              <button onClick={() => setShowLegend(false)} className="w-4 h-4 rounded flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
+                <X className="w-3 h-3" />
+              </button>
+            </div>
+            <div className="flex items-center gap-3 text-[10px] text-muted-foreground flex-wrap">
+              <button onClick={() => setSelectedKind(selectedKind === "microfrontend" ? null : "microfrontend")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "microfrontend" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
+                <svg viewBox="0 0 16 12" className="w-4 h-3"><rect x="1" y="1" width="14" height="10" rx="2" fill="none" stroke={PAL.teal} strokeWidth="1.2" /><line x1="1" y1="4" x2="15" y2="4" stroke={PAL.teal} strokeWidth="0.8" opacity="0.5" /><circle cx="3.5" cy="2.5" r="0.8" fill="hsl(0,70%,55%)" /><circle cx="5.5" cy="2.5" r="0.8" fill="hsl(45,80%,55%)" /><circle cx="7.5" cy="2.5" r="0.8" fill="hsl(130,55%,45%)" /></svg> MFE
+              </button>
+              <button onClick={() => setSelectedKind(selectedKind === "service" ? null : "service")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "service" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
+                <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13.5,3.5 13.5,8.5 7,11.5 0.5,8.5 0.5,3.5" fill="none" stroke={PAL.borderLt} strokeWidth="1.2" /></svg> Service
+              </button>
+              <button onClick={() => setSelectedKind(selectedKind === "database" ? null : "database")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "database" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
+                <svg viewBox="0 0 12 16" className="w-3 h-4"><ellipse cx="6" cy="5" rx="5" ry="3.5" fill="none" stroke={PAL.blue} strokeWidth="1.2" /><path d="M1 5v6c0 2 2.2 3.5 5 3.5s5-1.5 5-3.5V5" fill="none" stroke={PAL.blue} strokeWidth="1.2" /></svg> DB
+              </button>
+              <button onClick={() => setSelectedKind(selectedKind === "event-bus" ? null : "event-bus")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "event-bus" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
+                <svg viewBox="0 0 16 10" className="w-4 h-2.5"><polygon points="2,1 12,1 15,5 12,9 2,9 5,5" fill="none" stroke={PAL.accent} strokeWidth="1.2" /></svg> Event Bus
+              </button>
+              <button onClick={() => setSelectedKind(selectedKind === "infrastructure" ? null : "infrastructure")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "infrastructure" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
+                <svg viewBox="0 0 14 14" className="w-3.5 h-3.5"><polygon points="7,0.5 13,2 13.5,7.5 10,13 4,13 0.5,7.5 1,2" fill="none" stroke={PAL.purple} strokeWidth="1.2" /></svg> Infra
+              </button>
+              <button onClick={() => setSelectedKind(selectedKind === "external" ? null : "external")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "external" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
+                <svg viewBox="0 0 16 12" className="w-4 h-3"><ellipse cx="8" cy="8" rx="6.5" ry="3.5" fill="none" stroke={PAL.amber} strokeWidth="1" /><circle cx="8" cy="4" r="3.5" fill="none" stroke={PAL.amber} strokeWidth="1" /><circle cx="4" cy="6.5" r="2.5" fill="none" stroke={PAL.amber} strokeWidth="0.8" /><circle cx="12" cy="6.5" r="2.5" fill="none" stroke={PAL.amber} strokeWidth="0.8" /></svg> External
+              </button>
+            </div>
+            <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Connections</p>
+            <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
+              <button onClick={() => setSelectedKind(selectedKind === "conn-api" ? null : "conn-api")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "conn-api" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
+                <span className="w-4 h-0 border-t" style={{ borderColor: CONN_STYLES.api.color }} /> API
+              </button>
+              <button onClick={() => setSelectedKind(selectedKind === "conn-event" ? null : "conn-event")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "conn-event" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
+                <span className="w-4 h-0 border-t border-dashed" style={{ borderColor: CONN_STYLES.event.color }} /> Event
+              </button>
+              <button onClick={() => setSelectedKind(selectedKind === "conn-data" ? null : "conn-data")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "conn-data" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
+                <span className="w-4 h-0 border-t border-dotted" style={{ borderColor: CONN_STYLES.data.color }} /> Data
+              </button>
+            </div>
+            <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mt-1 mb-0.5">Direction</p>
+            <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
+              <button onClick={() => setSelectedKind(selectedKind === "dir-uni" ? null : "dir-uni")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "dir-uni" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
+                <svg viewBox="0 0 20 8" className="w-5 h-2"><line x1="2" y1="4" x2="18" y2="4" stroke="currentColor" strokeWidth="1.2" /><polygon points="18,4 14,2 14,6" fill="currentColor" /></svg> Uni
+              </button>
+              <button onClick={() => setSelectedKind(selectedKind === "dir-bi" ? null : "dir-bi")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "dir-bi" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
+                <svg viewBox="0 0 20 8" className="w-5 h-2"><line x1="5" y1="4" x2="15" y2="4" stroke="currentColor" strokeWidth="1.2" /><polygon points="18,4 14,2 14,6" fill="currentColor" /><polygon points="2,4 6,2 6,6" fill="currentColor" /></svg> Bi
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
           <div className="flex items-center gap-3 text-[10px] text-muted-foreground flex-wrap">
             <button onClick={() => setSelectedKind(selectedKind === "microfrontend" ? null : "microfrontend")} className={`flex items-center gap-1.5 cursor-pointer transition-colors rounded px-1 py-0.5 -mx-1 ${selectedKind === "microfrontend" ? "bg-secondary text-foreground" : "hover:text-foreground"}`}>
               <svg viewBox="0 0 16 12" className="w-4 h-3"><rect x="1" y="1" width="14" height="10" rx="2" fill="none" stroke={PAL.teal} strokeWidth="1.2" /><line x1="1" y1="4" x2="15" y2="4" stroke={PAL.teal} strokeWidth="0.8" opacity="0.5" /><circle cx="3.5" cy="2.5" r="0.8" fill="hsl(0,70%,55%)" /><circle cx="5.5" cy="2.5" r="0.8" fill="hsl(45,80%,55%)" /><circle cx="7.5" cy="2.5" r="0.8" fill="hsl(130,55%,45%)" /></svg> MFE
