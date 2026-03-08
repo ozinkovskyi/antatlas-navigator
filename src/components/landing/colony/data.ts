@@ -322,7 +322,7 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "order-fulfillment",
     name: "Order Fulfillment",
-    path: ["order-svc", "orders-db", "shipping-svc", "ext-shipping", "inventory-svc", "event-bus", "notif-svc", "sms-svc", "ext-twilio"],
+    path: ["order-svc", "shipping-svc", "inventory-svc", "event-bus", "notif-svc", "sms-svc", "ext-twilio"],
     color: "hsl(45,90%,55%)",
   },
   {
