@@ -13,7 +13,7 @@ const MOBILE_BREAKPOINT = 640;
 
 // ─── Palette (HSL matching design tokens) ────────────────────────────────────
 
-const PAL = {
+const PAL_DARK = {
   bg:          "hsl(222,30%,6%)",
   surface:     "hsl(222,25%,10%)",
   surfaceLt:   "hsl(222,22%,13%)",
@@ -35,20 +35,62 @@ const PAL = {
   tunnelHover: "hsla(16,85%,56%,0.20)",
   nodeBody:    "hsl(222,25%,12%)",
   nodeBodyHov: "hsl(222,22%,16%)",
+  bandAlt:     "hsla(220,20%,10%,0.3)",
+  bandSep:     "hsla(220,18%,22%,0.3)",
+  bgGrad0:     "hsl(222,28%,8%)",
+  bgGrad1:     "hsl(222,30%,6%)",
+  bgGrad2:     "hsl(222,32%,4%)",
+  vignetteColor: "hsl(222,30%,6%)",
 };
 
-const KIND_COLORS: Record<string, { fill: string; border: string; glow: string }> = {
-  service:        { fill: PAL.nodeBody, border: PAL.borderLt,  glow: PAL.accentSoft },
-  microfrontend:  { fill: PAL.nodeBody, border: "hsla(175,65%,48%,0.35)", glow: PAL.tealSoft },
-  database:       { fill: PAL.nodeBody, border: "hsla(220,80%,62%,0.35)", glow: PAL.blueSoft },
-  "event-bus":    { fill: PAL.nodeBody, border: "hsla(16,85%,56%,0.35)",  glow: PAL.accentSoft },
+const PAL_LIGHT = {
+  bg:          "hsl(220,20%,97%)",
+  surface:     "hsl(0,0%,100%)",
+  surfaceLt:   "hsl(220,16%,96%)",
+  border:      "hsl(220,16%,86%)",
+  borderLt:    "hsl(220,14%,78%)",
+  text:        "hsl(222,25%,12%)",
+  textDim:     "hsl(220,12%,40%)",
+  textMuted:   "hsl(220,10%,56%)",
+  accent:      "hsl(16,85%,50%)",
+  accentGlow:  "hsla(16,85%,50%,0.25)",
+  accentSoft:  "hsla(16,85%,50%,0.08)",
+  teal:        "hsl(175,65%,38%)",
+  tealGlow:    "hsla(175,65%,38%,0.20)",
+  tealSoft:    "hsla(175,65%,38%,0.06)",
+  blue:        "hsl(220,70%,50%)",
+  blueGlow:    "hsla(220,70%,50%,0.20)",
+  blueSoft:    "hsla(220,70%,50%,0.06)",
+  tunnelBase:  "hsla(220,16%,82%,0.50)",
+  tunnelHover: "hsla(16,85%,50%,0.15)",
+  nodeBody:    "hsl(0,0%,100%)",
+  nodeBodyHov: "hsl(220,20%,97%)",
+  bandAlt:     "hsla(220,16%,92%,0.5)",
+  bandSep:     "hsla(220,14%,80%,0.4)",
+  bgGrad0:     "hsl(220,18%,96%)",
+  bgGrad1:     "hsl(220,20%,97%)",
+  bgGrad2:     "hsl(220,22%,98%)",
+  vignetteColor: "hsl(220,20%,97%)",
 };
 
-const CONN_STYLES: Record<string, { color: string; dash: number[] }> = {
-  api:   { color: PAL.borderLt, dash: [] },
-  event: { color: "hsla(16,85%,56%,0.3)", dash: [6, 4] },
-  data:  { color: "hsla(220,80%,62%,0.25)", dash: [3, 5] },
-};
+type Palette = typeof PAL_DARK;
+
+function getKindColors(PAL: Palette) {
+  return {
+    service:        { fill: PAL.nodeBody, border: PAL.borderLt,  glow: PAL.accentSoft },
+    microfrontend:  { fill: PAL.nodeBody, border: PAL.tealGlow.replace("0.30","0.35").replace("0.20","0.35"), glow: PAL.tealSoft },
+    database:       { fill: PAL.nodeBody, border: PAL.blueGlow.replace("0.30","0.35").replace("0.20","0.35"), glow: PAL.blueSoft },
+    "event-bus":    { fill: PAL.nodeBody, border: PAL.accentGlow.replace("0.35","0.35").replace("0.25","0.35"), glow: PAL.accentSoft },
+  };
+}
+
+function getConnStyles(PAL: Palette) {
+  return {
+    api:   { color: PAL.borderLt, dash: [] as number[] },
+    event: { color: PAL.accentSoft.replace(/[\d.]+\)$/, "0.3)"), dash: [6, 4] },
+    data:  { color: PAL.blueSoft.replace(/[\d.]+\)$/, "0.25)"), dash: [3, 5] },
+  };
+}
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
