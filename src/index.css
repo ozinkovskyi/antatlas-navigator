@@ -7,33 +7,33 @@
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 220 25% 10%;
+    --background: 220 20% 97%;
+    --foreground: 222 25% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 25% 10%;
+    --card-foreground: 222 25% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 25% 10%;
+    --popover-foreground: 222 25% 12%;
 
-    --primary: 220 65% 18%;
+    --primary: 222 55% 22%;
     --primary-foreground: 210 40% 98%;
 
-    --secondary: 210 20% 95%;
-    --secondary-foreground: 220 25% 10%;
+    --secondary: 215 18% 93%;
+    --secondary-foreground: 222 25% 12%;
 
-    --muted: 210 15% 93%;
-    --muted-foreground: 220 10% 46%;
+    --muted: 215 14% 91%;
+    --muted-foreground: 220 12% 40%;
 
-    --accent: 16 85% 56%;
+    --accent: 16 85% 50%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 15% 90%;
-    --input: 220 15% 90%;
-    --ring: 220 65% 18%;
+    --border: 220 16% 86%;
+    --input: 220 16% 86%;
+    --ring: 222 55% 22%;
 
     --radius: 0.625rem;
 
@@ -47,17 +47,21 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
 
     /* Custom tokens */
-    --hero-gradient: linear-gradient(135deg, hsl(220 65% 18%), hsl(220 50% 28%));
+    --hero-gradient: linear-gradient(135deg, hsl(222 55% 22%), hsl(222 45% 32%));
     --surface-elevated: 0 0% 100%;
-    --surface-subtle: 210 20% 96%;
-    --text-secondary: 220 10% 42%;
-    --text-tertiary: 220 8% 56%;
-    --accent-glow: 16 85% 56%;
-    --teal: 175 65% 45%;
+    --surface-subtle: 218 22% 93%;
+    --text-secondary: 220 12% 36%;
+    --text-tertiary: 220 10% 50%;
+    --accent-glow: 16 85% 50%;
+    --teal: 175 65% 38%;
     --teal-foreground: 0 0% 100%;
-    --neon-accent: 16 85% 56%;
-    --neon-teal: 175 65% 45%;
-    --neon-blue: 220 80% 60%;
+    --neon-accent: 16 85% 50%;
+    --neon-teal: 175 65% 38%;
+    --neon-blue: 220 70% 50%;
+
+    /* Light-mode specific shadows */
+    --card-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+    --card-shadow-hover: 0 4px 16px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.05);
   }
 
   .dark {
