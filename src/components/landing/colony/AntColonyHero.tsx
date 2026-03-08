@@ -304,12 +304,20 @@ const AntColonyHero = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Re-trigger resize when fullscreen changes
+  // Re-trigger resize + lock body scroll when fullscreen changes
   useEffect(() => {
+    if (isFullscreen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
     const timer = setTimeout(() => {
       window.dispatchEvent(new Event("resize"));
     }, 50);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = "";
+    };
   }, [isFullscreen]);
 
   // Escape key to exit fullscreen
@@ -1274,7 +1282,7 @@ const AntColonyHero = () => {
   ];
 
   return (
-    <div ref={containerRef} className={`relative w-full overflow-hidden border border-border neon-glow-accent transition-all duration-300 ${isFullscreen ? "fixed inset-0 z-50 rounded-none" : "rounded-xl"}`} style={isFullscreen ? { height: "100vh" } : { height: "min(600px, 60vw)" }}>
+    <div ref={containerRef} className={`relative overflow-hidden border border-border neon-glow-accent transition-all duration-300 ${isFullscreen ? "!fixed !inset-0 !z-[9999] !rounded-none !border-0 !w-screen !h-screen bg-background" : "w-full rounded-xl"}`} style={isFullscreen ? {} : { height: "min(600px, 60vw)" }}>
       <canvas ref={canvasRef} className="block w-full h-full" style={{ touchAction: "none" }} />
 
       {/* Tooltip */}
