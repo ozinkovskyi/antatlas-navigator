@@ -58,10 +58,18 @@ export const NODES: ColonyNode[] = [
   { id: "feature-flag-svc",label: "Feature Flags",        kind: "service", x: 0.92, y: 0.52, layers: ["architecture", "api"],              owner: "Platform", description: "Feature toggle service for gradual rollouts and A/B experiments" },
   { id: "audit-svc",       label: "Audit Svc",            kind: "service", x: 0.70, y: 0.52, layers: ["architecture", "events"],           owner: "Compliance", description: "Immutable audit trail for compliance, SOC 2, and GDPR requirements" },
   { id: "fraud-svc",       label: "Fraud Detect",         kind: "service", x: 0.04, y: 0.56, layers: ["architecture", "events", "api"],    owner: "Risk", description: "Real-time fraud scoring using ML models and rule-based heuristics" },
+  { id: "rate-limiter",    label: "Rate Limiter",         kind: "service", x: 0.50, y: 0.26, layers: ["architecture", "api"],              owner: "Platform", description: "Token-bucket rate limiting per client/IP — 1000 req/min default, 100 req/min for auth" },
+  { id: "cqrs-read",       label: "CQRS Read Model",      kind: "service", x: 0.38, y: 0.42, layers: ["architecture", "api", "events"],   owner: "Commerce", description: "Materialized read projections for order history, denormalized for fast query access" },
 
   // ══════════════════════════════════════════════════════════════════════════
-  // CROSS-CUTTING INFRASTRUCTURE (positioned alongside relevant layers)
+  // EXTERNAL INTEGRATIONS (positioned at edges, y varies)
   // ══════════════════════════════════════════════════════════════════════════
+  { id: "ext-stripe",      label: "Stripe",               kind: "external", x: 0.04, y: 0.64, layers: ["architecture", "api"],              owner: "External",  description: "Stripe payment gateway — card processing, 3D Secure, and payout management" },
+  { id: "ext-sendgrid",    label: "SendGrid",             kind: "external", x: 0.96, y: 0.54, layers: ["architecture", "events"],           owner: "External",  description: "SendGrid / AWS SES — transactional email delivery with 99.9% deliverability SLA" },
+  { id: "ext-twilio",      label: "Twilio",               kind: "external", x: 0.96, y: 0.38, layers: ["architecture", "events"],           owner: "External",  description: "Twilio Programmable SMS — delivery, number management, and compliance" },
+  { id: "ext-shipping",    label: "Carrier APIs",         kind: "external", x: 0.22, y: 0.56, layers: ["architecture", "api"],              owner: "External",  description: "FedEx, UPS, DHL — rate calculation, label generation, and tracking webhooks" },
+  { id: "ext-cdn",         label: "CDN Edge",             kind: "external", x: 0.88, y: 0.14, layers: ["architecture"],                     owner: "External",  description: "CloudFront/Fastly — 200+ global edge locations, sub-50ms TTFB" },
+
   // Edge / Ingress (y ~0.17)
   { id: "waf",             label: "WAF",                  kind: "infrastructure", x: 0.36, y: 0.17, layers: ["architecture", "api"],              owner: "Security",  description: "Web Application Firewall — OWASP Top 10 protection, bot mitigation, and geo-blocking" },
   { id: "load-balancer",   label: "Load Balancer",        kind: "infrastructure", x: 0.64, y: 0.17, layers: ["architecture", "api"],              owner: "Platform",  description: "L7 load balancer with SSL termination, health checks, and weighted routing" },
