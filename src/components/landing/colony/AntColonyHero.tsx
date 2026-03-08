@@ -56,7 +56,7 @@ const PAL_DARK = {
   mfeFill:     "hsl(195,22%,13%)",
   dbFill:      "hsl(222,28%,12%)",
   eventFill:   "hsl(222,22%,14%)",
-  svcFill:     "hsl(175,18%,12%)",
+  svcFill:     "hsl(85,15%,12%)",
   infraFill:   "hsl(258,22%,14%)",
   extFill:     "hsl(45,20%,14%)",
   bandAlt:     "hsla(220,20%,10%,0.3)",
