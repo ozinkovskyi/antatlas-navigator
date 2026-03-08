@@ -346,7 +346,7 @@ const AntColonyCanvas = () => {
       // Node body
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-      ctx.fillStyle = isHov ? "hsl(222,25%,14%)" : COLORS.node;
+      ctx.fillStyle = isHov ? COLORS.nodeHov : COLORS.node;
       ctx.fill();
       ctx.strokeStyle = isHov ? layerColor.glow : layerColor.border;
       ctx.lineWidth = isHov ? 2 : 1;
