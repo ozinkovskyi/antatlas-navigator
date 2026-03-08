@@ -1258,7 +1258,7 @@ const AntColonyHero = () => {
   ];
 
   return (
-    <div ref={containerRef} className="relative w-full rounded-xl overflow-hidden border border-border neon-glow-accent" style={{ height: "min(600px, 60vw)" }}>
+    <div ref={containerRef} className={`relative w-full overflow-hidden border border-border neon-glow-accent transition-all duration-300 ${isFullscreen ? "fixed inset-0 z-50 rounded-none" : "rounded-xl"}`} style={isFullscreen ? { height: "100vh" } : { height: "min(600px, 60vw)" }}>
       <canvas ref={canvasRef} className="block w-full h-full" style={{ touchAction: "none" }} />
 
       {/* Tooltip */}
