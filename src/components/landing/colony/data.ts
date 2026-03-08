@@ -5,6 +5,14 @@ import type { ColonyNode, ColonyConnection, FeatureTrail } from "./types";
 
 export const NODES: ColonyNode[] = [
   // ══════════════════════════════════════════════════════════════════════════
+  // EXTERNAL ACTORS (y -0.04 – -0.01) — outside system boundary
+  // ══════════════════════════════════════════════════════════════════════════
+  { id: "ext-web-users",    label: "Web Users",            kind: "external", x: 0.30, y: -0.03, layers: ["architecture", "api"],              owner: "External",  size: 1.2, description: "End users accessing the platform via desktop/laptop browsers" },
+  { id: "ext-mobile-users", label: "Mobile Users",         kind: "external", x: 0.70, y: -0.03, layers: ["architecture", "api"],              owner: "External",  size: 1.2, description: "Native iOS/Android app users and mobile web visitors" },
+  { id: "ext-partners",     label: "Partner APIs",         kind: "external", x: 0.10, y: -0.02, layers: ["architecture", "api"],              owner: "External",  description: "B2B partner integrations consuming public APIs" },
+  { id: "ext-webhooks",     label: "Webhooks",             kind: "external", x: 0.90, y: -0.02, layers: ["architecture", "api", "events"],    owner: "External",  description: "Outbound webhook delivery to merchant/partner endpoints" },
+
+  // ══════════════════════════════════════════════════════════════════════════
   // PRESENTATION LAYER — Micro-frontends (y 0.03 – 0.15)
   // ══════════════════════════════════════════════════════════════════════════
   { id: "shell",           label: "App Shell",            kind: "microfrontend", x: 0.50, y: 0.03, layers: ["architecture", "api", "ownership"], owner: "Platform",        size: 1.4, description: "Root container orchestrating micro-frontend composition via Module Federation" },
@@ -50,10 +58,18 @@ export const NODES: ColonyNode[] = [
   { id: "feature-flag-svc",label: "Feature Flags",        kind: "service", x: 0.92, y: 0.52, layers: ["architecture", "api"],              owner: "Platform", description: "Feature toggle service for gradual rollouts and A/B experiments" },
   { id: "audit-svc",       label: "Audit Svc",            kind: "service", x: 0.70, y: 0.52, layers: ["architecture", "events"],           owner: "Compliance", description: "Immutable audit trail for compliance, SOC 2, and GDPR requirements" },
   { id: "fraud-svc",       label: "Fraud Detect",         kind: "service", x: 0.04, y: 0.56, layers: ["architecture", "events", "api"],    owner: "Risk", description: "Real-time fraud scoring using ML models and rule-based heuristics" },
+  { id: "rate-limiter",    label: "Rate Limiter",         kind: "service", x: 0.50, y: 0.26, layers: ["architecture", "api"],              owner: "Platform", description: "Token-bucket rate limiting per client/IP — 1000 req/min default, 100 req/min for auth" },
+  { id: "cqrs-read",       label: "CQRS Read Model",      kind: "service", x: 0.38, y: 0.42, layers: ["architecture", "api", "events"],   owner: "Commerce", description: "Materialized read projections for order history, denormalized for fast query access" },
 
   // ══════════════════════════════════════════════════════════════════════════
-  // CROSS-CUTTING INFRASTRUCTURE (positioned alongside relevant layers)
+  // EXTERNAL INTEGRATIONS (positioned at edges, y varies)
   // ══════════════════════════════════════════════════════════════════════════
+  { id: "ext-stripe",      label: "Stripe",               kind: "external", x: 0.04, y: 0.64, layers: ["architecture", "api"],              owner: "External",  description: "Stripe payment gateway — card processing, 3D Secure, and payout management" },
+  { id: "ext-sendgrid",    label: "SendGrid",             kind: "external", x: 0.96, y: 0.54, layers: ["architecture", "events"],           owner: "External",  description: "SendGrid / AWS SES — transactional email delivery with 99.9% deliverability SLA" },
+  { id: "ext-twilio",      label: "Twilio",               kind: "external", x: 0.96, y: 0.38, layers: ["architecture", "events"],           owner: "External",  description: "Twilio Programmable SMS — delivery, number management, and compliance" },
+  { id: "ext-shipping",    label: "Carrier APIs",         kind: "external", x: 0.22, y: 0.56, layers: ["architecture", "api"],              owner: "External",  description: "FedEx, UPS, DHL — rate calculation, label generation, and tracking webhooks" },
+  { id: "ext-cdn",         label: "CDN Edge",             kind: "external", x: 0.88, y: 0.14, layers: ["architecture"],                     owner: "External",  description: "CloudFront/Fastly — 200+ global edge locations, sub-50ms TTFB" },
+
   // Edge / Ingress (y ~0.17)
   { id: "waf",             label: "WAF",                  kind: "infrastructure", x: 0.36, y: 0.17, layers: ["architecture", "api"],              owner: "Security",  description: "Web Application Firewall — OWASP Top 10 protection, bot mitigation, and geo-blocking" },
   { id: "load-balancer",   label: "Load Balancer",        kind: "infrastructure", x: 0.64, y: 0.17, layers: ["architecture", "api"],              owner: "Platform",  description: "L7 load balancer with SSL termination, health checks, and weighted routing" },
@@ -250,6 +266,29 @@ export const CONNECTIONS: ColonyConnection[] = [
   { id: "o11", from: "review-svc",     to: "object-storage",kind: "data",  label: "Review media",       layers: ["architecture"], direction: "uni" },
   { id: "o12", from: "analytics-svc",  to: "object-storage",kind: "data",  label: "Report exports",     layers: ["architecture"], direction: "uni" },
   { id: "o13", from: "etl-svc",        to: "object-storage",kind: "data",  label: "Data lake files",    layers: ["architecture"], direction: "uni" },
+
+  // ── External actor connections ──
+  { id: "x1",  from: "ext-web-users",  to: "shell",         kind: "api",   label: "HTTPS",              layers: ["architecture", "api"], direction: "bi" },
+  { id: "x2",  from: "ext-mobile-users",to: "shell",        kind: "api",   label: "HTTPS / gRPC-Web",   layers: ["architecture", "api"], direction: "bi" },
+  { id: "x3",  from: "ext-partners",   to: "api-gateway",   kind: "api",   label: "Public REST API",    layers: ["architecture", "api"], direction: "bi" },
+  { id: "x4",  from: "notif-svc",      to: "ext-webhooks",  kind: "event", label: "Webhook delivery",   layers: ["architecture", "api", "events"], direction: "uni" },
+  { id: "x5",  from: "ext-cdn",        to: "shell",         kind: "api",   label: "Static assets",      layers: ["architecture"], direction: "uni" },
+  { id: "x6",  from: "cache-cdn",      to: "ext-cdn",       kind: "data",  label: "Origin pull",        layers: ["architecture"], direction: "bi" },
+
+  // ── External integration connections ──
+  { id: "x7",  from: "payment-svc",    to: "ext-stripe",    kind: "api",   label: "Charge / Refund",    layers: ["architecture", "api"], direction: "bi" },
+  { id: "x8",  from: "email-svc",      to: "ext-sendgrid",  kind: "api",   label: "SMTP / API",         layers: ["architecture", "events"], direction: "uni" },
+  { id: "x9",  from: "sms-svc",        to: "ext-twilio",    kind: "api",   label: "SMS API",            layers: ["architecture", "events"], direction: "uni" },
+  { id: "x10", from: "shipping-svc",   to: "ext-shipping",  kind: "api",   label: "Rate / Label API",   layers: ["architecture", "api"], direction: "bi" },
+
+  // ── Rate limiter connections ──
+  { id: "x11", from: "api-gateway",    to: "rate-limiter",  kind: "api",   label: "Rate check",         layers: ["architecture", "api"], direction: "bi" },
+  { id: "x12", from: "rate-limiter",   to: "cache-redis",   kind: "data",  label: "Token buckets",      layers: ["architecture"], direction: "bi" },
+
+  // ── CQRS connections ──
+  { id: "x13", from: "event-bus",      to: "cqrs-read",     kind: "event", label: "Order projections",  layers: ["architecture", "events"], direction: "uni" },
+  { id: "x14", from: "cqrs-read",      to: "orders-db",     kind: "data",  label: "Read replica",       layers: ["architecture"], direction: "bi" },
+  { id: "x15", from: "api-gateway",    to: "cqrs-read",     kind: "api",   label: "Order queries",      layers: ["architecture", "api"], direction: "bi" },
 ];
 
 // ─── Feature Trails ──────────────────────────────────────────────────────────
@@ -258,13 +297,13 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "checkout-flow",
     name: "Checkout Flow",
-    path: ["checkout-mfe", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "cart-svc", "pricing-svc", "order-svc", "payment-svc", "fraud-svc", "event-bus", "notif-svc", "email-svc", "orders-db"],
+    path: ["ext-web-users", "checkout-mfe", "shell", "waf", "load-balancer", "api-gateway", "rate-limiter", "auth-svc", "cart-svc", "pricing-svc", "order-svc", "payment-svc", "ext-stripe", "fraud-svc", "event-bus", "notif-svc", "email-svc", "ext-sendgrid", "orders-db"],
     color: "hsl(16,85%,56%)",
   },
   {
     id: "search-discovery",
     name: "Search & Discovery",
-    path: ["search-mfe", "shell", "waf", "load-balancer", "api-gateway", "search-svc", "search-index", "catalog-svc", "products-db", "recommend-svc", "cache-redis"],
+    path: ["ext-web-users", "search-mfe", "shell", "waf", "load-balancer", "api-gateway", "search-svc", "search-index", "catalog-svc", "products-db", "recommend-svc", "cache-redis"],
     color: "hsl(175,65%,48%)",
   },
   {
@@ -276,13 +315,13 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "user-onboarding",
     name: "User Onboarding",
-    path: ["onboarding-mfe", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "user-svc", "event-bus-2", "email-svc", "loyalty-svc", "users-db"],
+    path: ["ext-mobile-users", "onboarding-mfe", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "user-svc", "event-bus-2", "email-svc", "ext-sendgrid", "loyalty-svc", "users-db"],
     color: "hsl(280,70%,60%)",
   },
   {
     id: "order-fulfillment",
     name: "Order Fulfillment",
-    path: ["order-svc", "shipping-svc", "inventory-svc", "event-bus", "notif-svc", "sms-svc", "products-db", "orders-db"],
+    path: ["order-svc", "shipping-svc", "ext-shipping", "inventory-svc", "event-bus", "notif-svc", "sms-svc", "ext-twilio", "products-db", "orders-db"],
     color: "hsl(45,90%,55%)",
   },
   {
@@ -294,7 +333,13 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "security-flow",
     name: "Security Chain",
-    path: ["shell", "waf", "load-balancer", "api-gateway", "secret-manager", "auth-svc", "service-mesh"],
+    path: ["ext-web-users", "shell", "ext-cdn", "waf", "load-balancer", "api-gateway", "secret-manager", "auth-svc", "service-mesh"],
     color: "hsl(0,70%,55%)",
+  },
+  {
+    id: "cqrs-flow",
+    name: "CQRS Read Path",
+    path: ["order-svc", "event-bus", "cqrs-read", "orders-db", "api-gateway", "ext-partners"],
+    color: "hsl(160,70%,50%)",
   },
 ];

@@ -39,6 +39,9 @@ const PAL_DARK = {
   purple:      "hsl(260,65%,60%)",
   purpleGlow:  "hsla(260,65%,60%,0.30)",
   purpleSoft:  "hsla(260,65%,60%,0.10)",
+  amber:       "hsl(38,90%,55%)",
+  amberGlow:   "hsla(38,90%,55%,0.30)",
+  amberSoft:   "hsla(38,90%,55%,0.10)",
   tunnelBase:  "hsla(220,20%,20%,0.40)",
   tunnelHover: "hsla(16,85%,56%,0.20)",
   nodeBody:    "hsl(222,25%,12%)",
@@ -49,6 +52,7 @@ const PAL_DARK = {
   eventFill:   "hsl(222,22%,14%)",
   svcFill:     "hsl(222,25%,12%)",
   infraFill:   "hsl(258,22%,14%)",
+  extFill:     "hsl(45,20%,14%)",
   bandAlt:     "hsla(220,20%,10%,0.3)",
   bandSep:     "hsla(220,18%,22%,0.3)",
   bgGrad0:     "hsl(222,28%,8%)",
@@ -78,6 +82,9 @@ const PAL_LIGHT = {
   purple:      "hsl(260,55%,50%)",
   purpleGlow:  "hsla(260,55%,50%,0.25)",
   purpleSoft:  "hsla(260,55%,50%,0.08)",
+  amber:       "hsl(38,80%,42%)",
+  amberGlow:   "hsla(38,80%,42%,0.25)",
+  amberSoft:   "hsla(38,80%,42%,0.08)",
   tunnelBase:  "hsla(220,14%,78%,0.60)",
   tunnelHover: "hsla(16,80%,46%,0.18)",
   nodeBody:    "hsl(0,0%,100%)",
@@ -87,6 +94,7 @@ const PAL_LIGHT = {
   eventFill:   "hsl(16,20%,97%)",
   svcFill:     "hsl(0,0%,100%)",
   infraFill:   "hsl(258,18%,97%)",
+  extFill:     "hsl(45,25%,97%)",
   bandAlt:     "hsla(225,14%,90%,0.6)",
   bandSep:     "hsla(220,12%,76%,0.5)",
   bgGrad0:     "hsl(225,14%,94%)",
@@ -103,6 +111,7 @@ function getKindStyle(PAL: Palette, kind: string) {
     case "database":        return { fill: PAL.dbFill,  border: PAL.blue, borderAlpha: 0.55, glow: PAL.blueSoft, accentColor: PAL.blue };
     case "event-bus":       return { fill: PAL.eventFill, border: PAL.accent, borderAlpha: 0.55, glow: PAL.accentSoft, accentColor: PAL.accent };
     case "infrastructure":  return { fill: PAL.infraFill, border: PAL.purple, borderAlpha: 0.55, glow: PAL.purpleSoft, accentColor: PAL.purple };
+    case "external":        return { fill: PAL.extFill, border: PAL.amber, borderAlpha: 0.55, glow: PAL.amberSoft, accentColor: PAL.amber };
     default:                return { fill: PAL.svcFill, border: PAL.borderLt, borderAlpha: 0.8, glow: PAL.accentSoft, accentColor: PAL.accent };
   }
 }
@@ -185,6 +194,16 @@ function drawNodeShape(ctx: CanvasRenderingContext2D, kind: string, x: number, y
         else ctx.lineTo(px, py);
       }
       ctx.closePath();
+      break;
+    }
+    case "external": {
+      // Cloud-like shape (rounded octagon)
+      const rr = Math.min(w, h) * 0.15;
+      ctx.beginPath();
+      ctx.roundRect(x - w / 2, y - h / 2, w, h, [rr, rr * 2, rr, rr * 2]);
+      // Add small "cloud bump" on top
+      ctx.moveTo(x - w * 0.15, y - h / 2);
+      ctx.arc(x, y - h / 2 - h * 0.12, w * 0.2, Math.PI, 0);
       break;
     }
     default: {
@@ -373,14 +392,15 @@ const AntColonyHero = () => {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // ── Depth layers ──
+    // ── Depth layers with network boundary zones ──
     ctx.save();
     ctx.globalAlpha = 0.25;
     const layerBands = [
-      { y: 0.0, h: 0.18, label: "PRESENTATION" },
-      { y: 0.18, h: 0.24, label: "SERVICES" },
-      { y: 0.42, h: 0.25, label: "INFRASTRUCTURE" },
-      { y: 0.67, h: 0.33, label: "DATA" },
+      { y: -0.06, h: 0.06, label: "EXTERNAL / PUBLIC INTERNET", zone: "public" },
+      { y: 0.0,   h: 0.18, label: "PRESENTATION LAYER (DMZ)",  zone: "dmz" },
+      { y: 0.18,  h: 0.24, label: "APPLICATION SERVICES (VPC PRIVATE)", zone: "vpc" },
+      { y: 0.42,  h: 0.25, label: "INFRASTRUCTURE / PLATFORM", zone: "infra" },
+      { y: 0.67,  h: 0.33, label: "DATA LAYER (ISOLATED SUBNETS)", zone: "data" },
     ];
     for (let i = 0; i < layerBands.length; i++) {
       const band = layerBands[i];
@@ -390,6 +410,7 @@ const AntColonyHero = () => {
         ctx.fillStyle = PAL.bandAlt;
         ctx.fillRect(0, sy, w, sh);
       }
+      // Zone boundary line with label
       if (i > 0) {
         ctx.strokeStyle = PAL.bandSep;
         ctx.lineWidth = 1;
@@ -407,6 +428,23 @@ const AntColonyHero = () => {
         ctx.textAlign = "left";
         ctx.fillText(band.label, 14, sy + 18 * zoom);
         ctx.globalAlpha = 0.25;
+
+        // Zone security indicator (right side)
+        const zoneColors: Record<string, string> = {
+          public: PAL.amber,
+          dmz: PAL.teal,
+          vpc: PAL.accent,
+          infra: PAL.purple,
+          data: PAL.blue,
+        };
+        const zoneColor = zoneColors[band.zone] || PAL.textMuted;
+        ctx.textAlign = "right";
+        ctx.globalAlpha = 0.3;
+        ctx.fillStyle = zoneColor;
+        const zoneLabel = band.zone === "public" ? "◯ PUBLIC" : band.zone === "dmz" ? "◐ DMZ" : band.zone === "vpc" ? "● PRIVATE" : band.zone === "data" ? "◉ ISOLATED" : "◈ PLATFORM";
+        ctx.fillText(zoneLabel, w - 14, sy + 18 * zoom);
+        ctx.globalAlpha = 0.25;
+        ctx.textAlign = "left";
       }
     }
     ctx.restore();
@@ -593,8 +631,8 @@ const AntColonyHero = () => {
       const kindStyle = getKindStyle(PAL, node.kind);
       const pulse = Math.sin(t * 1.8 + node.x * 10 + node.y * 7) * 0.08 + 0.92;
 
-      const nw = node.kind === "event-bus" ? sz * 1.2 : sz * 1.6;
-      const nh = node.kind === "database" ? sz * 1.2 : sz * 1.0;
+      const nw = node.kind === "event-bus" ? sz * 1.2 : node.kind === "external" ? sz * 1.4 : sz * 1.6;
+      const nh = node.kind === "database" ? sz * 1.2 : node.kind === "external" ? sz * 0.9 : sz * 1.0;
 
       ctx.save();
       if (dimmed) ctx.globalAlpha = 0.25;
@@ -649,7 +687,7 @@ const AntColonyHero = () => {
       ctx.globalAlpha = 1;
 
       // Kind initial in badge
-      const badgeInitial = node.kind === "microfrontend" ? "M" : node.kind === "database" ? "D" : node.kind === "event-bus" ? "E" : "S";
+      const badgeInitial = node.kind === "microfrontend" ? "M" : node.kind === "database" ? "D" : node.kind === "event-bus" ? "E" : node.kind === "infrastructure" ? "I" : node.kind === "external" ? "X" : "S";
       ctx.font = `700 ${Math.max(5, badgeSize * 1.1)}px "Space Grotesk", system-ui, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -1158,6 +1196,9 @@ const AntColonyHero = () => {
             </span>
             <span className="flex items-center gap-1.5">
               <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13,3 13,9 7,11.5 1,9 1,3" fill="none" stroke={PAL.purple} strokeWidth="1.2" /></svg> Infra
+            </span>
+            <span className="flex items-center gap-1.5">
+              <svg viewBox="0 0 14 10" className="w-3.5 h-2.5"><rect x="1" y="2" width="12" height="7" rx="3" fill="none" stroke={PAL.amber} strokeWidth="1.2" /><circle cx="7" cy="1.5" r="2.5" fill="none" stroke={PAL.amber} strokeWidth="1" /></svg> External
             </span>
           </div>
           {/* Connection types */}
