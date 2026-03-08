@@ -100,7 +100,7 @@ const Hero = () => (
             <Button variant="accent" size="lg" asChild>
               <a href="#pilot">Request Demo</a>
             </Button>
-            <p className="text-xs text-muted-foreground/60 mt-4 tracking-wide">
+            <p className="text-xs text-muted-foreground/60 mt-6 tracking-wide">
               Free 2-week pilot · No credit card · Read-only access
             </p>
           </div>
