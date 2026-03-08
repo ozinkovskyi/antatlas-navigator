@@ -334,7 +334,7 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "security-flow",
     name: "Security Chain",
-    path: ["ext-web-users", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "secret-manager", "service-mesh", "service-registry"],
+    path: ["ext-web-users", "shell", "waf", "load-balancer", "api-gateway", "service-mesh", "service-registry"],
     color: "hsl(0,70%,55%)",
   },
   {
