@@ -119,7 +119,7 @@ function getKindStyle(PAL: Palette, kind: string) {
 function getConnStyles(PAL: Palette, isDark: boolean) {
   return {
     api:   { color: isDark ? "hsla(220,18%,35%,0.5)" : "hsla(220,12%,60%,0.5)", dash: [] as number[], width: isDark ? 1 : 1.2, label: "API" },
-    event: { color: isDark ? "hsla(16,85%,56%,0.4)" : "hsla(16,80%,46%,0.4)", dash: [6, 4], width: isDark ? 1.2 : 1.4, label: "Event" },
+    event: { color: isDark ? "hsla(16,85%,56%,0.45)" : "hsla(16,80%,46%,0.45)", dash: [6, 4], width: isDark ? 1.4 : 1.6, label: "Event" },
     data:  { color: isDark ? "hsla(220,80%,62%,0.3)" : "hsla(220,65%,45%,0.35)", dash: [3, 5], width: isDark ? 1 : 1.2, label: "Data" },
   };
 }
@@ -546,21 +546,50 @@ const AntColonyHero = () => {
         ctx.stroke();
         ctx.globalAlpha = 1;
       } else {
-        ctx.setLineDash(style.dash.map(d => d * zoom));
-        ctx.strokeStyle = style.color;
-        ctx.lineWidth = (style.width ?? 1) * zoom;
-        ctx.globalAlpha = activeTrail ? 0.15 : (isDark ? 0.5 : 0.65);
-        ctx.stroke();
+        const isEventConn = conn.kind === "event";
+        const isEventsLayer = activeLayer === "events";
+
+        if (isEventConn && isEventsLayer) {
+          // ── Enhanced event connection in Events view: animated flowing dashes ──
+          // Soft glow underlay
+          ctx.setLineDash([]);
+          ctx.strokeStyle = style.color;
+          ctx.lineWidth = 6 * zoom;
+          ctx.globalAlpha = 0.08 + Math.sin(t * 1.5 + p1.x * 0.01) * 0.03;
+          ctx.stroke();
+
+          // Animated marching dashes (flow direction)
+          const dashLen = 8 * zoom;
+          const gapLen = 6 * zoom;
+          ctx.setLineDash([dashLen, gapLen]);
+          ctx.lineDashOffset = -t * 40; // animated flow
+          ctx.strokeStyle = style.color;
+          ctx.lineWidth = (style.width ?? 1.4) * zoom * 1.2;
+          ctx.globalAlpha = activeTrail ? 0.15 : 0.65;
+          ctx.stroke();
+          ctx.lineDashOffset = 0;
+        } else {
+          ctx.setLineDash(style.dash.map(d => d * zoom));
+          ctx.strokeStyle = style.color;
+          ctx.lineWidth = (style.width ?? 1) * zoom;
+          ctx.globalAlpha = activeTrail ? 0.15 : (isDark ? 0.5 : 0.65);
+          ctx.stroke();
+        }
         ctx.globalAlpha = 1;
       }
       ctx.setLineDash([]);
 
-      // ── Connection label (shown on hover or trail) ──
-      if ((isHovered || isTrail) && conn.label) {
+      // ── Connection label ──
+      // Show on hover, trail, OR always for event connections in Events view
+      const isEventConn = conn.kind === "event";
+      const isEventsLayer = activeLayer === "events";
+      const showLabel = (isHovered || isTrail) || (isEventConn && isEventsLayer && !activeTrail);
+
+      if (showLabel && conn.label) {
         const labelT = 0.5;
         const labelPos = quadBezier(p1.x, p1.y, cpScreen.x, cpScreen.y, p2.x, p2.y, labelT);
-        const labelFontSize = Math.max(7, 9 * zoom);
-        ctx.font = `500 ${labelFontSize}px "Space Grotesk", system-ui, sans-serif`;
+        const labelFontSize = Math.max(7, (isEventConn && isEventsLayer ? 8 : 9) * zoom);
+        ctx.font = `${isEventConn ? 600 : 500} ${labelFontSize}px "Space Grotesk", system-ui, sans-serif`;
         const labelText = conn.label;
         const textW = ctx.measureText(labelText).width;
         const padX = 5 * zoom;
@@ -570,12 +599,20 @@ const AntColonyHero = () => {
 
         // Label background pill
         ctx.save();
-        ctx.globalAlpha = isTrail ? 0.9 : 0.85;
+        ctx.globalAlpha = isTrail ? 0.9 : (isEventConn && isEventsLayer ? 0.85 : 0.85);
         ctx.beginPath();
         ctx.roundRect(labelPos.x - bgW / 2, labelPos.y - bgH / 2, bgW, bgH, bgH / 2);
-        ctx.fillStyle = isDark ? PAL.surface : PAL.surfaceLt;
+        const eventPillBg = isDark ? "hsl(16,30%,12%)" : "hsl(16,30%,96%)";
+        ctx.fillStyle = isEventConn && isEventsLayer
+          ? eventPillBg
+          : (isDark ? PAL.surface : PAL.surfaceLt);
         ctx.fill();
-        ctx.strokeStyle = isTrail && trailData ? trailData.color : (isHovered ? PAL.accent : PAL.border);
+        const pillBorder = isTrail && trailData
+          ? trailData.color
+          : isEventConn && isEventsLayer
+            ? (isDark ? "hsla(16,85%,56%,0.5)" : "hsla(16,80%,46%,0.5)")
+            : (isHovered ? PAL.accent : PAL.border);
+        ctx.strokeStyle = pillBorder;
         ctx.lineWidth = 1;
         ctx.globalAlpha = isTrail ? 0.8 : 0.6;
         ctx.stroke();
@@ -583,25 +620,43 @@ const AntColonyHero = () => {
 
         // Label text
         ctx.save();
-        ctx.globalAlpha = isTrail ? 0.95 : 0.9;
+        ctx.globalAlpha = isTrail ? 0.95 : (isEventConn && isEventsLayer ? 0.8 : 0.9);
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = isTrail && trailData ? trailData.color : PAL.text;
+        ctx.fillStyle = isTrail && trailData
+          ? trailData.color
+          : isEventConn && isEventsLayer
+            ? PAL.accent
+            : PAL.text;
         ctx.fillText(labelText, labelPos.x, labelPos.y);
         ctx.restore();
 
-        // Protocol badge for API connections
-        if (conn.kind === "api" && !isTrail) {
+        // Protocol/type badge below label
+        if (!isTrail) {
           const badgeFontSize = Math.max(6, 7 * zoom);
           ctx.save();
           ctx.font = `600 ${badgeFontSize}px "Space Grotesk", system-ui, sans-serif`;
-          const dirLabel = conn.direction === "bi" ? "⇄" : "→";
           const badgeY = labelPos.y + bgH / 2 + badgeFontSize + 2;
           ctx.globalAlpha = 0.5;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.fillStyle = PAL.textMuted;
-          ctx.fillText(dirLabel + " " + conn.kind.toUpperCase(), labelPos.x, badgeY);
+
+          if (isEventConn && isEventsLayer) {
+            // Show pub/sub indicator and bus type
+            const fromNode = NODE_MAP.get(conn.from);
+            const toNode = NODE_MAP.get(conn.to);
+            const isPublish = toNode?.kind === "event-bus";
+            const busLabel = (isPublish ? toNode : fromNode)?.label?.includes("SQS") ? "SQS" : "Kafka";
+            const dirLabel = isPublish ? "⬆ PUB" : "⬇ SUB";
+            ctx.fillStyle = isPublish
+              ? (isDark ? "hsla(130,55%,55%,0.7)" : "hsla(130,55%,35%,0.7)")
+              : (isDark ? "hsla(220,70%,65%,0.7)" : "hsla(220,65%,45%,0.7)");
+            ctx.fillText(`${dirLabel} · ${busLabel}`, labelPos.x, badgeY);
+          } else if (conn.kind === "api") {
+            const dirLabel = conn.direction === "bi" ? "⇄" : "→";
+            ctx.fillText(dirLabel + " " + conn.kind.toUpperCase(), labelPos.x, badgeY);
+          }
           ctx.restore();
         }
       }
@@ -838,7 +893,7 @@ const AntColonyHero = () => {
     vignetteB.addColorStop(1, PAL.vignetteColor);
     ctx.fillStyle = vignetteB;
     ctx.fillRect(0, h - 50, w, 50);
-  }, [visibleNodes, visibleConns, worldToScreen, activeTrail, trailConnIds, trailNodeIds, trailData, isMobile, PAL, CONN_STYLES, isDark]);
+  }, [visibleNodes, visibleConns, worldToScreen, activeTrail, activeLayer, trailConnIds, trailNodeIds, trailData, isMobile, PAL, CONN_STYLES, isDark]);
 
   // ── Hit testing ──
   const hitTest = useCallback((sx: number, sy: number) => {
