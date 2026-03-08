@@ -292,6 +292,7 @@ const AntColonyHero = () => {
   const [showTrailMenu, setShowTrailMenu] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [selectedNode, setSelectedNode] = useState<ColonyNode | null>(null);
+  const [selectedKind, setSelectedKind] = useState<string | null>(null);
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
 
   useEffect(() => {
