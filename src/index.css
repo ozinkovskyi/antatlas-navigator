@@ -98,7 +98,14 @@
     --text-secondary: 215 15% 60%;
     --text-tertiary: 215 12% 50%;
 
+    --teal: 175 65% 45%;
+    --neon-accent: 16 85% 56%;
+    --neon-teal: 175 65% 45%;
+    --neon-blue: 220 80% 60%;
+
     --hero-gradient: linear-gradient(135deg, hsl(222 30% 6%), hsl(220 25% 14%));
+    --card-shadow: 0 1px 3px rgba(0,0,0,0.2), 0 4px 12px rgba(0,0,0,0.15);
+    --card-shadow-hover: 0 4px 16px rgba(0,0,0,0.3), 0 8px 32px rgba(0,0,0,0.2);
   }
 }
 
