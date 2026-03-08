@@ -52,6 +52,22 @@ export const NODES: ColonyNode[] = [
   { id: "fraud-svc",       label: "Fraud Detect",         kind: "service", x: 0.04, y: 0.56, layers: ["architecture", "events", "api"],    owner: "Risk", description: "Real-time fraud scoring using ML models and rule-based heuristics" },
 
   // ══════════════════════════════════════════════════════════════════════════
+  // CROSS-CUTTING INFRASTRUCTURE (positioned alongside relevant layers)
+  // ══════════════════════════════════════════════════════════════════════════
+  // Edge / Ingress (y ~0.17)
+  { id: "waf",             label: "WAF",                  kind: "infrastructure", x: 0.36, y: 0.17, layers: ["architecture", "api"],              owner: "Security",  description: "Web Application Firewall — OWASP Top 10 protection, bot mitigation, and geo-blocking" },
+  { id: "load-balancer",   label: "Load Balancer",        kind: "infrastructure", x: 0.64, y: 0.17, layers: ["architecture", "api"],              owner: "Platform",  description: "L7 load balancer with SSL termination, health checks, and weighted routing" },
+
+  // Cross-cutting services (y ~0.56–0.58)
+  { id: "service-mesh",    label: "Service Mesh",         kind: "infrastructure", x: 0.50, y: 0.56, layers: ["architecture", "api"],              owner: "Platform",  size: 1.2, description: "Istio/Envoy sidecar mesh — mTLS, retries, circuit breaking, and traffic shaping" },
+  { id: "service-registry",label: "Service Registry",     kind: "infrastructure", x: 0.38, y: 0.56, layers: ["architecture", "api"],              owner: "Platform",  description: "Consul-based service discovery with health checking and DNS interface" },
+  { id: "secret-manager",  label: "Secret Manager",       kind: "infrastructure", x: 0.18, y: 0.58, layers: ["architecture"],                    owner: "Security",  description: "HashiCorp Vault — dynamic secrets, PKI, and encryption-as-a-service" },
+
+  // Event infrastructure additions (y ~0.60–0.66)
+  { id: "schema-registry", label: "Schema Registry",      kind: "infrastructure", x: 0.28, y: 0.64, layers: ["architecture", "events"],           owner: "Platform",  description: "Confluent Schema Registry — Avro/Protobuf schema versioning and compatibility checks" },
+  { id: "dlq",             label: "Dead Letter Q",        kind: "event-bus",      x: 0.50, y: 0.68, layers: ["architecture", "events"],           owner: "Platform",  description: "Dead-letter queue for failed event processing with retry policies and alerting" },
+
+  // ══════════════════════════════════════════════════════════════════════════
   // EVENT INFRASTRUCTURE (y 0.60 – 0.66)
   // ══════════════════════════════════════════════════════════════════════════
   { id: "event-bus",       label: "Kafka Bus",            kind: "event-bus", x: 0.40, y: 0.62, layers: ["architecture", "events"], owner: "Platform", size: 1.4, description: "Apache Kafka cluster handling 50K+ events/sec across 120 topics" },
@@ -60,7 +76,15 @@ export const NODES: ColonyNode[] = [
   { id: "etl-svc",         label: "ETL Pipeline",         kind: "service",   x: 0.92, y: 0.64, layers: ["architecture", "events"], owner: "Data", description: "Batch and streaming ETL jobs syncing data to the analytics warehouse" },
 
   // ══════════════════════════════════════════════════════════════════════════
-  // DATA LAYER — Databases & caches (y 0.72 – 0.95)
+  // OBSERVABILITY LAYER (y 0.94 – 0.98) — bottom of data layer
+  // ══════════════════════════════════════════════════════════════════════════
+  { id: "monitoring",      label: "Monitoring",           kind: "infrastructure", x: 0.10, y: 0.94, layers: ["architecture"],                    owner: "Platform",  description: "Prometheus + Grafana — metrics collection, dashboards, and SLA alerting" },
+  { id: "tracing",         label: "Dist. Tracing",        kind: "infrastructure", x: 0.24, y: 0.96, layers: ["architecture"],                    owner: "Platform",  description: "Jaeger/OpenTelemetry — distributed tracing across 60+ services, 99th percentile latency tracking" },
+  { id: "log-aggregator",  label: "Log Aggregator",       kind: "infrastructure", x: 0.40, y: 0.98, layers: ["architecture"],                    owner: "Platform",  description: "ELK Stack — centralized logging with structured log parsing and 30-day retention" },
+  { id: "object-storage",  label: "Object Storage",       kind: "database",       x: 0.70, y: 0.94, layers: ["architecture"],                    owner: "Platform",  description: "S3-compatible object storage for images, documents, backups, and ML model artifacts" },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // DATA LAYER — Databases & caches (y 0.72 – 0.92)
   // ══════════════════════════════════════════════════════════════════════════
   { id: "orders-db",       label: "Orders DB",            kind: "database", x: 0.24, y: 0.73, layers: ["architecture", "ownership"], owner: "Commerce", description: "PostgreSQL — order records, line items, and fulfillment status" },
   { id: "users-db",        label: "Users DB",             kind: "database", x: 0.10, y: 0.71, layers: ["architecture", "ownership"], owner: "Identity", description: "PostgreSQL — user accounts, credentials, and profile data" },
@@ -181,6 +205,51 @@ export const CONNECTIONS: ColonyConnection[] = [
   { id: "d22", from: "event-bus-2",    to: "events-store", kind: "data",  label: "Persist SQS events", layers: ["architecture", "events"], direction: "uni" },
   { id: "d23", from: "fraud-svc",      to: "orders-db",    kind: "data",  label: "Flag orders",        layers: ["architecture"], direction: "bi" },
   { id: "d24", from: "shipping-svc",   to: "orders-db",    kind: "data",  label: "Tracking data",      layers: ["architecture"], direction: "uni" },
+
+  // ── Infrastructure connections ──
+  // Edge / Ingress
+  { id: "i1",  from: "shell",          to: "waf",           kind: "api",   label: "HTTPS ingress",      layers: ["architecture", "api"], direction: "uni" },
+  { id: "i2",  from: "waf",            to: "load-balancer", kind: "api",   label: "Filtered traffic",   layers: ["architecture", "api"], direction: "uni" },
+  { id: "i3",  from: "load-balancer",  to: "api-gateway",   kind: "api",   label: "Route request",      layers: ["architecture", "api"], direction: "uni" },
+  { id: "i4",  from: "load-balancer",  to: "bff-web",       kind: "api",   label: "Web route",          layers: ["architecture", "api"], direction: "uni" },
+  { id: "i5",  from: "load-balancer",  to: "bff-mobile",    kind: "api",   label: "Mobile route",       layers: ["architecture", "api"], direction: "uni" },
+
+  // Service Mesh (mTLS, discovery)
+  { id: "i6",  from: "service-mesh",   to: "api-gateway",   kind: "api",   label: "mTLS sidecar",       layers: ["architecture", "api"], direction: "bi" },
+  { id: "i7",  from: "service-mesh",   to: "order-svc",     kind: "api",   label: "Circuit breaker",    layers: ["architecture", "api"], direction: "bi" },
+  { id: "i8",  from: "service-mesh",   to: "payment-svc",   kind: "api",   label: "mTLS sidecar",       layers: ["architecture", "api"], direction: "bi" },
+  { id: "i9",  from: "service-mesh",   to: "catalog-svc",   kind: "api",   label: "Traffic shaping",    layers: ["architecture", "api"], direction: "bi" },
+  { id: "i10", from: "service-mesh",   to: "inventory-svc", kind: "api",   label: "Retry policy",       layers: ["architecture", "api"], direction: "bi" },
+  { id: "i11", from: "service-registry",to: "service-mesh",  kind: "api",   label: "Service discovery",  layers: ["architecture", "api"], direction: "bi" },
+  { id: "i12", from: "service-registry",to: "api-gateway",   kind: "api",   label: "Route registry",     layers: ["architecture", "api"], direction: "bi" },
+
+  // Secret Manager
+  { id: "i13", from: "secret-manager", to: "auth-svc",      kind: "api",   label: "JWT signing keys",   layers: ["architecture"], direction: "uni" },
+  { id: "i14", from: "secret-manager", to: "payment-svc",   kind: "api",   label: "Payment keys",       layers: ["architecture"], direction: "uni" },
+  { id: "i15", from: "secret-manager", to: "api-gateway",   kind: "api",   label: "TLS certs",          layers: ["architecture"], direction: "uni" },
+
+  // Schema Registry + DLQ
+  { id: "i16", from: "schema-registry",to: "event-bus",     kind: "api",   label: "Schema validation",  layers: ["architecture", "events"], direction: "bi" },
+  { id: "i17", from: "schema-registry",to: "event-bus-2",   kind: "api",   label: "Schema validation",  layers: ["architecture", "events"], direction: "bi" },
+  { id: "i18", from: "event-bus",      to: "dlq",           kind: "event", label: "Failed events",      layers: ["architecture", "events"], direction: "uni" },
+  { id: "i19", from: "event-bus-2",    to: "dlq",           kind: "event", label: "Failed jobs",        layers: ["architecture", "events"], direction: "uni" },
+
+  // Observability — all services emit metrics/traces/logs
+  { id: "o1",  from: "api-gateway",    to: "monitoring",    kind: "data",  label: "Metrics export",     layers: ["architecture"], direction: "uni" },
+  { id: "o2",  from: "order-svc",      to: "tracing",       kind: "data",  label: "Trace spans",        layers: ["architecture"], direction: "uni" },
+  { id: "o3",  from: "payment-svc",    to: "tracing",       kind: "data",  label: "Trace spans",        layers: ["architecture"], direction: "uni" },
+  { id: "o4",  from: "service-mesh",   to: "monitoring",    kind: "data",  label: "Mesh metrics",       layers: ["architecture"], direction: "uni" },
+  { id: "o5",  from: "event-bus",      to: "monitoring",    kind: "data",  label: "Broker metrics",     layers: ["architecture"], direction: "uni" },
+  { id: "o6",  from: "auth-svc",       to: "log-aggregator",kind: "data",  label: "Auth logs",          layers: ["architecture"], direction: "uni" },
+  { id: "o7",  from: "fraud-svc",      to: "log-aggregator",kind: "data",  label: "Fraud alerts log",   layers: ["architecture"], direction: "uni" },
+  { id: "o8",  from: "monitoring",     to: "log-aggregator",kind: "data",  label: "Alert events",       layers: ["architecture"], direction: "uni" },
+  { id: "o9",  from: "tracing",        to: "log-aggregator",kind: "data",  label: "Trace logs",         layers: ["architecture"], direction: "uni" },
+
+  // Object Storage
+  { id: "o10", from: "catalog-svc",    to: "object-storage",kind: "data",  label: "Product images",     layers: ["architecture"], direction: "uni" },
+  { id: "o11", from: "review-svc",     to: "object-storage",kind: "data",  label: "Review media",       layers: ["architecture"], direction: "uni" },
+  { id: "o12", from: "analytics-svc",  to: "object-storage",kind: "data",  label: "Report exports",     layers: ["architecture"], direction: "uni" },
+  { id: "o13", from: "etl-svc",        to: "object-storage",kind: "data",  label: "Data lake files",    layers: ["architecture"], direction: "uni" },
 ];
 
 // ─── Feature Trails ──────────────────────────────────────────────────────────
@@ -189,25 +258,25 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "checkout-flow",
     name: "Checkout Flow",
-    path: ["checkout-mfe", "shell", "api-gateway", "auth-svc", "cart-svc", "pricing-svc", "order-svc", "payment-svc", "fraud-svc", "event-bus", "notif-svc", "email-svc", "orders-db"],
+    path: ["checkout-mfe", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "cart-svc", "pricing-svc", "order-svc", "payment-svc", "fraud-svc", "event-bus", "notif-svc", "email-svc", "orders-db"],
     color: "hsl(16,85%,56%)",
   },
   {
     id: "search-discovery",
     name: "Search & Discovery",
-    path: ["search-mfe", "shell", "api-gateway", "search-svc", "search-index", "catalog-svc", "products-db", "recommend-svc", "cache-redis"],
+    path: ["search-mfe", "shell", "waf", "load-balancer", "api-gateway", "search-svc", "search-index", "catalog-svc", "products-db", "recommend-svc", "cache-redis"],
     color: "hsl(175,65%,48%)",
   },
   {
     id: "analytics-pipeline",
     name: "Analytics Pipeline",
-    path: ["order-svc", "event-bus", "analytics-svc", "etl-svc", "analytics-dw"],
+    path: ["order-svc", "event-bus", "schema-registry", "analytics-svc", "etl-svc", "analytics-dw", "object-storage"],
     color: "hsl(220,80%,60%)",
   },
   {
     id: "user-onboarding",
     name: "User Onboarding",
-    path: ["onboarding-mfe", "shell", "api-gateway", "auth-svc", "user-svc", "event-bus-2", "email-svc", "loyalty-svc", "users-db"],
+    path: ["onboarding-mfe", "shell", "waf", "load-balancer", "api-gateway", "auth-svc", "user-svc", "event-bus-2", "email-svc", "loyalty-svc", "users-db"],
     color: "hsl(280,70%,60%)",
   },
   {
@@ -215,5 +284,17 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
     name: "Order Fulfillment",
     path: ["order-svc", "shipping-svc", "inventory-svc", "event-bus", "notif-svc", "sms-svc", "products-db", "orders-db"],
     color: "hsl(45,90%,55%)",
+  },
+  {
+    id: "observability",
+    name: "Observability Stack",
+    path: ["api-gateway", "service-mesh", "monitoring", "tracing", "log-aggregator"],
+    color: "hsl(290,60%,55%)",
+  },
+  {
+    id: "security-flow",
+    name: "Security Chain",
+    path: ["shell", "waf", "load-balancer", "api-gateway", "secret-manager", "auth-svc", "service-mesh"],
+    color: "hsl(0,70%,55%)",
   },
 ];

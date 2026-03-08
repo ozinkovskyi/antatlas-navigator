@@ -1,6 +1,6 @@
 // ─── Node & Connection Types ─────────────────────────────────────────────────
 
-export type NodeKind = "service" | "microfrontend" | "database" | "event-bus";
+export type NodeKind = "service" | "microfrontend" | "database" | "event-bus" | "infrastructure";
 export type ConnectionKind = "api" | "event" | "data";
 export type LayerType = "architecture" | "api" | "events" | "ownership";
 

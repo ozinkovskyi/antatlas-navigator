@@ -37,6 +37,8 @@ const PAL_DARK = {
   blueGlow:    "hsla(220,80%,62%,0.30)",
   blueSoft:    "hsla(220,80%,62%,0.10)",
   purple:      "hsl(260,65%,60%)",
+  purpleGlow:  "hsla(260,65%,60%,0.30)",
+  purpleSoft:  "hsla(260,65%,60%,0.10)",
   tunnelBase:  "hsla(220,20%,20%,0.40)",
   tunnelHover: "hsla(16,85%,56%,0.20)",
   nodeBody:    "hsl(222,25%,12%)",
@@ -46,6 +48,7 @@ const PAL_DARK = {
   dbFill:      "hsl(222,28%,12%)",
   eventFill:   "hsl(222,22%,14%)",
   svcFill:     "hsl(222,25%,12%)",
+  infraFill:   "hsl(258,22%,14%)",
   bandAlt:     "hsla(220,20%,10%,0.3)",
   bandSep:     "hsla(220,18%,22%,0.3)",
   bgGrad0:     "hsl(222,28%,8%)",
@@ -73,6 +76,8 @@ const PAL_LIGHT = {
   blueGlow:    "hsla(220,65%,45%,0.25)",
   blueSoft:    "hsla(220,65%,45%,0.08)",
   purple:      "hsl(260,55%,50%)",
+  purpleGlow:  "hsla(260,55%,50%,0.25)",
+  purpleSoft:  "hsla(260,55%,50%,0.08)",
   tunnelBase:  "hsla(220,14%,78%,0.60)",
   tunnelHover: "hsla(16,80%,46%,0.18)",
   nodeBody:    "hsl(0,0%,100%)",
@@ -81,6 +86,7 @@ const PAL_LIGHT = {
   dbFill:      "hsl(220,25%,96%)",
   eventFill:   "hsl(16,20%,97%)",
   svcFill:     "hsl(0,0%,100%)",
+  infraFill:   "hsl(258,18%,97%)",
   bandAlt:     "hsla(225,14%,90%,0.6)",
   bandSep:     "hsla(220,12%,76%,0.5)",
   bgGrad0:     "hsl(225,14%,94%)",
@@ -93,10 +99,11 @@ type Palette = typeof PAL_DARK;
 
 function getKindStyle(PAL: Palette, kind: string) {
   switch (kind) {
-    case "microfrontend": return { fill: PAL.mfeFill, border: PAL.teal, borderAlpha: 0.55, glow: PAL.tealSoft, accentColor: PAL.teal };
-    case "database":      return { fill: PAL.dbFill,  border: PAL.blue, borderAlpha: 0.55, glow: PAL.blueSoft, accentColor: PAL.blue };
-    case "event-bus":     return { fill: PAL.eventFill, border: PAL.accent, borderAlpha: 0.55, glow: PAL.accentSoft, accentColor: PAL.accent };
-    default:              return { fill: PAL.svcFill, border: PAL.borderLt, borderAlpha: 0.8, glow: PAL.accentSoft, accentColor: PAL.accent };
+    case "microfrontend":   return { fill: PAL.mfeFill, border: PAL.teal, borderAlpha: 0.55, glow: PAL.tealSoft, accentColor: PAL.teal };
+    case "database":        return { fill: PAL.dbFill,  border: PAL.blue, borderAlpha: 0.55, glow: PAL.blueSoft, accentColor: PAL.blue };
+    case "event-bus":       return { fill: PAL.eventFill, border: PAL.accent, borderAlpha: 0.55, glow: PAL.accentSoft, accentColor: PAL.accent };
+    case "infrastructure":  return { fill: PAL.infraFill, border: PAL.purple, borderAlpha: 0.55, glow: PAL.purpleSoft, accentColor: PAL.purple };
+    default:                return { fill: PAL.svcFill, border: PAL.borderLt, borderAlpha: 0.8, glow: PAL.accentSoft, accentColor: PAL.accent };
   }
 }
 
@@ -163,6 +170,20 @@ function drawNodeShape(ctx: CanvasRenderingContext2D, kind: string, x: number, y
       ctx.lineTo(x + w / 2, y);
       ctx.lineTo(x, y + h / 2);
       ctx.lineTo(x - w / 2, y);
+      ctx.closePath();
+      break;
+    }
+    case "infrastructure": {
+      // Hexagon — cross-cutting infrastructure
+      ctx.beginPath();
+      const r = Math.min(w, h) / 2;
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI / 3) * i - Math.PI / 6;
+        const px = x + r * 1.1 * Math.cos(angle);
+        const py = y + r * Math.sin(angle);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
       ctx.closePath();
       break;
     }
@@ -1122,7 +1143,7 @@ const AntColonyHero = () => {
         <div className="flex flex-col gap-1.5 px-3 py-2.5 rounded-lg bg-card/70 backdrop-blur-sm border border-border/50">
           {/* Node types */}
           <p className="text-[8px] font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">Nodes</p>
-          <div className="flex items-center gap-3 text-[10px] text-muted-foreground">
+          <div className="flex items-center gap-3 text-[10px] text-muted-foreground flex-wrap">
             <span className="flex items-center gap-1.5">
               <span className="w-4 h-2.5 rounded-[3px] border" style={{ borderColor: PAL.teal, background: PAL.tealSoft }} /> MFE
             </span>
@@ -1134,6 +1155,9 @@ const AntColonyHero = () => {
             </span>
             <span className="flex items-center gap-1.5">
               <svg viewBox="0 0 12 12" className="w-3 h-3"><polygon points="6,1 11,6 6,11 1,6" fill="none" stroke={PAL.accent} strokeWidth="1.3" /></svg> Event
+            </span>
+            <span className="flex items-center gap-1.5">
+              <svg viewBox="0 0 14 12" className="w-3.5 h-3"><polygon points="7,0.5 13,3 13,9 7,11.5 1,9 1,3" fill="none" stroke={PAL.purple} strokeWidth="1.2" /></svg> Infra
             </span>
           </div>
           {/* Connection types */}
