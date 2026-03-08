@@ -699,6 +699,32 @@ const AntColonyHero = () => {
         drawCylinderCap(ctx, sp.x, sp.y, nw, nh, capFill, borderColor, isHov ? 2 : 1.2);
       }
 
+      // MFE browser-bar decoration (3 dots + separator line)
+      if (node.kind === "microfrontend") {
+        const barH = nh * 0.22;
+        const barY = sp.y - nh / 2 + barH / 2;
+        const dotR = Math.max(1.2, 2 * zoom);
+        const dotStartX = sp.x - nw / 2 + dotR * 2.5;
+        const dotColors = ["hsl(0,70%,55%)", "hsl(45,80%,55%)", "hsl(130,55%,45%)"];
+        for (let d = 0; d < 3; d++) {
+          ctx.beginPath();
+          ctx.arc(dotStartX + d * dotR * 3, barY, dotR, 0, Math.PI * 2);
+          ctx.fillStyle = dotColors[d];
+          ctx.globalAlpha = 0.6;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        // Bar separator line
+        ctx.beginPath();
+        ctx.moveTo(sp.x - nw / 2 + 2, sp.y - nh / 2 + barH);
+        ctx.lineTo(sp.x + nw / 2 - 2, sp.y - nh / 2 + barH);
+        ctx.strokeStyle = borderColor;
+        ctx.globalAlpha = 0.3;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
       // ── Kind badge (top-left corner) ──
       const badgeSize = Math.max(4, 5 * zoom);
       const badgeX = sp.x - nw / 2 + badgeSize + 2;
