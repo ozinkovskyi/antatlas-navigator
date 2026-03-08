@@ -173,6 +173,20 @@ function drawNodeShape(ctx: CanvasRenderingContext2D, kind: string, x: number, y
       ctx.closePath();
       break;
     }
+    case "infrastructure": {
+      // Hexagon — cross-cutting infrastructure
+      ctx.beginPath();
+      const r = Math.min(w, h) / 2;
+      for (let i = 0; i < 6; i++) {
+        const angle = (Math.PI / 3) * i - Math.PI / 6;
+        const px = x + r * 1.1 * Math.cos(angle);
+        const py = y + r * Math.sin(angle);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      break;
+    }
     default: {
       // Service: standard rounded rectangle
       ctx.beginPath();
