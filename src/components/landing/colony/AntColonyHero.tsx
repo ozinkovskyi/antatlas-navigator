@@ -473,8 +473,8 @@ const AntColonyHero = () => {
       // ── Directional arrows ──
       if (!activeTrail || isTrail) {
         const isBi = conn.direction === "bi";
-        const arrowAlpha = isTrail ? 0.7 : (isHovered ? 0.8 : (activeTrail ? 0.15 : 0.5));
-        const arrowSize = Math.max(4, 6 * zoom);
+        const arrowAlpha = isTrail ? 0.9 : (isHovered ? 0.8 : (activeTrail ? 0.15 : 0.5));
+        const arrowSize = isTrail ? Math.max(6, 9 * zoom) : Math.max(4, 6 * zoom);
         const arrowColor = isTrail && trailData ? trailData.color : (isHovered ? PAL.accent : style.color);
         ctx.globalAlpha = arrowAlpha;
 
