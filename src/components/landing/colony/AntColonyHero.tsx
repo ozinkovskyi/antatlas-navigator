@@ -210,7 +210,7 @@ const AntColonyHero = () => {
 
   const PAL = isDark ? PAL_DARK : PAL_LIGHT;
   const KIND_COLORS = useMemo(() => getKindColors(PAL), [PAL]);
-  const CONN_STYLES = useMemo(() => getConnStyles(PAL), [PAL]);
+  const CONN_STYLES = useMemo(() => getConnStyles(PAL, isDark), [PAL, isDark]);
 
   const getNodeTrails = useCallback((nodeId: string) => {
     return FEATURE_TRAILS.filter(t => t.path.includes(nodeId));
