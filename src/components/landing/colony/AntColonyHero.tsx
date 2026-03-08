@@ -740,12 +740,16 @@ const AntColonyHero = () => {
         hoveredConnRef.current = hit.id;
         hoveredNodeRef.current = null;
         canvas.style.cursor = "pointer";
+        const dirLabel = hit.conn.direction === "bi" ? "↔ bidirectional" : "→ unidirectional";
+        const fromNode = NODE_MAP.get(hit.conn.from);
+        const toNode = NODE_MAP.get(hit.conn.to);
+        const flowLabel = fromNode && toNode ? `${fromNode.label} → ${toNode.label}` : "";
         setTooltip({
           visible: true,
           x: mx,
           y: my - 16,
-          text: hit.conn.label,
-          subtext: `${hit.conn.kind} connection`,
+          text: `${hit.conn.label}  (${hit.conn.kind})`,
+          subtext: `${flowLabel}  •  ${dirLabel}`,
         });
       } else {
         hoveredNodeRef.current = null;
