@@ -15,11 +15,11 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        accent: "bg-accent/90 text-accent-foreground backdrop-blur-sm shadow-[0_0_20px_hsl(var(--neon-accent)/0.3)] hover:shadow-[0_0_35px_hsl(var(--neon-accent)/0.5),0_0_70px_hsl(var(--neon-accent)/0.2)] transition-all duration-300 border border-accent/40 hover:border-accent/60",
+        accent: "bg-accent/90 text-accent-foreground backdrop-blur-sm shadow-[0_0_20px_hsl(var(--neon-accent)/0.3)] hover:shadow-[0_0_35px_hsl(var(--neon-accent)/0.5),0_0_70px_hsl(var(--neon-accent)/0.2)] transition-all duration-300 border border-transparent",
         "hero-primary": [
           "relative overflow-hidden backdrop-blur-sm",
           "text-accent-foreground text-base font-semibold px-9 py-3.5 h-auto rounded-lg",
-          "border border-accent/40",
+          "border border-transparent",
           "shadow-[0_0_30px_hsl(var(--neon-accent)/0.35),0_0_80px_hsl(var(--neon-accent)/0.12)]",
           "hover:shadow-[0_0_45px_hsl(var(--neon-accent)/0.55),0_0_120px_hsl(var(--neon-accent)/0.2)]",
           "hover:scale-[1.03] active:scale-[0.97]",
