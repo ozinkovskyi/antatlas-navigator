@@ -328,7 +328,7 @@ export const FEATURE_TRAILS: FeatureTrail[] = [
   {
     id: "observability",
     name: "Observability Stack",
-    path: ["api-gateway", "service-mesh", "tracing", "monitoring", "log-aggregator"],
+    path: ["api-gateway", "service-mesh", "monitoring", "log-aggregator"],
     color: "hsl(290,60%,55%)",
   },
   {
