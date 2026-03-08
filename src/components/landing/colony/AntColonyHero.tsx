@@ -798,7 +798,7 @@ const AntColonyHero = () => {
 
     for (const node of visibleNodes) {
       const nx = node.x * vw, ny = node.y * vh;
-      const sz = (mobile ? 28 : 38) * (node.size ?? 1);
+      const sz = (mobile ? 24 : 32) * (node.size ?? 1);
       const nw = node.kind === "event-bus" ? sz * 1.2 : sz * 1.6;
       const nh = node.kind === "database" ? sz * 1.2 : sz;
       if (Math.abs(wp.x - nx) < nw / 2 + 8 && Math.abs(wp.y - ny) < nh / 2 + 8) {
