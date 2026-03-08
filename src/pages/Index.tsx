@@ -3,6 +3,7 @@ import Hero from "@/components/landing/Hero";
 import AntColonyHero from "@/components/landing/colony/AntColonyHero";
 import StarsBackground from "@/components/landing/StarsBackground";
 import VideoDemo from "@/components/landing/VideoDemo";
+import SocialProof from "@/components/landing/SocialProof";
 import ProblemSection from "@/components/landing/ProblemSection";
 import ProductPillars from "@/components/landing/ProductPillars";
 import HowItWorks from "@/components/landing/HowItWorks";
@@ -27,23 +28,13 @@ const Index = () => {
     <Hero />
     <section className="py-12 md:py-20">
       <div className="container-wide">
-        <div className="text-center mb-8 md:mb-10">
-          <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
-            Interactive map
-          </p>
-          <h2 className="heading-lg mb-4">
-            Explore your system
-          </h2>
-          <p className="body-md text-muted-foreground max-w-xl mx-auto">
-            Drag to pan, pinch or Ctrl+scroll to zoom. Click nodes to see feature trails and ownership.
-          </p>
-        </div>
         <div className="relative max-w-5xl mx-auto animate-fade-in-up">
           <AntColonyHero />
         </div>
       </div>
     </section>
     <VideoDemo />
+    <SocialProof />
     <ProblemSection />
     <ProductPillars />
     <HowItWorks />

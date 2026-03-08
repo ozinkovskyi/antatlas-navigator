@@ -1,22 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Check } from "lucide-react";
 import { useState } from "react";
-
-const COMPANY_SIZES = [
-  { value: "1-10", label: "1–10" },
-  { value: "11-50", label: "11–50" },
-  { value: "51-200", label: "51–200" },
-  { value: "201-1000", label: "201–1,000" },
-  { value: "1000+", label: "1,000+" },
-];
 
 const deliverables = [
   "Top-level architecture map of your system",
@@ -28,7 +13,6 @@ const deliverables = [
 
 const PilotOffer = () => {
   const [submitted, setSubmitted] = useState(false);
-  const [companySize, setCompanySize] = useState<string>("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,19 +73,8 @@ const PilotOffer = () => {
                   </p>
                   <Input placeholder="Work email" type="email" required />
                   <Input placeholder="Company name" required />
-                  <Select name="companySize" value={companySize} onValueChange={setCompanySize}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Company size (people)" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {COMPANY_SIZES.map((opt) => (
-                        <SelectItem key={opt.value} value={opt.value}>
-                          {opt.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <Input placeholder="Number of apps / services (optional)" />
+                  <Input placeholder="Number of apps / services" />
+                  <Input placeholder="Primary stack (e.g. Node, Java, React)" />
                   <Button variant="accent" className="w-full" size="lg" type="submit">
                     Request Demo
                   </Button>
