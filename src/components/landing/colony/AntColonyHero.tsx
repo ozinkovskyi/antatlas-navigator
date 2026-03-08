@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback, useState, useMemo } from "react";
-import { ZoomIn, ZoomOut, Layers, Route, RotateCcw, X, Shield, Zap, Server, Database, Globe, Cpu, Activity, RefreshCw, Map } from "lucide-react";
+import { ZoomIn, ZoomOut, Layers, Route, RotateCcw, X, Shield, Zap, Server, Database, Globe, Cpu, Activity, RefreshCw, Map as MapIcon } from "lucide-react";
 import type { Camera, Ant, PheromoneSegment, TooltipState, LayerType, ColonyNode, ColonyConnection } from "./types";
 import { NODES, CONNECTIONS, FEATURE_TRAILS } from "./data";
 
@@ -1357,7 +1357,7 @@ const AntColonyHero = () => {
             onClick={() => setShowLegend(true)}
             className="h-8 px-3 rounded-lg bg-card/80 backdrop-blur-sm border border-border/50 flex items-center gap-1.5 text-[10px] font-medium text-muted-foreground hover:text-foreground hover:bg-card transition-colors"
           >
-            <Map className="w-3.5 h-3.5" />
+            <MapIcon className="w-3.5 h-3.5" />
             Legend
           </button>
         ) : (
