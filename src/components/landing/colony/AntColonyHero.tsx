@@ -321,6 +321,8 @@ const AntColonyHero = () => {
   const [activeTrail, setActiveTrail] = useState<string | null>(null);
   const [showLayerMenu, setShowLayerMenu] = useState(false);
   const [showTrailMenu, setShowTrailMenu] = useState(false);
+  const [showTeamMenu, setShowTeamMenu] = useState(false);
+  const [activeTeam, setActiveTeam] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [selectedNode, setSelectedNode] = useState<ColonyNode | null>(null);
   const [selectedKind, setSelectedKind] = useState<string | null>(null);
