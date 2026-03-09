@@ -1696,7 +1696,7 @@ const AntColonyHero = () => {
                   {LAYER_OPTIONS.map(opt => (
                     <button
                       key={opt.key}
-                      onClick={() => { setActiveLayer(opt.key); setShowLayerMenu(false); }}
+                      onClick={() => { setActiveLayer(opt.key); setShowLayerMenu(false); if (opt.key !== "ownership") { setActiveTeam(null); setShowTeamMenu(false); } }}
                       className={`w-full text-left px-3 py-1.5 text-[11px] transition-colors ${
                         activeLayer === opt.key ? "text-accent font-semibold bg-accent/5" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
                       }`}
