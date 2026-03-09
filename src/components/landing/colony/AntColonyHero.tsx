@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback, useState, useMemo } from "react";
-import { ZoomIn, ZoomOut, Layers, Route, RotateCcw, X, Shield, Zap, Server, Database, Globe, Cpu, Activity, RefreshCw, Map as MapIcon } from "lucide-react";
+import { ZoomIn, ZoomOut, Layers, Route, RotateCcw, X, Shield, Zap, Server, Database, Globe, Cpu, Activity, RefreshCw, Map as MapIcon, Users } from "lucide-react";
 import type { Camera, Ant, PheromoneSegment, TooltipState, LayerType, ColonyNode, ColonyConnection } from "./types";
 import { NODES, CONNECTIONS, FEATURE_TRAILS } from "./data";
 
@@ -321,6 +321,8 @@ const AntColonyHero = () => {
   const [activeTrail, setActiveTrail] = useState<string | null>(null);
   const [showLayerMenu, setShowLayerMenu] = useState(false);
   const [showTrailMenu, setShowTrailMenu] = useState(false);
+  const [showTeamMenu, setShowTeamMenu] = useState(false);
+  const [activeTeam, setActiveTeam] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [selectedNode, setSelectedNode] = useState<ColonyNode | null>(null);
   const [selectedKind, setSelectedKind] = useState<string | null>(null);
@@ -367,6 +369,28 @@ const AntColonyHero = () => {
   }, [trailData]);
 
   const trailNodeIds = useMemo(() => trailData ? new Set(trailData.path) : new Set<string>(), [trailData]);
+
+  // ── Unique teams ──
+  const uniqueTeams = useMemo(() => {
+    const teams = new Set<string>();
+    NODES.forEach(n => { if (n.owner) teams.add(n.owner); });
+    return Array.from(teams).sort();
+  }, []);
+
+  // ── Team node/connection filtering ──
+  const teamNodeIds = useMemo(() => {
+    if (!activeTeam) return new Set<string>();
+    return new Set(NODES.filter(n => n.owner === activeTeam).map(n => n.id));
+  }, [activeTeam]);
+
+  const teamConnIds = useMemo(() => {
+    if (!activeTeam || teamNodeIds.size === 0) return new Set<string>();
+    const ids = new Set<string>();
+    CONNECTIONS.forEach(c => {
+      if (teamNodeIds.has(c.from) || teamNodeIds.has(c.to)) ids.add(c.id);
+    });
+    return ids;
+  }, [activeTeam, teamNodeIds]);
 
   // ── Resize ──
   const centerCamera = useCallback((w: number, h: number) => {
@@ -537,6 +561,7 @@ const AntColonyHero = () => {
 
       const isHovered = hovConn === conn.id || hovNode === conn.from || hovNode === conn.to;
       const isTrail = trailConnIds.has(conn.id);
+      const isTeamConn = teamConnIds.has(conn.id);
       const style = CONN_STYLES[conn.kind] ?? CONN_STYLES.api;
 
       ctx.beginPath();
@@ -605,7 +630,8 @@ const AntColonyHero = () => {
           ctx.setLineDash(style.dash.map(d => d * zoom));
           ctx.strokeStyle = style.color;
           ctx.lineWidth = (style.width ?? 1) * zoom;
-          ctx.globalAlpha = activeTrail ? 0.15 : (isDark ? 0.5 : 0.65);
+          const connDimmed = (activeTrail && !isTrail) || (activeTeam && !isTeamConn);
+          ctx.globalAlpha = connDimmed ? 0.15 : (isDark ? 0.5 : 0.65);
           ctx.stroke();
         }
         ctx.globalAlpha = 1;
@@ -792,7 +818,8 @@ const AntColonyHero = () => {
       const sz = getNodeSize(node);
       const isHov = hovNode === node.id;
       const isTrail = trailNodeIds.has(node.id);
-      const dimmed = activeTrail && !isTrail && !isHov;
+      const isTeamNode = teamNodeIds.has(node.id);
+      const dimmed = (activeTrail && !isTrail && !isHov) || (activeTeam && !isTeamNode && !isHov);
       const kindStyle = getKindStyle(PAL, node.kind);
       const pulse = Math.sin(t * 1.8 + node.x * 10 + node.y * 7) * 0.08 + 0.92;
 
@@ -1032,7 +1059,7 @@ const AntColonyHero = () => {
     vignetteB.addColorStop(1, PAL.vignetteColor);
     ctx.fillStyle = vignetteB;
     ctx.fillRect(0, h - 50, w, 50);
-  }, [visibleNodes, visibleConns, worldToScreen, activeTrail, activeLayer, trailConnIds, trailNodeIds, trailData, isMobile, PAL, CONN_STYLES, isDark]);
+  }, [visibleNodes, visibleConns, worldToScreen, activeTrail, activeLayer, trailConnIds, trailNodeIds, trailData, isMobile, PAL, CONN_STYLES, isDark, activeTeam, teamNodeIds, teamConnIds]);
 
   // ── Hit testing ──
   const hitTest = useCallback((sx: number, sy: number) => {
@@ -1658,7 +1685,7 @@ const AntColonyHero = () => {
           <>
             <div className="relative">
               <button
-                onClick={() => { setShowLayerMenu(!showLayerMenu); setShowTrailMenu(false); }}
+                onClick={() => { setShowLayerMenu(!showLayerMenu); setShowTrailMenu(false); setShowTeamMenu(false); }}
                 className="h-8 px-3 rounded-md bg-card/80 backdrop-blur-sm border border-border flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-card transition-colors"
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -1683,7 +1710,7 @@ const AntColonyHero = () => {
 
             <div className="relative">
               <button
-                onClick={() => { setShowTrailMenu(!showTrailMenu); setShowLayerMenu(false); }}
+                onClick={() => { setShowTrailMenu(!showTrailMenu); setShowLayerMenu(false); setShowTeamMenu(false); }}
                 className={`h-8 px-3 rounded-md backdrop-blur-sm border flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
                   !activeTrail ? "bg-card/80 border-border text-muted-foreground hover:text-foreground hover:bg-card" : ""
                 }`}
@@ -1717,6 +1744,51 @@ const AntColonyHero = () => {
                       {trail.name}
                     </button>
                   ))}
+                </div>
+              )}
+            </div>
+
+            <div className="relative">
+              <button
+                onClick={() => { setShowTeamMenu(!showTeamMenu); setShowLayerMenu(false); setShowTrailMenu(false); }}
+                className={`h-8 px-3 rounded-md backdrop-blur-sm border flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
+                  !activeTeam ? "bg-card/80 border-border text-muted-foreground hover:text-foreground hover:bg-card" : ""
+                }`}
+                style={activeTeam ? {
+                  borderColor: getTeamColor(activeTeam).border,
+                  backgroundColor: getTeamColor(activeTeam).bg,
+                } : undefined}
+              >
+                <Users className="w-3.5 h-3.5 shrink-0" style={activeTeam ? { color: getTeamColor(activeTeam).text } : undefined} />
+                <span className="hidden sm:inline" style={activeTeam ? { color: getTeamColor(activeTeam).text } : undefined}>
+                  {activeTeam ?? "Teams"}
+                </span>
+              </button>
+              {showTeamMenu && (
+                <div className="absolute top-full left-0 mt-1 py-1 rounded-lg bg-card/95 backdrop-blur-sm border border-border shadow-xl min-w-[180px] max-h-[300px] overflow-y-auto">
+                  <button
+                    onClick={() => { setActiveTeam(null); setShowTeamMenu(false); }}
+                    className={`w-full text-left px-3 py-1.5 text-[11px] transition-colors ${
+                      !activeTeam ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                    }`}
+                  >
+                    All teams
+                  </button>
+                  {uniqueTeams.map(team => {
+                    const teamColor = getTeamColor(team);
+                    return (
+                      <button
+                        key={team}
+                        onClick={() => { setActiveTeam(team); setShowTeamMenu(false); }}
+                        className={`w-full text-left px-3 py-1.5 text-[11px] flex items-center gap-2 transition-colors ${
+                          activeTeam === team ? "font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                        }`}
+                      >
+                        <span className="w-2 h-2 rounded-full shrink-0" style={{ background: teamColor.text }} />
+                        <span style={activeTeam === team ? { color: teamColor.text } : undefined}>{team}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               )}
             </div>
