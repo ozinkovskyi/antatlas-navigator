@@ -1340,11 +1340,21 @@ const AntColonyHero = () => {
                       {tooltip.kind.replace("-", " ")}
                     </span>
                   )}
-                  {tooltip.owner && (
-                    <span className="text-[9px] px-1.5 py-[2px] rounded-md bg-accent/10 text-accent font-medium">
-                      {tooltip.owner}
-                    </span>
-                  )}
+                  {tooltip.owner && (() => {
+                    const teamColor = getTeamColor(tooltip.owner);
+                    return (
+                      <span 
+                        className="text-[9px] px-1.5 py-[2px] rounded-md font-medium"
+                        style={{ 
+                          background: teamColor.bg, 
+                          color: teamColor.text,
+                          border: `1px solid ${teamColor.border}`
+                        }}
+                      >
+                        {tooltip.owner}
+                      </span>
+                    );
+                  })()}
                 </div>
 
                 {/* Description */}
