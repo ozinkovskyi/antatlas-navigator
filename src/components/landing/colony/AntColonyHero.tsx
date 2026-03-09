@@ -549,6 +549,7 @@ const AntColonyHero = () => {
       const n1 = NODE_MAP.get(conn.from);
       const n2 = NODE_MAP.get(conn.to);
       if (!n1 || !n2) continue;
+      if (activeTeam && !teamConnIds.has(conn.id)) continue;
 
       const p1 = getNodePos(conn.from);
       const p2 = getNodePos(conn.to);
@@ -630,7 +631,7 @@ const AntColonyHero = () => {
           ctx.setLineDash(style.dash.map(d => d * zoom));
           ctx.strokeStyle = style.color;
           ctx.lineWidth = (style.width ?? 1) * zoom;
-          const connDimmed = (activeTrail && !isTrail) || (activeTeam && !isTeamConn);
+          const connDimmed = activeTrail && !isTrail;
           ctx.globalAlpha = connDimmed ? 0.15 : (isDark ? 0.5 : 0.65);
           ctx.stroke();
         }
@@ -814,12 +815,12 @@ const AntColonyHero = () => {
 
     // ── Nodes ──
     for (const node of nodes) {
+      if (activeTeam && !teamNodeIds.has(node.id)) continue;
       const sp = getNodePos(node.id);
       const sz = getNodeSize(node);
       const isHov = hovNode === node.id;
       const isTrail = trailNodeIds.has(node.id);
-      const isTeamNode = teamNodeIds.has(node.id);
-      const dimmed = (activeTrail && !isTrail && !isHov) || (activeTeam && !isTeamNode && !isHov);
+      const dimmed = (activeTrail && !isTrail && !isHov);
       const kindStyle = getKindStyle(PAL, node.kind);
       const pulse = Math.sin(t * 1.8 + node.x * 10 + node.y * 7) * 0.08 + 0.92;
 
@@ -1696,7 +1697,7 @@ const AntColonyHero = () => {
                   {LAYER_OPTIONS.map(opt => (
                     <button
                       key={opt.key}
-                      onClick={() => { setActiveLayer(opt.key); setShowLayerMenu(false); }}
+                      onClick={() => { setActiveLayer(opt.key); setShowLayerMenu(false); if (opt.key !== "ownership") { setActiveTeam(null); setShowTeamMenu(false); } }}
                       className={`w-full text-left px-3 py-1.5 text-[11px] transition-colors ${
                         activeLayer === opt.key ? "text-accent font-semibold bg-accent/5" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
                       }`}
@@ -1748,50 +1749,52 @@ const AntColonyHero = () => {
               )}
             </div>
 
-            <div className="relative">
-              <button
-                onClick={() => { setShowTeamMenu(!showTeamMenu); setShowLayerMenu(false); setShowTrailMenu(false); }}
-                className={`h-8 px-3 rounded-md backdrop-blur-sm border flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
-                  !activeTeam ? "bg-card/80 border-border text-muted-foreground hover:text-foreground hover:bg-card" : ""
-                }`}
-                style={activeTeam ? {
-                  borderColor: getTeamColor(activeTeam).border,
-                  backgroundColor: getTeamColor(activeTeam).bg,
-                } : undefined}
-              >
-                <Users className="w-3.5 h-3.5 shrink-0" style={activeTeam ? { color: getTeamColor(activeTeam).text } : undefined} />
-                <span className="hidden sm:inline" style={activeTeam ? { color: getTeamColor(activeTeam).text } : undefined}>
-                  {activeTeam ?? "Teams"}
-                </span>
-              </button>
-              {showTeamMenu && (
-                <div className="absolute top-full left-0 mt-1 py-1 rounded-lg bg-card/95 backdrop-blur-sm border border-border shadow-xl min-w-[180px] max-h-[300px] overflow-y-auto">
-                  <button
-                    onClick={() => { setActiveTeam(null); setShowTeamMenu(false); }}
-                    className={`w-full text-left px-3 py-1.5 text-[11px] transition-colors ${
-                      !activeTeam ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                    }`}
-                  >
-                    All teams
-                  </button>
-                  {uniqueTeams.map(team => {
-                    const teamColor = getTeamColor(team);
-                    return (
-                      <button
-                        key={team}
-                        onClick={() => { setActiveTeam(team); setShowTeamMenu(false); }}
-                        className={`w-full text-left px-3 py-1.5 text-[11px] flex items-center gap-2 transition-colors ${
-                          activeTeam === team ? "font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                        }`}
-                      >
-                        <span className="w-2 h-2 rounded-full shrink-0" style={{ background: teamColor.text }} />
-                        <span style={activeTeam === team ? { color: teamColor.text } : undefined}>{team}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+            {activeLayer === "ownership" && (
+              <div className="relative">
+                <button
+                  onClick={() => { setShowTeamMenu(!showTeamMenu); setShowLayerMenu(false); setShowTrailMenu(false); }}
+                  className={`h-8 px-3 rounded-md backdrop-blur-sm border flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
+                    !activeTeam ? "bg-card/80 border-border text-muted-foreground hover:text-foreground hover:bg-card" : ""
+                  }`}
+                  style={activeTeam ? {
+                    borderColor: getTeamColor(activeTeam).border,
+                    backgroundColor: getTeamColor(activeTeam).bg,
+                  } : undefined}
+                >
+                  <Users className="w-3.5 h-3.5 shrink-0" style={activeTeam ? { color: getTeamColor(activeTeam).text } : undefined} />
+                  <span className="hidden sm:inline" style={activeTeam ? { color: getTeamColor(activeTeam).text } : undefined}>
+                    {activeTeam ?? "Teams"}
+                  </span>
+                </button>
+                {showTeamMenu && (
+                  <div className="absolute top-full left-0 mt-1 py-1 rounded-lg bg-card/95 backdrop-blur-sm border border-border shadow-xl min-w-[180px] max-h-[300px] overflow-y-auto">
+                    <button
+                      onClick={() => { setActiveTeam(null); setShowTeamMenu(false); }}
+                      className={`w-full text-left px-3 py-1.5 text-[11px] transition-colors ${
+                        !activeTeam ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                      }`}
+                    >
+                      All teams
+                    </button>
+                    {uniqueTeams.map(team => {
+                      const teamColor = getTeamColor(team);
+                      return (
+                        <button
+                          key={team}
+                          onClick={() => { setActiveTeam(team); setShowTeamMenu(false); }}
+                          className={`w-full text-left px-3 py-1.5 text-[11px] flex items-center gap-2 transition-colors ${
+                            activeTeam === team ? "font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                          }`}
+                        >
+                          <span className="w-2 h-2 rounded-full shrink-0" style={{ background: teamColor.text }} />
+                          <span style={activeTeam === team ? { color: teamColor.text } : undefined}>{team}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
           </>
         )}
       </div>
