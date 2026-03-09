@@ -93,5 +93,17 @@ export interface TooltipState {
   x: number;
   y: number;
   text: string;
-  subtext?: string;
+  entityType?: "node" | "connection";
+  kind?: string;
+  owner?: string;
+  description?: string;
+  tech?: string[];
+  trails?: string[];
+  connectionsIn?: number;
+  connectionsOut?: number;
+  accentColor?: string;
+  connKind?: string;
+  fromLabel?: string;
+  toLabel?: string;
+  direction?: ConnectionDirection;
 }
