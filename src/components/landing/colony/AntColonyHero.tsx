@@ -370,6 +370,28 @@ const AntColonyHero = () => {
 
   const trailNodeIds = useMemo(() => trailData ? new Set(trailData.path) : new Set<string>(), [trailData]);
 
+  // ── Unique teams ──
+  const uniqueTeams = useMemo(() => {
+    const teams = new Set<string>();
+    NODES.forEach(n => { if (n.owner) teams.add(n.owner); });
+    return Array.from(teams).sort();
+  }, []);
+
+  // ── Team node/connection filtering ──
+  const teamNodeIds = useMemo(() => {
+    if (!activeTeam) return new Set<string>();
+    return new Set(NODES.filter(n => n.owner === activeTeam).map(n => n.id));
+  }, [activeTeam]);
+
+  const teamConnIds = useMemo(() => {
+    if (!activeTeam || teamNodeIds.size === 0) return new Set<string>();
+    const ids = new Set<string>();
+    CONNECTIONS.forEach(c => {
+      if (teamNodeIds.has(c.from) || teamNodeIds.has(c.to)) ids.add(c.id);
+    });
+    return ids;
+  }, [activeTeam, teamNodeIds]);
+
   // ── Resize ──
   const centerCamera = useCallback((w: number, h: number) => {
     const contentCenterX = 0.5 * w;
