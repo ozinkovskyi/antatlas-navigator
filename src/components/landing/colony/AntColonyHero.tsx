@@ -1289,31 +1289,108 @@ const AntColonyHero = () => {
       {/* Tooltip */}
       {tooltip.visible && (
         <div
-          className="absolute pointer-events-none z-30 px-3 py-2 rounded-lg border border-border bg-card/95 backdrop-blur-sm shadow-lg transition-opacity duration-150 max-w-[280px]"
-          style={{ left: tooltip.x, top: tooltip.y, transform: "translate(-50%, -100%)" }}
+          className="absolute pointer-events-none z-30 rounded-xl border border-border/80 bg-card/95 backdrop-blur-md shadow-2xl transition-all duration-150 ease-out"
+          style={{
+            left: Math.min(Math.max(tooltip.x, 160), sizeRef.current.w - 160),
+            top: tooltip.y,
+            transform: "translate(-50%, -100%)",
+            maxWidth: 320,
+            minWidth: 200,
+          }}
         >
-          <p className="text-xs font-semibold text-foreground whitespace-nowrap">{tooltip.text}</p>
-          {tooltip.subtext && tooltip.subtext.split("\n").map((line, i) => (
-            <p key={i} className={`text-[10px] text-muted-foreground mt-0.5 ${i === 0 ? "whitespace-nowrap" : "whitespace-normal leading-tight opacity-80"}`}>{line}</p>
-          ))}
+          {/* Accent top bar */}
+          {tooltip.accentColor && (
+            <div className="h-[3px] rounded-t-xl" style={{ background: tooltip.accentColor }} />
+          )}
+
+          <div className="px-3.5 py-2.5">
+            {/* Header row */}
+            <div className="flex items-center gap-2 mb-1">
+              {tooltip.accentColor && (
+                <span className="w-2 h-2 rounded-full shrink-0" style={{ background: tooltip.accentColor }} />
+              )}
+              <span className="text-xs font-bold text-foreground leading-tight">{tooltip.text}</span>
+            </div>
+
+            {tooltip.entityType === "node" && (
+              <>
+                {/* Kind + Owner badges */}
+                <div className="flex items-center gap-1.5 mb-1.5 flex-wrap">
+                  {tooltip.kind && (
+                    <span className="text-[9px] px-1.5 py-[2px] rounded-md bg-secondary/80 text-muted-foreground font-medium capitalize">
+                      {tooltip.kind.replace("-", " ")}
+                    </span>
+                  )}
+                  {tooltip.owner && (
+                    <span className="text-[9px] px-1.5 py-[2px] rounded-md bg-accent/10 text-accent font-medium">
+                      {tooltip.owner}
+                    </span>
+                  )}
+                </div>
+
+                {/* Description */}
+                {tooltip.description && (
+                  <p className="text-[10px] text-muted-foreground leading-relaxed mb-2 line-clamp-2">
+                    {tooltip.description}
+                  </p>
+                )}
+
+                {/* Tech stack pills */}
+                {tooltip.tech && tooltip.tech.length > 0 && (
+                  <div className="flex flex-wrap gap-1 mb-2">
+                    {tooltip.tech.map((t, i) => (
+                      <span key={i} className="text-[8px] px-1.5 py-[1px] rounded-full bg-secondary/60 text-foreground/70 font-medium border border-border/30">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {/* Stats row */}
+                <div className="flex items-center gap-3 text-[9px] text-muted-foreground">
+                  {(tooltip.connectionsIn !== undefined || tooltip.connectionsOut !== undefined) && (
+                    <span className="flex items-center gap-1">
+                      <span className="opacity-60">⇄</span>
+                      {(tooltip.connectionsIn ?? 0) + (tooltip.connectionsOut ?? 0)} connections
+                    </span>
+                  )}
+                  {tooltip.trails && tooltip.trails.length > 0 && (
+                    <span className="flex items-center gap-1">
+                      <span className="opacity-60">◈</span>
+                      {tooltip.trails.length} trail{tooltip.trails.length > 1 ? "s" : ""}
+                    </span>
+                  )}
+                </div>
+
+                {/* Click hint */}
+                <div className="mt-2 pt-1.5 border-t border-border/40 text-[8px] text-muted-foreground/60 text-center">
+                  Click for full details
+                </div>
+              </>
+            )}
+
+            {tooltip.entityType === "connection" && (
+              <>
+                {/* Flow visualization */}
+                <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground mb-1.5">
+                  <span className="font-medium text-foreground/80">{tooltip.fromLabel}</span>
+                  <span className="text-accent">{tooltip.direction === "bi" ? "⇄" : "→"}</span>
+                  <span className="font-medium text-foreground/80">{tooltip.toLabel}</span>
+                </div>
+                {/* Connection meta */}
+                <div className="flex items-center gap-2 text-[9px] text-muted-foreground">
+                  {tooltip.connKind && (
+                    <span className="px-1.5 py-[1px] rounded-md bg-secondary/60 font-medium uppercase tracking-wide">
+                      {tooltip.connKind}
+                    </span>
+                  )}
+                  <span>{tooltip.direction === "bi" ? "Bidirectional" : "Unidirectional"}</span>
+                </div>
+              </>
+            )}
+          </div>
         </div>
       )}
-
-      {/* Node detail panel */}
-      {selectedNode && (
-        <div className="absolute top-3 left-3 z-40 w-80 max-h-[90%] overflow-y-auto rounded-xl border border-border bg-card/95 backdrop-blur-md shadow-2xl animate-in slide-in-from-left-2 fade-in-0 duration-200 scrollbar-thin">
-          {/* Header */}
-          <div className="sticky top-0 bg-card/95 backdrop-blur-md px-4 py-3 border-b border-border flex items-center justify-between z-10">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full" style={{ background: getKindStyle(PAL, selectedNode.kind).accentColor }} />
-                <h3 className="text-sm font-bold text-foreground">{selectedNode.label}</h3>
-              </div>
-              <div className="flex items-center gap-1.5 mt-0.5 ml-[18px]">
-                <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground font-medium">{selectedNode.kind}</span>
-                {selectedNode.owner && <span className="text-[10px] text-muted-foreground">· {selectedNode.owner}</span>}
-              </div>
-            </div>
             <button
               onClick={() => setSelectedNode(null)}
               className="w-6 h-6 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
