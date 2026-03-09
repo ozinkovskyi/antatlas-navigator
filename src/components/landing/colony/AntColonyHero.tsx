@@ -136,6 +136,25 @@ function getConnStyles(PAL: Palette, isDark: boolean) {
   };
 }
 
+// ─── Team Colors ─────────────────────────────────────────────────────────────
+const TEAM_COLORS: Record<string, { bg: string; text: string; border: string }> = {
+  "Platform Team":      { bg: "hsla(220,80%,62%,0.15)", text: "hsl(220,80%,62%)",  border: "hsla(220,80%,62%,0.3)" },
+  "Commerce Team":      { bg: "hsla(16,85%,56%,0.15)",  text: "hsl(16,85%,56%)",   border: "hsla(16,85%,56%,0.3)" },
+  "Identity Team":      { bg: "hsla(175,65%,48%,0.15)", text: "hsl(175,65%,48%)",  border: "hsla(175,65%,48%,0.3)" },
+  "Discovery Team":     { bg: "hsla(260,65%,60%,0.15)", text: "hsl(260,65%,60%)",  border: "hsla(260,65%,60%,0.3)" },
+  "Growth Team":        { bg: "hsla(38,90%,55%,0.15)",  text: "hsl(38,90%,55%)",   border: "hsla(38,90%,55%,0.3)" },
+  "Data Team":          { bg: "hsla(195,75%,55%,0.15)", text: "hsl(195,75%,55%)",  border: "hsla(195,75%,55%,0.3)" },
+  "Infrastructure Team":{ bg: "hsla(280,60%,55%,0.15)", text: "hsl(280,60%,55%)",  border: "hsla(280,60%,55%,0.3)" },
+  "Internal Tools Team":{ bg: "hsla(330,65%,55%,0.15)", text: "hsl(330,65%,55%)",  border: "hsla(330,65%,55%,0.3)" },
+  "Support Team":       { bg: "hsla(85,55%,52%,0.15)",  text: "hsl(85,55%,52%)",   border: "hsla(85,55%,52%,0.3)" },
+  "External":           { bg: "hsla(45,80%,50%,0.15)",  text: "hsl(45,80%,50%)",   border: "hsla(45,80%,50%,0.3)" },
+};
+
+function getTeamColor(owner: string | undefined) {
+  if (!owner) return { bg: "hsla(220,15%,50%,0.1)", text: "hsl(220,15%,55%)", border: "hsla(220,15%,50%,0.2)" };
+  return TEAM_COLORS[owner] ?? { bg: "hsla(220,15%,50%,0.1)", text: "hsl(220,15%,55%)", border: "hsla(220,15%,50%,0.2)" };
+}
+
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 function quadBezier(ax: number, ay: number, cx: number, cy: number, bx: number, by: number, t: number) {
