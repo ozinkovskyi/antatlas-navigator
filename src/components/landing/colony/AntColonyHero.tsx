@@ -815,12 +815,12 @@ const AntColonyHero = () => {
 
     // ── Nodes ──
     for (const node of nodes) {
+      if (activeTeam && !teamNodeIds.has(node.id)) continue;
       const sp = getNodePos(node.id);
       const sz = getNodeSize(node);
       const isHov = hovNode === node.id;
       const isTrail = trailNodeIds.has(node.id);
-      const isTeamNode = teamNodeIds.has(node.id);
-      const dimmed = (activeTrail && !isTrail && !isHov) || (activeTeam && !isTeamNode && !isHov);
+      const dimmed = (activeTrail && !isTrail && !isHov);
       const kindStyle = getKindStyle(PAL, node.kind);
       const pulse = Math.sin(t * 1.8 + node.x * 10 + node.y * 7) * 0.08 + 0.92;
 
