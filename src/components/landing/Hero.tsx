@@ -70,27 +70,27 @@ const Hero = () => (
 
           {/* Title */}
           <h1
-            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-none mb-5 md:mb-6 animate-fade-in-up shimmer-text"
+            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-none mb-3 md:mb-4 animate-fade-in-up shimmer-text"
             style={{ fontFamily: "'Clash Display', 'Lexend', system-ui, sans-serif", animationDelay: "0.05s" }}
           >
             Ant<span className="text-accent">Atlas</span>
           </h1>
 
-          {/* Tagline */}
+          {/* Accent subtitle */}
           <p
             className="text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-accent mb-5 md:mb-6 animate-fade-in-up"
-            style={{ fontFamily: "'Clash Display', 'Lexend', system-ui, sans-serif", animationDelay: "0.15s" }}
+            style={{ fontFamily: "'Clash Display', 'Lexend', system-ui, sans-serif", animationDelay: "0.12s" }}
           >
-            The map your codebase deserves.
+            Living architecture map for distributed engineering teams
           </p>
 
-          {/* Description */}
+          {/* Subheadline */}
           <p
-            className="text-base md:text-lg text-muted-foreground max-w-lg mx-auto mb-10 md:mb-12 leading-relaxed animate-fade-in-up"
-            style={{ animationDelay: "0.25s" }}
+            className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-8 md:mb-10 leading-relaxed animate-fade-in-up"
+            style={{ animationDelay: "0.2s" }}
           >
-            A living, auto-updated map of your architecture and feature flows.
-            Synced to Confluence daily — no more stale docs or guesswork.
+            From your repos and specs to an always-current system map, feature trails, and PR-reviewed
+            Confluence docs.
           </p>
 
           {/* CTA */}
@@ -100,13 +100,21 @@ const Hero = () => (
           >
             <Button variant="accent" className="px-6 py-2.5 h-auto text-sm font-semibold rounded-lg shadow-[0_0_30px_hsl(var(--neon-accent)/0.3)] hover:shadow-[0_0_50px_hsl(var(--neon-accent)/0.5)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 group" asChild>
               <a href="#pilot">
-                Request Demo
+                Join the 2-week pilot
                 <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </Button>
-            <p className="text-xs text-muted-foreground/60 mt-6 tracking-wide">
-              Free 2-week pilot · No credit card · Read-only access
+            <p className="text-xs text-muted-foreground/60 mt-4 tracking-wide">
+              Free 2-week pilot · Early-access cohort · Read-only repo access
             </p>
+            <div className="mt-3">
+              <a
+                href="#sample-map"
+                className="text-xs md:text-sm text-muted-foreground/80 hover:text-foreground transition-colors underline-offset-4 hover:underline"
+              >
+                Prefer to look around first? See a sample system map
+              </a>
+            </div>
           </div>
         </div>
       </div>

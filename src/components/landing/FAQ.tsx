@@ -27,8 +27,16 @@ const faqs = [
     a: "Your code never leaves your infrastructure during analysis. The generated knowledge graph and documentation are stored in your configured destination (Confluence, Git). We don't retain source code.",
   },
   {
+    q: "Which stacks do you support today?",
+    a: "AntAtlas works with any stack where architecture is described in code and specs — we are not tied to specific languages or frameworks. If you have Git repos and machine-readable contracts, configuration, or manifests that describe services and dependencies, we can build a map; mention any unusual parts of your setup in your pilot request so we can advise on coverage.",
+  },
+  {
+    q: "How early is AntAtlas?",
+    a: "We are pre-GA and running hands-on pilots with a small number of teams. Expect a real product with some rough edges, direct access to the founder, and a say in what we build next.",
+  },
+  {
     q: "What does pricing look like?",
-    a: "Platform subscription based on number of repos, plus AI analysis credits based on sync frequency. The 2-week pilot is completely free. Contact us for a tailored quote.",
+    a: "Platform subscription based on the number of connected repos, plus analysis runs based on sync frequency. The 2-week pilot is completely free while we're in early access. Contact us for a tailored quote.",
   },
 ];
 

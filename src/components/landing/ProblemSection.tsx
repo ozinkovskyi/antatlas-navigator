@@ -39,13 +39,12 @@ const ProblemSection = () => (
           The problem
         </p>
         <h2 className="heading-lg mb-4">
-          Distributed systems are powerful.
-          <br />
-          Understanding them shouldn't be.
+          Your system changes faster than your diagrams.
         </h2>
         <p className="body-md text-muted-foreground">
-          APM tools show runtime traffic. Wikis show last quarter's design. Neither gives you the full,
-          current picture.
+          Distributed systems are powerful, most teams run them on tribal knowledge and stale Confluence
+          pages. APM shows runtime traffic. Wikis show last quarter&apos;s design. Neither gives you a
+          current, navigable map of how everything fits together.
         </p>
       </div>
 

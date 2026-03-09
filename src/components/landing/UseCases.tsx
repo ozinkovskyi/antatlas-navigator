@@ -4,27 +4,27 @@ const cases = [
   {
     icon: UserPlus,
     title: "Onboarding",
-    desc: "New engineers explore the system map instead of reading outdated wikis. Onboarding time drops from weeks to days.",
+    desc: "New engineers explore a live system map and feature trails instead of hunting through outdated wikis. Onboarding time drops from weeks to days.",
   },
   {
     icon: Siren,
     title: "Incident response",
-    desc: "See the blast radius instantly. Know who owns the affected services and what depends on them.",
+    desc: "See the blast radius instantly: affected services, downstream dependencies, and owning teams in one place.",
   },
   {
     icon: GitCompare,
     title: "Change impact analysis",
-    desc: "Before shipping, trace downstream consumers and contracts that could break. Fewer surprises in production.",
+    desc: "Before merging, trace downstream consumers and contracts a change can break. Fewer surprises in production.",
   },
   {
     icon: Handshake,
     title: "Cross-team alignment",
-    desc: "Feature Trails show exactly which teams are involved in a cross-cutting change — no more 'who owns this?' meetings.",
+    desc: "Feature Trails show exactly which teams and services are in scope for a cross-cutting change — no more 'who owns this?' meetings.",
   },
   {
     icon: ArrowRightLeft,
     title: "Migration & refactoring",
-    desc: "Visualize what connects to the service you're replacing. Plan migrations with confidence, not hope.",
+    desc: "Visualize everything connected to the service you're replacing before you touch a line of code. Plan migrations with confidence, not hope.",
   },
 ];
 

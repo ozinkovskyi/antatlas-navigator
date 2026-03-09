@@ -4,10 +4,10 @@ const pillars = [
   {
     icon: Map,
     title: "Living System Map",
-    subtitle: "Zoomable, layered, always current.",
+    subtitle: "A zoomable view of your services, data stores, and dependencies.",
     bullets: [
-      "Services, microfrontends, APIs, events, and data stores — all connected.",
-      "Switch layers: architecture, API contracts, event flows, ownership.",
+      "Services, microfrontends, APIs, events, and data stores — all connected in one graph.",
+      "Switch layers to see architecture, team ownership, domains, and contracts.",
       "Hover to highlight paths. Click to see owners, contracts, and runbooks.",
     ],
     mockLabel: "Architecture layer → API layer → Ownership layer",
@@ -16,11 +16,11 @@ const pillars = [
   {
     icon: Route,
     title: "Feature Trails",
-    subtitle: "Trace any feature end-to-end.",
+    subtitle: "End-to-end flows across frontends, services, and events.",
     bullets: [
-      "Map a feature across microfrontends and backend services automatically.",
-      "Auto-generate sequence diagrams, contract dependencies, and ownership.",
-      "Know exactly what breaks or needs updating before you ship.",
+      "Trace a feature from the UI through gateways, services, and event streams.",
+      "Generate sequence diagrams and dependency views from the same underlying graph.",
+      "Know which teams, services, and contracts are in scope before you ship a change.",
     ],
     mockLabel: "Checkout flow: MFE → API Gateway → Order Service → Payment → Events",
     accent: true,
@@ -28,11 +28,11 @@ const pillars = [
   {
     icon: RefreshCcw,
     title: "Auto-Updated Docs & PR Workflow",
-    subtitle: "Docs that update themselves — with your approval.",
+    subtitle: "Docs that update when your code does — with your approval.",
     bullets: [
-      "Daily or scheduled sync detects changes in repos and specs.",
-      "Drift detection shows what changed, where, and why.",
-      "Updates are proposed via PR — reviewable, traceable, linked to sources.",
+      "Scheduled analysis detects changes in repos and specs that affect the architecture graph.",
+      "Drift detection shows what changed, where, and which diagrams/docs are impacted.",
+      "Updates are proposed via PR — reviewable, traceable, and linked back to source files.",
     ],
     mockLabel: "3 changes detected → PR #412 opened → Confluence synced",
     accent: false,
@@ -46,10 +46,10 @@ const ProductPillars = () => (
         <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
           Product
         </p>
-        <h2 className="heading-lg mb-4">Three pillars. One source of truth.</h2>
+        <h2 className="heading-lg mb-4">One code-driven graph. Three views.</h2>
         <p className="body-md text-muted-foreground">
-          AntAtlas combines design-time intelligence, docs-as-code, and a feature registry into
-          a single navigable map.
+          AntAtlas reads your repos and specs to build a single architecture graph. On top of it, you get a
+          living system map, feature trails, and auto-updated documentation where your teams already look.
         </p>
       </div>
 
@@ -99,8 +99,9 @@ const ProductPillars = () => (
       <div className="mt-20 text-center surface-card p-8 max-w-2xl mx-auto">
         <p className="text-sm font-semibold mb-2">Integrations</p>
         <p className="text-sm text-muted-foreground">
-          Confluence (primary), GitHub / GitLab, Backstage, Compass, and more.
-          Connect repos, OpenAPI / AsyncAPI specs, IaC configs, and MFE manifests.
+          Confluence as the primary destination, plus GitHub / GitLab, Backstage, Compass, and more. AntAtlas
+          reads from your repos and machine-readable contracts and configuration, then pushes maps and
+          metadata into the tools your teams already use.
         </p>
       </div>
     </div>

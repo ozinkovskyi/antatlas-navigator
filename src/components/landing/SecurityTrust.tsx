@@ -1,10 +1,10 @@
 import { ShieldCheck, Eye, ClipboardCheck, Lock } from "lucide-react";
 
 const items = [
-  { icon: Eye, title: "Read-only access", desc: "AntAtlas only reads your repos and specs. No write access, no runtime agents." },
-  { icon: Lock, title: "Least privilege", desc: "Fine-grained permissions per repo. You control exactly what we can see." },
-  { icon: ClipboardCheck, title: "Approval-based updates", desc: "Every documentation change goes through a PR. Nothing is published without your review." },
-  { icon: ShieldCheck, title: "Audit trail", desc: "Full history of what was detected, proposed, and published — linked to source commits." },
+  { icon: Eye, title: "Read-only access", desc: "AntAtlas only reads your repos and specs. No write access to your code, no agents on your clusters." },
+  { icon: Lock, title: "Least privilege", desc: "Fine-grained permissions per repo and path. You control exactly what AntAtlas can see." },
+  { icon: ClipboardCheck, title: "Approval-based updates", desc: "Every documentation change is proposed via PR. Nothing is published without your review." },
+  { icon: ShieldCheck, title: "Audit trail", desc: "Full history of what was detected, proposed, and published — all linked back to source files and commits." },
 ];
 
 const SecurityTrust = () => (
@@ -14,9 +14,10 @@ const SecurityTrust = () => (
         <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
           Security & trust
         </p>
-        <h2 className="heading-lg mb-4">Enterprise-ready by design</h2>
+        <h2 className="heading-lg mb-4">Designed for cautious platform and security teams</h2>
         <p className="body-md text-muted-foreground">
-          No hidden changes. No hallucinated docs. Every update is traceable, reviewable, and linked to sources.
+          No hidden changes. No hallucinated docs. Every update is traceable, reviewable, and linked to real
+          sources you can inspect.
         </p>
       </div>
 

@@ -2,7 +2,6 @@ import Navbar from "@/components/landing/Navbar";
 import Hero from "@/components/landing/Hero";
 import AntColonyHero from "@/components/landing/colony/AntColonyHero";
 import StarsBackground from "@/components/landing/StarsBackground";
-import VideoDemo from "@/components/landing/VideoDemo";
 import ProblemSection from "@/components/landing/ProblemSection";
 import ProductPillars from "@/components/landing/ProductPillars";
 import HowItWorks from "@/components/landing/HowItWorks";
@@ -25,17 +24,20 @@ const Index = () => {
     <div className="relative z-10">
     <Navbar />
     <Hero />
-    <section className="py-12 md:py-20">
+    <ProblemSection />
+    <ProductPillars />
+    <section className="py-12 md:py-20" id="sample-map">
       <div className="container-wide">
         <div className="text-center mb-8 md:mb-10">
           <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
-            Interactive map
+            Sample system map
           </p>
           <h2 className="heading-lg mb-4">
-            Explore your system
+            What AntAtlas looks like on a demo system
           </h2>
           <p className="body-md text-muted-foreground max-w-xl mx-auto">
-            Drag to pan, pinch or Ctrl+scroll to zoom. Click nodes to see feature trails and ownership.
+            This interactive map represents how AntAtlas maps a sample e-commerce architecture from demo
+            repos. In a 2-week pilot, we build a similar living map for your own system.
           </p>
         </div>
         <div className="relative max-w-5xl mx-auto animate-fade-in-up">
@@ -43,9 +45,6 @@ const Index = () => {
         </div>
       </div>
     </section>
-    <VideoDemo />
-    <ProblemSection />
-    <ProductPillars />
     <HowItWorks />
     <UseCases />
     <SecurityTrust />

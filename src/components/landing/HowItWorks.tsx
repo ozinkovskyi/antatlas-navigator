@@ -2,27 +2,27 @@ const steps = [
   {
     num: "01",
     title: "Connect your repos & specs",
-    desc: "Point AntAtlas at your Git repos, OpenAPI / AsyncAPI specs, IaC configs, and MFE manifests. Read-only access.",
+    desc: "Give AntAtlas read-only access to the Git repos and OpenAPI / AsyncAPI specs, IaC configs, and MFE manifests that describe your system.",
   },
   {
     num: "02",
-    title: "Build the knowledge graph",
-    desc: "AntAtlas parses your codebase and builds a graph of entities: services, APIs, events, data stores, frontends, and their relationships.",
+    title: "Build the architecture graph",
+    desc: "AntAtlas parses those sources to identify services, APIs, events, data stores, frontends, and the relationships between them.",
   },
   {
     num: "03",
-    title: "Generate diagrams & docs",
-    desc: "C4 diagrams, sequence diagrams, and structured documentation are generated automatically — searchable and navigable like a map.",
+    title: "Generate maps and docs",
+    desc: "System maps, feature trails, C4 diagrams, sequence diagrams, and structured documentation are generated from the same underlying graph.",
   },
   {
     num: "04",
-    title: "Daily refresh via PR",
-    desc: "Scheduled syncs detect changes and propose updates via a PR. Reviewable, traceable, linked to source commits and specs.",
+    title: "Detect drift & open PRs",
+    desc: "On a schedule, AntAtlas detects changes that affect the architecture graph and proposes updates via PRs you can diff and comment on.",
   },
   {
     num: "05",
     title: "Publish to Confluence",
-    desc: "Approved changes are synced to your Confluence workspace. Your team always has the current truth, where they already look.",
+    desc: "Once approved, updated diagrams and docs are synced into your Confluence workspace so teams always see the current state.",
   },
 ];
 
@@ -33,9 +33,9 @@ const HowItWorks = () => (
         <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
           How it works
         </p>
-        <h2 className="heading-lg mb-4">From repos to living docs in 5 steps</h2>
+        <h2 className="heading-lg mb-4">From repos to a living architecture map in 5 steps</h2>
         <p className="body-md text-muted-foreground max-w-xl mx-auto">
-          No agents on your servers. No runtime dependencies. Works even without traffic data.
+          No agents on your servers. No runtime dependencies. Works even without runtime traffic data.
         </p>
       </div>
 

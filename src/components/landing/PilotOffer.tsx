@@ -43,16 +43,15 @@ const PilotOffer = () => {
             {/* Left */}
             <div className="p-8 md:p-12 lg:p-16">
               <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
-                Pilot program
+                2-week pilot
               </p>
               <h2 className="heading-lg mb-4">
-                2-week pilot.
-                <br />
-                Real results. Zero risk.
+                See a living map of your own system before you commit.
               </h2>
               <p className="body-md text-muted-foreground mb-8">
-                We'll map your top-level architecture and 3 feature flows — so you can see AntAtlas working on
-                your actual system before committing.
+                We&apos;ll work with your team for 2 weeks to map your top-level architecture and 3 key feature
+                flows, set up Confluence sync, and turn on drift detection — so you see AntAtlas on your real
+                system, not a slide.
               </p>
 
               <div className="space-y-3 mb-8">
@@ -65,7 +64,8 @@ const PilotOffer = () => {
               </div>
 
               <p className="text-xs text-muted-foreground">
-                <strong>Success criteria:</strong> Your team finds and corrects at least 3 documentation gaps within the pilot.
+                <strong>Success criteria:</strong> Your team finds and corrects at least 3 documentation gaps
+                or misunderstandings surfaced by the map within the pilot.
               </p>
             </div>
 
@@ -83,9 +83,10 @@ const PilotOffer = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="w-full space-y-4">
-                  <h3 className="heading-md mb-2">Request a demo</h3>
+                  <h3 className="heading-md mb-2">Apply for a 2-week pilot</h3>
                   <p className="text-sm text-muted-foreground mb-6">
-                    Tell us a bit about your setup. We'll get back within 2 business days.
+                    Tell us a bit about your setup. We&apos;ll review your request and get back within 2
+                    business days.
                   </p>
                   <div className="grid grid-cols-2 gap-4">
                     <Input placeholder="First name" required />
@@ -107,12 +108,12 @@ const PilotOffer = () => {
                     </SelectContent>
                   </Select>
                   <Input placeholder="Number of repos / services (optional)" />
-                  
+
                   <Button variant="accent" className="w-full" size="lg" type="submit">
-                    Request Demo
+                    Join the 2-week pilot
                   </Button>
                   <p className="text-xs text-muted-foreground text-center">
-                    No credit card required. Read-only repo access.
+                    Early access · No credit card required · Read-only repo access.
                   </p>
                 </form>
               )}
@@ -124,8 +125,8 @@ const PilotOffer = () => {
         <div className="mt-12 text-center max-w-xl mx-auto">
           <p className="text-sm font-semibold mb-1">Pricing model</p>
           <p className="text-sm text-muted-foreground">
-            Platform subscription + AI-powered analysis runs. Pricing scales with the number of repos and sync
-            frequency. The pilot is free.
+            Platform subscription based on connected repos and sync frequency. The 2-week pilot is free while
+            we&apos;re in early access.
           </p>
         </div>
       </div>
