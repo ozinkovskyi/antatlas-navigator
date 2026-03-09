@@ -974,26 +974,9 @@ const AntColonyHero = () => {
         const ownerW = ctx.measureText(ownerText).width;
 
         if (activeLayer === "ownership") {
-          // Colored pill badge for ownership view
-          const OWNER_COLORS: Record<string, string> = {
-            "Platform":     "hsl(220,70%,55%)",
-            "Commerce":     "hsl(16,85%,56%)",
-            "Identity":     "hsl(175,65%,48%)",
-            "Payments":     "hsl(38,90%,55%)",
-            "Engagement":   "hsl(290,60%,55%)",
-            "Discovery":    "hsl(200,80%,50%)",
-            "Growth":       "hsl(145,60%,42%)",
-            "Logistics":    "hsl(30,75%,50%)",
-            "Supply Chain": "hsl(50,80%,45%)",
-            "Data":         "hsl(260,65%,60%)",
-            "Compliance":   "hsl(0,60%,50%)",
-            "Risk":         "hsl(350,70%,50%)",
-            "Security":     "hsl(0,70%,55%)",
-            "Support":      "hsl(180,50%,45%)",
-            "Internal Tools":"hsl(210,40%,50%)",
-            "External":     "hsl(220,10%,50%)",
-          };
-          const ownerColor = OWNER_COLORS[ownerText] ?? PAL.accent;
+          // Use team colors from TEAM_COLORS mapping
+          const teamColor = getTeamColor(ownerText);
+          const ownerColor = teamColor.text;
           const pillPadX = 6 * zoom;
           const pillPadY = 3 * zoom;
           const pillW = ownerW + pillPadX * 2;
