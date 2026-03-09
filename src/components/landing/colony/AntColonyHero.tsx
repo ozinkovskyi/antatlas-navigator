@@ -1391,6 +1391,22 @@ const AntColonyHero = () => {
           </div>
         </div>
       )}
+
+      {/* Node detail panel */}
+      {selectedNode && (
+        <div className="absolute top-3 left-3 z-40 w-80 max-h-[90%] overflow-y-auto rounded-xl border border-border bg-card/95 backdrop-blur-md shadow-2xl animate-in slide-in-from-left-2 fade-in-0 duration-200 scrollbar-thin">
+          {/* Header */}
+          <div className="sticky top-0 bg-card/95 backdrop-blur-md px-4 py-3 border-b border-border flex items-center justify-between z-10">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full" style={{ background: getKindStyle(PAL, selectedNode.kind).accentColor }} />
+                <h3 className="text-sm font-bold text-foreground">{selectedNode.label}</h3>
+              </div>
+              <div className="flex items-center gap-1.5 mt-0.5 ml-[18px]">
+                <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground font-medium">{selectedNode.kind}</span>
+                {selectedNode.owner && <span className="text-[10px] text-muted-foreground">· {selectedNode.owner}</span>}
+              </div>
+            </div>
             <button
               onClick={() => setSelectedNode(null)}
               className="w-6 h-6 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
