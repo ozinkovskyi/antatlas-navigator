@@ -1433,7 +1433,21 @@ const AntColonyHero = () => {
               </div>
               <div className="flex items-center gap-1.5 mt-0.5 ml-[18px]">
                 <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-secondary text-muted-foreground font-medium">{selectedNode.kind}</span>
-                {selectedNode.owner && <span className="text-[10px] text-muted-foreground">· {selectedNode.owner}</span>}
+                {selectedNode.owner && (() => {
+                  const teamColor = getTeamColor(selectedNode.owner);
+                  return (
+                    <span 
+                      className="text-[10px] px-1.5 py-0.5 rounded-md font-medium"
+                      style={{ 
+                        background: teamColor.bg, 
+                        color: teamColor.text,
+                        border: `1px solid ${teamColor.border}`
+                      }}
+                    >
+                      {selectedNode.owner}
+                    </span>
+                  );
+                })()}
               </div>
             </div>
             <button
