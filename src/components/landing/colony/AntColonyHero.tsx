@@ -1747,6 +1747,51 @@ const AntColonyHero = () => {
                 </div>
               )}
             </div>
+
+            <div className="relative">
+              <button
+                onClick={() => { setShowTeamMenu(!showTeamMenu); setShowLayerMenu(false); setShowTrailMenu(false); }}
+                className={`h-8 px-3 rounded-md backdrop-blur-sm border flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
+                  !activeTeam ? "bg-card/80 border-border text-muted-foreground hover:text-foreground hover:bg-card" : ""
+                }`}
+                style={activeTeam ? {
+                  borderColor: getTeamColor(activeTeam).border,
+                  backgroundColor: getTeamColor(activeTeam).bg,
+                } : undefined}
+              >
+                <Users className="w-3.5 h-3.5 shrink-0" style={activeTeam ? { color: getTeamColor(activeTeam).text } : undefined} />
+                <span className="hidden sm:inline" style={activeTeam ? { color: getTeamColor(activeTeam).text } : undefined}>
+                  {activeTeam ?? "Teams"}
+                </span>
+              </button>
+              {showTeamMenu && (
+                <div className="absolute top-full left-0 mt-1 py-1 rounded-lg bg-card/95 backdrop-blur-sm border border-border shadow-xl min-w-[180px] max-h-[300px] overflow-y-auto">
+                  <button
+                    onClick={() => { setActiveTeam(null); setShowTeamMenu(false); }}
+                    className={`w-full text-left px-3 py-1.5 text-[11px] transition-colors ${
+                      !activeTeam ? "text-foreground font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                    }`}
+                  >
+                    All teams
+                  </button>
+                  {uniqueTeams.map(team => {
+                    const teamColor = getTeamColor(team);
+                    return (
+                      <button
+                        key={team}
+                        onClick={() => { setActiveTeam(team); setShowTeamMenu(false); }}
+                        className={`w-full text-left px-3 py-1.5 text-[11px] flex items-center gap-2 transition-colors ${
+                          activeTeam === team ? "font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
+                        }`}
+                      >
+                        <span className="w-2 h-2 rounded-full shrink-0" style={{ background: teamColor.text }} />
+                        <span style={activeTeam === team ? { color: teamColor.text } : undefined}>{team}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </>
         )}
       </div>
