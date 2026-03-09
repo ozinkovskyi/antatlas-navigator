@@ -561,6 +561,7 @@ const AntColonyHero = () => {
 
       const isHovered = hovConn === conn.id || hovNode === conn.from || hovNode === conn.to;
       const isTrail = trailConnIds.has(conn.id);
+      const isTeamConn = teamConnIds.has(conn.id);
       const style = CONN_STYLES[conn.kind] ?? CONN_STYLES.api;
 
       ctx.beginPath();
