@@ -1685,7 +1685,7 @@ const AntColonyHero = () => {
           <>
             <div className="relative">
               <button
-                onClick={() => { setShowLayerMenu(!showLayerMenu); setShowTrailMenu(false); }}
+                onClick={() => { setShowLayerMenu(!showLayerMenu); setShowTrailMenu(false); setShowTeamMenu(false); }}
                 className="h-8 px-3 rounded-md bg-card/80 backdrop-blur-sm border border-border flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-card transition-colors"
               >
                 <Layers className="w-3.5 h-3.5" />
