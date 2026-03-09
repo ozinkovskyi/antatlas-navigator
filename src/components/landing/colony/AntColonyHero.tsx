@@ -1104,30 +1104,42 @@ const AntColonyHero = () => {
         hoveredConnRef.current = null;
         canvas.style.cursor = "pointer";
         const trails = getNodeTrails(hit.id);
-        const trailNames = trails.length > 0 ? `\n🔗 ${trails.map(t => t.name).join(", ")}` : "";
+        const inbound = CONNECTIONS.filter(c => c.to === hit.id);
+        const outbound = CONNECTIONS.filter(c => c.from === hit.id);
+        const kindStyle = getKindStyle(PAL, hit.node.kind);
         setTooltip({
           visible: true,
           x: mx,
           y: my - 16,
           text: hit.node.label,
-          subtext: hit.node.description
-            ? `${hit.node.kind} · ${hit.node.owner ?? ""}${trailNames}\n${hit.node.description}`
-            : `${hit.node.kind} · ${hit.node.owner ?? ""}${trailNames}`,
+          entityType: "node",
+          kind: hit.node.kind,
+          owner: hit.node.owner,
+          description: hit.node.description,
+          tech: hit.node.details?.techStack?.slice(0, 4),
+          trails: trails.length > 0 ? trails.map(t => t.name) : undefined,
+          connectionsIn: inbound.length,
+          connectionsOut: outbound.length,
+          accentColor: kindStyle.accentColor,
         });
       } else if (hit?.type === "connection") {
         hoveredConnRef.current = hit.id;
         hoveredNodeRef.current = null;
         canvas.style.cursor = "pointer";
-        const dirLabel = hit.conn.direction === "bi" ? "↔ bidirectional" : "→ unidirectional";
         const fromNode = NODE_MAP.get(hit.conn.from);
         const toNode = NODE_MAP.get(hit.conn.to);
-        const flowLabel = fromNode && toNode ? `${fromNode.label} → ${toNode.label}` : "";
+        const connStyle = CONN_STYLES[hit.conn.kind as keyof typeof CONN_STYLES];
         setTooltip({
           visible: true,
           x: mx,
           y: my - 16,
-          text: `${hit.conn.label}  (${hit.conn.kind})`,
-          subtext: `${flowLabel}  •  ${dirLabel}`,
+          text: hit.conn.label,
+          entityType: "connection",
+          connKind: hit.conn.kind,
+          fromLabel: fromNode?.label,
+          toLabel: toNode?.label,
+          direction: hit.conn.direction,
+          accentColor: connStyle?.color,
         });
       } else {
         hoveredNodeRef.current = null;
