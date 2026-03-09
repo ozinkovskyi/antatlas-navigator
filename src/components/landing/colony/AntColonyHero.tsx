@@ -549,6 +549,7 @@ const AntColonyHero = () => {
       const n1 = NODE_MAP.get(conn.from);
       const n2 = NODE_MAP.get(conn.to);
       if (!n1 || !n2) continue;
+      if (activeTeam && !teamConnIds.has(conn.id)) continue;
 
       const p1 = getNodePos(conn.from);
       const p2 = getNodePos(conn.to);
