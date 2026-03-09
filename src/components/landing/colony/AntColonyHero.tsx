@@ -1710,7 +1710,7 @@ const AntColonyHero = () => {
 
             <div className="relative">
               <button
-                onClick={() => { setShowTrailMenu(!showTrailMenu); setShowLayerMenu(false); }}
+                onClick={() => { setShowTrailMenu(!showTrailMenu); setShowLayerMenu(false); setShowTeamMenu(false); }}
                 className={`h-8 px-3 rounded-md backdrop-blur-sm border flex items-center gap-1.5 text-[11px] font-medium transition-colors ${
                   !activeTrail ? "bg-card/80 border-border text-muted-foreground hover:text-foreground hover:bg-card" : ""
                 }`}
