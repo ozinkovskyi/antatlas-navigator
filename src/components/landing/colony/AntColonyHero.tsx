@@ -630,7 +630,8 @@ const AntColonyHero = () => {
           ctx.setLineDash(style.dash.map(d => d * zoom));
           ctx.strokeStyle = style.color;
           ctx.lineWidth = (style.width ?? 1) * zoom;
-          ctx.globalAlpha = activeTrail ? 0.15 : (isDark ? 0.5 : 0.65);
+          const connDimmed = (activeTrail && !isTrail) || (activeTeam && !isTeamConn);
+          ctx.globalAlpha = connDimmed ? 0.15 : (isDark ? 0.5 : 0.65);
           ctx.stroke();
         }
         ctx.globalAlpha = 1;
