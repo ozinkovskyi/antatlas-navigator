@@ -1,10 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -21,10 +24,12 @@ const Navbar = () => {
     { label: "Pricing", href: "#pilot" },
   ];
 
+  const linkHref = (hash: string) => (isHome ? hash : `/${hash}`);
+
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/60 backdrop-blur-2xl border-b border-border/20" : "bg-transparent border-b border-transparent"}`}>
       <div className="container-wide flex items-center justify-between h-16">
-        <a href="#" className="flex items-center gap-2">
+        <a href="/" className="flex items-center gap-2">
           <span
             className="text-xl font-bold tracking-tight shimmer-text"
             style={{ fontFamily: "'Clash Display', 'Lexend', system-ui, sans-serif" }}
@@ -38,7 +43,7 @@ const Navbar = () => {
           {links.map((l) => (
             <a
               key={l.label}
-              href={l.href}
+              href={linkHref(l.href)}
               className="text-[13px] font-medium text-muted-foreground/80 hover:text-foreground transition-colors duration-200 uppercase tracking-[0.08em]"
             >
               {l.label}
@@ -48,7 +53,7 @@ const Navbar = () => {
 
         <div className="hidden md:flex items-center gap-3">
           <Button variant="accent" size="sm" asChild>
-            <a href="#pilot">Join the 2-week pilot</a>
+            <a href={linkHref("#pilot")}>Join the 2-week pilot</a>
           </Button>
         </div>
 
@@ -69,7 +74,7 @@ const Navbar = () => {
             {links.map((l) => (
               <a
                 key={l.label}
-                href={l.href}
+                href={linkHref(l.href)}
                 className="text-sm font-medium text-muted-foreground/80 hover:text-foreground uppercase tracking-[0.08em]"
                 onClick={() => setMobileOpen(false)}
               >
@@ -78,7 +83,7 @@ const Navbar = () => {
             ))}
             <div className="flex gap-3 pt-4">
               <Button variant="accent" className="flex-1" asChild>
-                <a href="#pilot" onClick={() => setMobileOpen(false)}>Join the 2-week pilot</a>
+                <a href={linkHref("#pilot")} onClick={() => setMobileOpen(false)}>Join the 2-week pilot</a>
               </Button>
             </div>
           </div>

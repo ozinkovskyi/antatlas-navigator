@@ -8,7 +8,6 @@ const FooterCTA = () => (
         <div className="flex gap-6">
           <a href="/privacy" className="hover:text-foreground transition-colors">Privacy</a>
           <a href="/terms" className="hover:text-foreground transition-colors">Terms</a>
-          <a href="#security" className="hover:text-foreground transition-colors">Security</a>
         </div>
       </div>
     </div>

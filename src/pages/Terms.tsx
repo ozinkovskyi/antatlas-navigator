@@ -1,35 +1,7 @@
 import Navbar from "@/components/landing/Navbar";
 import StarsBackground from "@/components/landing/StarsBackground";
 import FooterCTA from "@/components/landing/FooterCTA";
-import { FileText, AlertTriangle, Handshake, Scale } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const sections = [
-  {
-    icon: FileText,
-    title: "Usage & access",
-    content:
-      "AntAtlas is designed to give engineering teams a clear, always up-to-date map of their systems. Any use of the product should comply with your organization's internal security and compliance requirements. You remain responsible for appropriate configuration of access controls.",
-  },
-  {
-    icon: Scale,
-    title: "Pilot & evaluation terms",
-    content:
-      "The product is provided as-is during pilots and evaluations. Formal commercial agreements, including SLAs and data processing terms, will take precedence over this general description once executed.",
-  },
-  {
-    icon: Handshake,
-    title: "Intellectual property",
-    content:
-      "Your code and architecture data remain yours. AntAtlas does not claim any ownership over your source code, documentation, or system metadata. Generated maps and documentation are yours to keep.",
-  },
-  {
-    icon: AlertTriangle,
-    title: "Limitations of liability",
-    content:
-      "AntAtlas maps are generated from analysis of your repositories and configurations. While we strive for accuracy, generated documentation should be reviewed by your team. We are not liable for decisions made based on automatically generated content.",
-  },
-];
 
 const Terms = () => {
   if (typeof document !== "undefined") {
@@ -45,47 +17,170 @@ const Terms = () => {
         <Navbar />
 
         {/* Hero */}
-        <section className="pt-32 pb-16 md:pt-40 md:pb-24">
+        <section className="pt-24 pb-8 md:pt-28 md:pb-12">
           <div className="container-narrow text-center">
-            <p className="text-xs font-medium uppercase tracking-widest text-accent mb-4">
+            <p className="text-xs font-medium uppercase tracking-widest text-accent mb-2">
               Legal
             </p>
-            <h1 className="heading-xl mb-6">
-              Terms of{" "}
-              <span className="shimmer-text">Service</span>
-            </h1>
-            <p className="body-lg text-muted-foreground max-w-2xl mx-auto">
-              Clear, straightforward terms that outline the conditions under which you may access and use AntAtlas.
-            </p>
+            <p className="text-sm text-muted-foreground">Updated at 2026-03-16</p>
           </div>
         </section>
 
-        {/* Sections */}
-        <section className="section-padding pt-0">
-          <div className="container-narrow max-w-3xl space-y-6">
-            {sections.map((section, i) => (
-              <div
-                key={section.title}
-                className="surface-card p-6 md:p-8 hover:neon-border-accent transition-all duration-300 group"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center group-hover:neon-glow-accent transition-all duration-300">
-                    <section.icon className="h-5 w-5 text-accent" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-2">{section.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {section.content}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
+        {/* Policy content */}
+        <section className="py-8 md:py-12">
+          <div className="container-narrow max-w-3xl">
+            <div className="surface-card p-6 md:p-8 space-y-6 body-md text-muted-foreground prose prose-invert prose-sm max-w-none">
+              <h3 className="font-semibold text-foreground pt-2">General Terms</h3>
+              <p>By accessing and placing an order with AntAtlas, you confirm that you are in agreement with and bound by the terms of service contained in the Terms & Conditions outlined below. These terms apply to the entire website and any email or other type of communication between you and AntAtlas.</p>
+              <p>Under no circumstances shall AntAtlas team be liable for any direct, indirect, special, incidental or consequential damages, including, but not limited to, loss of data or profit, arising out of the use, or the inability to use, the materials on this site, even if AntAtlas team or an authorized representative has been advised of the possibility of such damages. If your use of materials from this site results in the need for servicing, repair or correction of equipment or data, you assume any costs thereof.</p>
+              <p>AntAtlas will not be responsible for any outcome that may occur during the course of usage of our resources. We reserve the rights to change prices and revise the resources usage policy in any moment. This Privacy Policy was created with Termify.io</p>
+
+              <h3 className="font-semibold text-foreground pt-4">License</h3>
+              <p>AntAtlas grants you a revocable, non-exclusive, non-transferable, limited license to download, install and use the website strictly in accordance with the terms of this Agreement.</p>
+              <p>These Terms & Conditions are a contract between you and AntAtlas (referred to in these Terms & Conditions as &quot;AntAtlas&quot;, &quot;us&quot;, &quot;we&quot; or &quot;our&quot;), the provider of the AntAtlas website and the services accessible from the AntAtlas website (which are collectively referred to in these Terms & Conditions as the &quot;AntAtlas Service&quot;).</p>
+              <p>You are agreeing to be bound by these Terms & Conditions. If you do not agree to these Terms & Conditions, please do not use the AntAtlas Service. In these Terms & Conditions, &quot;you&quot; refers both to you as an individual and to the entity you represent. If you violate any of these Terms & Conditions, we reserve the right to cancel your account or block access to your account without notice.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Meanings</h3>
+              <p>For this Terms & Conditions:</p>
+              <ul className="list-disc pl-6 space-y-2">
+                <li><strong className="text-foreground">Cookie:</strong> small amount of data generated by a website and saved by your web browser. It is used to identify your browser, provide analytics, remember information about you such as your language preference or login information.</li>
+                <li><strong className="text-foreground">Company:</strong> when this policy mentions &quot;Company,&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our,&quot; it refers to AntAtlas, (Azeredo Lobo 300) that is responsible for your information under this Terms & Conditions.</li>
+                <li><strong className="text-foreground">Country:</strong> where AntAtlas or the owners/founders of AntAtlas are based, in this case is Portugal.</li>
+                <li><strong className="text-foreground">Device:</strong> any internet connected device such as a phone, tablet, computer or any other device that can be used to visit AntAtlas and use the services.</li>
+                <li><strong className="text-foreground">Service:</strong> refers to the service provided by AntAtlas as described in the relative terms (if available) and on this platform.</li>
+                <li><strong className="text-foreground">Third-party service:</strong> refers to advertisers, contest sponsors, promotional and marketing partners, and others who provide our content or whose products or services we think may interest you.</li>
+                <li><strong className="text-foreground">Website:</strong> AntAtlas&apos;s site, which can be accessed via this URL: antatlas.ai</li>
+                <li><strong className="text-foreground">You:</strong> a person or entity that is registered with AntAtlas to use the Services.</li>
+              </ul>
+
+              <h3 className="font-semibold text-foreground pt-4">Restrictions</h3>
+              <p>You agree not to, and you will not permit others to:</p>
+              <ul className="list-disc pl-6 space-y-1">
+                <li>License, sell, rent, lease, assign, distribute, transmit, host, outsource, disclose or otherwise commercially exploit the website or make the platform available to any third party.</li>
+                <li>Modify, make derivative works of, disassemble, decrypt, reverse compile or reverse engineer any part of the website.</li>
+                <li>Remove, alter or obscure any proprietary notice (including any notice of copyright or trademark) of AntAtlas or its affiliates, partners, suppliers or the licensors of the website.</li>
+              </ul>
+
+              <h3 className="font-semibold text-foreground pt-4">Return and Refund Policy</h3>
+              <p>Thanks for shopping at AntAtlas. We appreciate the fact that you like to buy the stuff we build. We also want to make sure you have a rewarding experience while you&apos;re exploring, evaluating, and purchasing our products.</p>
+              <p>As with any shopping experience, there are terms and conditions that apply to transactions at AntAtlas. We&apos;ll be as brief as our attorneys will allow. The main thing to remember is that by placing an order or making a purchase at AntAtlas, you agree to the terms along with AntAtlas&apos;s Privacy Policy.</p>
+              <p>If, for any reason, You are not completely satisfied with any good or service that we provide, don&apos;t hesitate to contact us and we will discuss any of the issues you are going through with our product.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Your Suggestions</h3>
+              <p>Any feedback, comments, ideas, improvements or suggestions (collectively, &quot;Suggestions&quot;) provided by you to AntAtlas with respect to the website shall remain the sole and exclusive property of AntAtlas.</p>
+              <p>AntAtlas shall be free to use, copy, modify, publish, or redistribute the Suggestions for any purpose and in any way without any credit or any compensation to you.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Your Consent</h3>
+              <p>We&apos;ve updated our Terms & Conditions to provide you with complete transparency into what is being set when you visit our site and how it&apos;s being used. By using our website, registering an account, or making a purchase, you hereby consent to our Terms & Conditions.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Links to Other Websites</h3>
+              <p>This Terms & Conditions applies only to the Services. The Services may contain links to other websites not operated or controlled by AntAtlas. We are not responsible for the content, accuracy or opinions expressed in such websites, and such websites are not investigated, monitored or checked for accuracy or completeness by us. Please remember that when you use a link to go from the Services to another website, our Terms & Conditions are no longer in effect. Your browsing and interaction on any other website, including those that have a link on our platform, is subject to that website&apos;s own rules and policies. Such third parties may use their own cookies or other methods to collect information about you.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Cookies</h3>
+              <p>AntAtlas uses &quot;Cookies&quot; to identify the areas of our website that you have visited. A Cookie is a small piece of data stored on your computer or mobile device by your web browser. We use Cookies to enhance the performance and functionality of our website but are non-essential to their use. However, without these cookies, certain functionality like videos may become unavailable or you would be required to enter your login details every time you visit the website as we would not be able to remember that you had logged in previously. Most web browsers can be set to disable the use of Cookies. However, if you disable Cookies, you may not be able to access functionality on our website correctly or at all. We never place Personally Identifiable Information in Cookies.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Changes To Our Terms & Conditions</h3>
+              <p>You acknowledge and agree that AntAtlas may stop (permanently or temporarily) providing the Service (or any features within the Service) to you or to users generally at AntAtlas&apos;s sole discretion, without prior notice to you. You may stop using the Service at any time. You do not need to specifically inform AntAtlas when you stop using the Service. You acknowledge and agree that if AntAtlas disables access to your account, you may be prevented from accessing the Service, your account details or any files or other materials which is contained in your account.</p>
+              <p>If we decide to change our Terms & Conditions, we will post those changes on this page, and/or update the Terms & Conditions modification date below.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Modifications to Our website</h3>
+              <p>AntAtlas reserves the right to modify, suspend or discontinue, temporarily or permanently, the website or any service to which it connects, with or without notice and without liability to you.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Updates to Our website</h3>
+              <p>AntAtlas may from time to time provide enhancements or improvements to the features/ functionality of the website, which may include patches, bug fixes, updates, upgrades and other modifications (&quot;Updates&quot;).</p>
+              <p>Updates may modify or delete certain features and/or functionalities of the website. You agree that AntAtlas has no obligation to (i) provide any Updates, or (ii) continue to provide or enable any particular features and/or functionalities of the website to you.</p>
+              <p>You further agree that all Updates will be (i) deemed to constitute an integral part of the website, and (ii) subject to the terms and conditions of this Agreement.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Third-Party Services</h3>
+              <p>We may display, include or make available third-party content (including data, information, applications and other products services) or provide links to third-party websites or services (&quot;Third-Party Services&quot;).</p>
+              <p>You acknowledge and agree that AntAtlas shall not be responsible for any Third-Party Services, including their accuracy, completeness, timeliness, validity, copyright compliance, legality, decency, quality or any other aspect thereof. AntAtlas does not assume and shall not have any liability or responsibility to you or any other person or entity for any Third-Party Services.</p>
+              <p>Third-Party Services and links thereto are provided solely as a convenience to you and you access and use them entirely at your own risk and subject to such third parties&apos; terms and conditions.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Term and Termination</h3>
+              <p>This Agreement shall remain in effect until terminated by you or AntAtlas.</p>
+              <p>AntAtlas may, in its sole discretion, at any time and for any or no reason, suspend or terminate this Agreement with or without prior notice.</p>
+              <p>This Agreement will terminate immediately, without prior notice from AntAtlas, in the event that you fail to comply with any provision of this Agreement. You may also terminate this Agreement by deleting the website and all copies thereof from your computer.</p>
+              <p>Upon termination of this Agreement, you shall cease all use of the website and delete all copies of the website from your computer.</p>
+              <p>Termination of this Agreement will not limit any of AntAtlas&apos;s rights or remedies at law or in equity in case of breach by you (during the term of this Agreement) of any of your obligations under the present Agreement.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Copyright Infringement Notice</h3>
+              <p>If you are a copyright owner or such owner&apos;s agent and believe any material on our website constitutes an infringement on your copyright, please contact us setting forth the following information: (a) a physical or electronic signature of the copyright owner or a person authorized to act on his behalf; (b) identification of the material that is claimed to be infringing; (c) your contact information, including your address, telephone number, and an email; (d) a statement by you that you have a good faith belief that use of the material is not authorized by the copyright owners; and (e) the a statement that the information in the notification is accurate, and, under penalty of perjury you are authorized to act on behalf of the owner.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Indemnification</h3>
+              <p>You agree to indemnify and hold AntAtlas and its parents, subsidiaries, affiliates, officers, employees, agents, partners and licensors (if any) harmless from any claim or demand, including reasonable attorneys&apos; fees, due to or arising out of your: (a) use of the website; (b) violation of this Agreement or any law or regulation; or (c) violation of any right of a third party.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">No Warranties</h3>
+              <p>The website is provided to you &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; and with all faults and defects without warranty of any kind. To the maximum extent permitted under applicable law, AntAtlas, on its own behalf and on behalf of its affiliates and its and their respective licensors and service providers, expressly disclaims all warranties, whether express, implied, statutory or otherwise, with respect to the website, including all implied warranties of merchantability, fitness for a particular purpose, title and non-infringement, and warranties that may arise out of course of dealing, course of performance, usage or trade practice. Without limitation to the foregoing, AntAtlas provides no warranty or undertaking, and makes no representation of any kind that the website will meet your requirements, achieve any intended results, be compatible or work with any other software, , systems or services, operate without interruption, meet any performance or reliability standards or be error free or that any errors or defects can or will be corrected.</p>
+              <p>Without limiting the foregoing, neither AntAtlas nor any AntAtlas&apos;s provider makes any representation or warranty of any kind, express or implied: (i) as to the operation or availability of the website, or the information, content, and materials or products included thereon; (ii) that the website will be uninterrupted or error-free; (iii) as to the accuracy, reliability, or currency of any information or content provided through the website; or (iv) that the website, its servers, the content, or e-mails sent from or on behalf of AntAtlas are free of viruses, scripts, trojan horses, worms, malware, timebombs or other harmful components.</p>
+              <p>Some jurisdictions do not allow the exclusion of or limitations on implied warranties or the limitations on the applicable statutory rights of a consumer, so some or all of the above exclusions and limitations may not apply to you.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Limitation of Liability</h3>
+              <p>Notwithstanding any damages that you might incur, the entire liability of AntAtlas and any of its suppliers under any provision of this Agreement and your exclusive remedy for all of the foregoing shall be limited to the amount actually paid by you for the website.</p>
+              <p>To the maximum extent permitted by applicable law, in no event shall AntAtlas or its suppliers be liable for any special, incidental, indirect, or consequential damages whatsoever (including, but not limited to, damages for loss of profits, for loss of data or other information, for business interruption, for personal injury, for loss of privacy arising out of or in any way related to the use of or inability to use the website, third-party software and/or third-party hardware used with the website, or otherwise in connection with any provision of this Agreement), even if AntAtlas or any supplier has been advised of the possibility of such damages and even if the remedy fails of its essential purpose.</p>
+              <p>Some states/jurisdictions do not allow the exclusion or limitation of incidental or consequential damages, so the above limitation or exclusion may not apply to you.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Severability</h3>
+              <p>If any provision of this Agreement is held to be unenforceable or invalid, such provision will be changed and interpreted to accomplish the objectives of such provision to the greatest extent possible under applicable law and the remaining provisions will continue in full force and effect.</p>
+              <p>This Agreement, together with the Privacy Policy and any other legal notices published by AntAtlas on the Services, shall constitute the entire agreement between you and AntAtlas concerning the Services. If any provision of this Agreement is deemed invalid by a court of competent jurisdiction, the invalidity of such provision shall not affect the validity of the remaining provisions of this Agreement, which shall remain in full force and effect. No waiver of any term of this Agreement shall be deemed a further or continuing waiver of such term or any other term, and AntAtlas&apos;s failure to assert any right or provision under this Agreement shall not constitute a waiver of such right or provision. YOU AND AntAtlas AGREE THAT ANY CAUSE OF ACTION ARISING OUT OF OR RELATED TO THE SERVICES MUST COMMENCE WITHIN ONE (1) YEAR AFTER THE CAUSE OF ACTION ACCRUES. OTHERWISE, SUCH CAUSE OF ACTION IS PERMANENTLY BARRED.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Waiver</h3>
+              <p>Except as provided herein, the failure to exercise a right or to require performance of an obligation under this Agreement shall not effect a party&apos;s ability to exercise such right or require such performance at any time thereafter nor shall be the waiver of a breach constitute waiver of any subsequent breach.</p>
+              <p>No failure to exercise, and no delay in exercising, on the part of either party, any right or any power under this Agreement shall operate as a waiver of that right or power. Nor shall any single or partial exercise of any right or power under this Agreement preclude further exercise of that or any other right granted herein. In the event of a conflict between this Agreement and any applicable purchase or other terms, the terms of this Agreement shall govern.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Amendments to this Agreement</h3>
+              <p>AntAtlas reserves the right, at its sole discretion, to modify or replace this Agreement at any time. If a revision is material we will provide at least 30 days&apos; notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.</p>
+              <p>By continuing to access or use our website after any revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, you are no longer authorized to use AntAtlas.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Entire Agreement</h3>
+              <p>The Agreement constitutes the entire agreement between you and AntAtlas regarding your use of the website and supersedes all prior and contemporaneous written or oral agreements between you and AntAtlas.</p>
+              <p>You may be subject to additional terms and conditions that apply when you use or purchase other AntAtlas&apos;s services, which AntAtlas will provide to you at the time of such use or purchase.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Updates to Our Terms</h3>
+              <p>We may change our Service and policies, and we may need to make changes to these Terms so that they accurately reflect our Service and policies. Unless otherwise required by law, we will notify you (for example, through our Service) before we make changes to these Terms and give you an opportunity to review them before they go into effect. Then, if you continue to use the Service, you will be bound by the updated Terms. If you do not want to agree to these or any updated Terms, you can delete your account.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Intellectual Property</h3>
+              <p>The website and its entire contents, features and functionality (including but not limited to all information, software, text, displays, images, video and audio, and the design, selection and arrangement thereof), are owned by AntAtlas, its licensors or other providers of such material and are protected by Portugal and international copyright, trademark, patent, trade secret and other intellectual property or proprietary rights laws. The material may not be copied, modified, reproduced, downloaded or distributed in any way, in whole or in part, without the express prior written permission of AntAtlas, unless and except as is expressly provided in these Terms & Conditions. Any unauthorized use of the material is prohibited.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Agreement to Arbitrate</h3>
+              <p>This section applies to any dispute EXCEPT IT DOESN&apos;T INCLUDE A DISPUTE RELATING TO CLAIMS FOR INJUNCTIVE OR EQUITABLE RELIEF REGARDING THE ENFORCEMENT OR VALIDITY OF YOUR OR AntAtlas&apos;s INTELLECTUAL PROPERTY RIGHTS. The term &quot;dispute&quot; means any dispute, action, or other controversy between you and AntAtlas concerning the Services or this agreement, whether in contract, warranty, tort, statute, regulation, ordinance, or any other legal or equitable basis. &quot;Dispute&quot; will be given the broadest possible meaning allowable under law.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Notice of Dispute</h3>
+              <p>In the event of a dispute, you or AntAtlas must give the other a Notice of Dispute, which is a written statement that sets forth the name, address, and contact information of the party giving it, the facts giving rise to the dispute, and the relief requested. You must send any Notice of Dispute via email to: v.ozinkovskyi@antantlas.ai. AntAtlas will send any Notice of Dispute to you by mail to your address if we have it, or otherwise to your email address. You and AntAtlas will attempt to resolve any dispute through informal negotiation within sixty (60) days from the date the Notice of Dispute is sent. After sixty (60) days, you or AntAtlas may commence arbitration.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Binding Arbitration</h3>
+              <p>If you and AntAtlas don&apos;t resolve any dispute by informal negotiation, any other effort to resolve the dispute will be conducted exclusively by binding arbitration as described in this section. You are giving up the right to litigate (or participate in as a party or class member) all disputes in court before a judge or jury. The dispute shall be settled by binding arbitration in accordance with the commercial arbitration rules of the American Arbitration Association. Either party may seek any interim or preliminary injunctive relief from any court of competent jurisdiction, as necessary to protect the party&apos;s rights or property pending the completion of arbitration. Any and all legal, accounting, and other costs, fees, and expenses incurred by the prevailing party shall be borne by the non-prevailing party.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Submissions and Privacy</h3>
+              <p>In the event that you submit or post any ideas, creative suggestions, designs, photographs, information, advertisements, data or proposals, including ideas for new or improved products, services, features, technologies or promotions, you expressly agree that such submissions will automatically be treated as non-confidential and non-proprietary and will become the sole property of AntAtlas without any compensation or credit to you whatsoever. AntAtlas and its affiliates shall have no obligations with respect to such submissions or posts and may use the ideas contained in such submissions or posts for any purposes in any medium in perpetuity, including, but not limited to, developing, manufacturing, and marketing products and services using such ideas.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Promotions</h3>
+              <p>AntAtlas may, from time to time, include contests, promotions, sweepstakes, or other activities (&quot;Promotions&quot;) that require you to submit material or information concerning yourself. Please note that all Promotions may be governed by separate rules that may contain certain eligibility requirements, such as restrictions as to age and geographic location. You are responsible to read all Promotions rules to determine whether or not you are eligible to participate. If you enter any Promotion, you agree to abide by and to comply with all Promotions Rules.</p>
+              <p>Additional terms and conditions may apply to purchases of goods or services on or through the Services, which terms and conditions are made a part of this Agreement by this reference.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Typographical Errors</h3>
+              <p>In the event a product and/or service is listed at an incorrect price or with incorrect information due to typographical error, we shall have the right to refuse or cancel any orders placed for the product and/or service listed at the incorrect price. We shall have the right to refuse or cancel any such order whether or not the order has been confirmed and your credit card charged. If your credit card has already been charged for the purchase and your order is canceled, we shall immediately issue a credit to your credit card account or other payment account in the amount of the charge.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Miscellaneous</h3>
+              <p>If for any reason a court of competent jurisdiction finds any provision or portion of these Terms & Conditions to be unenforceable, the remainder of these Terms & Conditions will continue in full force and effect. Any waiver of any provision of these Terms & Conditions will be effective only if in writing and signed by an authorized representative of AntAtlas. AntAtlas will be entitled to injunctive or other equitable relief (without the obligations of posting any bond or surety) in the event of any breach or anticipatory breach by you. AntAtlas operates and controls the AntAtlas Service from its offices in Portugal. The Service is not intended for distribution to or use by any person or entity in any jurisdiction or country where such distribution or use would be contrary to law or regulation. Accordingly, those persons who choose to access the AntAtlas Service from other locations do so on their own initiative and are solely responsible for compliance with local laws, if and to the extent local laws are applicable. These Terms & Conditions (which include and incorporate the AntAtlas Privacy Policy) contains the entire understanding, and supersedes all prior understandings, between you and AntAtlas concerning its subject matter, and cannot be changed or modified by you. The section headings used in this Agreement are for convenience only and will not be given any legal import.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Disclaimer</h3>
+              <p>AntAtlas is not responsible for any content, code or any other imprecision.</p>
+              <p>AntAtlas does not provide warranties or guarantees.</p>
+              <p>In no event shall AntAtlas be liable for any special, direct, indirect, consequential, or incidental damages or any damages whatsoever, whether in an action of contract, negligence or other tort, arising out of or in connection with the use of the Service or the contents of the Service. AntAtlas reserves the right to make additions, deletions, or modifications to the contents on the Service at any time without prior notice.</p>
+              <p>The AntAtlas Service and its contents are provided &quot;as is&quot; and &quot;as available&quot; without any warranty or representations of any kind, whether express or implied. AntAtlas is a distributor and not a publisher of the content supplied by third parties; as such, AntAtlas exercises no editorial control over such content and makes no warranty or representation as to the accuracy, reliability or currency of any information, content, service or merchandise provided through or accessible via the AntAtlas Service. Without limiting the foregoing, AntAtlas specifically disclaims all warranties and representations in any content transmitted on or in connection with the AntAtlas Service or on sites that may appear as links on the AntAtlas Service, or in the products provided as a part of, or otherwise in connection with, the AntAtlas Service, including without limitation any warranties of merchantability, fitness for a particular purpose or non-infringement of third party rights. No oral advice or written information given by AntAtlas or any of its affiliates, employees, officers, directors, agents, or the like will create a warranty. Price and availability information is subject to change without notice. Without limiting the foregoing, AntAtlas does not warrant that the AntAtlas Service will be uninterrupted, uncorrupted, timely, or error-free.</p>
+
+              <h3 className="font-semibold text-foreground pt-4">Contact Us</h3>
+              <p>Don&apos;t hesitate to contact us if you have any questions.</p>
+              <ul className="list-none pl-0 space-y-1">
+                <li>Via Email: v.ozinkovskyi@antantlas.ai</li>
+                <li>Via this Link: antatlas.ai</li>
+              </ul>
+            </div>
           </div>
         </section>
 
         {/* CTA */}
-        <section className="section-padding pt-0">
+        <section className="py-8 md:py-10">
           <div className="container-narrow text-center">
             <Button variant="hero-secondary" asChild>
               <a href="/">← Back to homepage</a>
