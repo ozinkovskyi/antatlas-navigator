@@ -7,8 +7,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Check } from "lucide-react";
+import { track, identify } from "@/lib/analytics";
+import { Check, Loader2 } from "lucide-react";
 import { useState } from "react";
+
+// When empty, form POSTs to /api/pilot (Cloudflare Pages Function). Set for local dev (e.g. Formspree).
+const PILOT_FORM_ENDPOINT = (import.meta.env.VITE_PILOT_FORM_ENDPOINT as string | undefined)?.trim() || "/api/pilot";
 
 const COMPANY_SIZES = [
   { value: "1-10", label: "1–10" },
@@ -28,11 +32,52 @@ const deliverables = [
 
 const PilotOffer = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [companySize, setCompanySize] = useState<string>("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [companyName, setCompanyName] = useState("");
+  const [jobTitle, setJobTitle] = useState("");
+  const [repoCount, setRepoCount] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setError(null);
+    setLoading(true);
+    try {
+      const res = await fetch(PILOT_FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName,
+          lastName,
+          email,
+          companyName,
+          jobTitle,
+          companySize: companySize || undefined,
+          repoCount: repoCount || undefined,
+          _subject: "AntAtlas — 2-week pilot request",
+        }),
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(text || `HTTP ${res.status}`);
+      }
+      track("Pilot Form Submitted", {
+        companySize: companySize || undefined,
+        companyName,
+        jobTitle,
+        repoCount: repoCount || undefined,
+      });
+      identify(email, { firstName, lastName, companyName, jobTitle });
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -88,13 +133,16 @@ const PilotOffer = () => {
                     Tell us a bit about your setup. We&apos;ll review your request and get back within 2
                     business days.
                   </p>
+                  {error && (
+                    <p className="text-sm text-destructive bg-destructive/10 p-3 rounded-md">{error}</p>
+                  )}
                   <div className="grid grid-cols-2 gap-4">
-                    <Input placeholder="First name" required />
-                    <Input placeholder="Last name" required />
+                    <Input placeholder="First name" required value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+                    <Input placeholder="Last name" required value={lastName} onChange={(e) => setLastName(e.target.value)} />
                   </div>
-                  <Input placeholder="Work email" type="email" required />
-                  <Input placeholder="Company name" required />
-                  <Input placeholder="Job title" required />
+                  <Input placeholder="Work email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+                  <Input placeholder="Company name" required value={companyName} onChange={(e) => setCompanyName(e.target.value)} />
+                  <Input placeholder="Job title" required value={jobTitle} onChange={(e) => setJobTitle(e.target.value)} />
                   <Select name="companySize" value={companySize} onValueChange={setCompanySize}>
                     <SelectTrigger>
                       <SelectValue placeholder="Company size (people)" />
@@ -107,10 +155,17 @@ const PilotOffer = () => {
                       ))}
                     </SelectContent>
                   </Select>
-                  <Input placeholder="Number of repos / services (optional)" />
+                  <Input placeholder="Number of repos / services (optional)" value={repoCount} onChange={(e) => setRepoCount(e.target.value)} />
 
-                  <Button variant="accent" className="w-full" size="lg" type="submit">
-                    Join the 2-week pilot
+                  <Button variant="accent" className="w-full" size="lg" type="submit" disabled={loading}>
+                    {loading ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Sending…
+                      </>
+                    ) : (
+                      "Join the 2-week pilot"
+                    )}
                   </Button>
                   <p className="text-xs text-muted-foreground text-center">
                     Early access · No credit card required · Read-only repo access.
