@@ -553,9 +553,11 @@ const AntColonyHero = () => {
 
       const p1 = getNodePos(conn.from);
       const p2 = getNodePos(conn.to);
+      const n1World = { ...n1, x: n1.x * vw, y: n1.y * vh } as unknown as ColonyNode;
+      const n2World = { ...n2, x: n2.x * vw, y: n2.y * vh } as unknown as ColonyNode;
       const cp = getControlPoint(
-        { ...n1, x: n1.x * vw, y: n1.y * vh } as any,
-        { ...n2, x: n2.x * vw, y: n2.y * vh } as any,
+        n1World,
+        n2World,
         1, 1
       );
       const cpScreen = worldToScreen(cp.cx, cp.cy);
@@ -784,7 +786,9 @@ const AntColonyHero = () => {
 
       const w1x = n1.x * vw, w1y = n1.y * vh;
       const w2x = n2.x * vw, w2y = n2.y * vh;
-      const cpW = getControlPoint({ ...n1, x: w1x, y: w1y } as any, { ...n2, x: w2x, y: w2y } as any, 1, 1);
+      const n1World = { ...n1, x: w1x, y: w1y } as unknown as ColonyNode;
+      const n2World = { ...n2, x: w2x, y: w2y } as unknown as ColonyNode;
+      const cpW = getControlPoint(n1World, n2World, 1, 1);
       const prog = ant.reverse ? 1 - ant.progress : ant.progress;
       const wp = quadBezier(w1x, w1y, cpW.cx, cpW.cy, w2x, w2y, prog);
       const sp = worldToScreen(wp.x, wp.y);
@@ -1083,10 +1087,9 @@ const AntColonyHero = () => {
       const n1 = NODE_MAP.get(conn.from);
       const n2 = NODE_MAP.get(conn.to);
       if (!n1 || !n2) continue;
-      const cpW = getControlPoint(
-        { ...n1, x: n1.x * vw, y: n1.y * vh } as any,
-        { ...n2, x: n2.x * vw, y: n2.y * vh } as any, 1, 1
-      );
+      const n1World = { ...n1, x: n1.x * vw, y: n1.y * vh } as unknown as ColonyNode;
+      const n2World = { ...n2, x: n2.x * vw, y: n2.y * vh } as unknown as ColonyNode;
+      const cpW = getControlPoint(n1World, n2World, 1, 1);
       const d = distToQuadBezier(wp.x, wp.y, n1.x * vw, n1.y * vh, cpW.cx, cpW.cy, n2.x * vw, n2.y * vh);
       if (d < 14) return { type: "connection" as const, id: conn.id, conn };
     }

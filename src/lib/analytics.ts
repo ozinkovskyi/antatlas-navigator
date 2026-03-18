@@ -102,7 +102,6 @@ export function initAnalytics(): void {
   });
   initialized = true;
   if (debug) {
-    // eslint-disable-next-line no-console
     console.log("[mixpanel] initialized", { apiHost, autocapture });
   }
 
@@ -152,7 +151,6 @@ export function isAnalyticsReady(): boolean {
 export function track(event: string, properties?: Record<string, unknown>): void {
   if (!initialized) return;
   if (debug) {
-    // eslint-disable-next-line no-console
     console.log("[mixpanel] track", event, properties ?? {});
   }
   mixpanel.track(event, withGeo(properties));
@@ -161,7 +159,6 @@ export function track(event: string, properties?: Record<string, unknown>): void
 export function trackPageView(path: string, title?: string): void {
   if (!initialized) return;
   if (debug) {
-    // eslint-disable-next-line no-console
     console.log("[mixpanel] pageview", { path, title: title ?? document.title });
   }
   mixpanel.track("Page View", withGeo({
