@@ -3,6 +3,7 @@ import mixpanel from "mixpanel-browser";
 const token = import.meta.env.VITE_MIXPANEL_TOKEN as string | undefined;
 const apiHost = (import.meta.env.VITE_MIXPANEL_API_HOST as string | undefined)?.trim() || "https://api-eu.mixpanel.com";
 const autocapture = String(import.meta.env.VITE_MIXPANEL_AUTOCAPTURE ?? "").toLowerCase() === "true";
+const debug = String(import.meta.env.VITE_MIXPANEL_DEBUG ?? "").toLowerCase() === "true";
 
 let initialized = false;
 
@@ -52,6 +53,14 @@ function getCampaignProps(): Campaign {
   }
 }
 
+function currentPath(): string {
+  try {
+    return `${window.location.pathname || "/"}${window.location.search || ""}${window.location.hash || ""}`;
+  } catch {
+    return "/";
+  }
+}
+
 async function fetchGeo(): Promise<Geo> {
   try {
     const res = await fetch("https://ip-api.com/json/?fields=country,regionName,city", { signal: AbortSignal.timeout(5000) });
@@ -87,10 +96,23 @@ export function initAnalytics(): void {
     ignore_dnt: false,
     track_pageview: false, // we track page views manually on route change
     api_host: apiHost,
+    debug,
     // Autocapture is intentionally opt-in via env to avoid noisy or sensitive data collection by default.
     ...(autocapture ? { autocapture: true } : {}),
   });
   initialized = true;
+  if (debug) {
+    // eslint-disable-next-line no-console
+    console.log("[mixpanel] initialized", { apiHost, autocapture });
+  }
+
+  // Entry event: one per session on initial load.
+  mixpanel.track("Site Opened", withGeo({
+    path: currentPath(),
+    title: document.title,
+    url: window.location.href,
+  }));
+
   const campaign = getCampaignProps();
   // Keep "first touch" attribution stable.
   mixpanel.register_once(
@@ -129,11 +151,19 @@ export function isAnalyticsReady(): boolean {
 
 export function track(event: string, properties?: Record<string, unknown>): void {
   if (!initialized) return;
+  if (debug) {
+    // eslint-disable-next-line no-console
+    console.log("[mixpanel] track", event, properties ?? {});
+  }
   mixpanel.track(event, withGeo(properties));
 }
 
 export function trackPageView(path: string, title?: string): void {
   if (!initialized) return;
+  if (debug) {
+    // eslint-disable-next-line no-console
+    console.log("[mixpanel] pageview", { path, title: title ?? document.title });
+  }
   mixpanel.track("Page View", withGeo({
     path,
     title: title ?? document.title,

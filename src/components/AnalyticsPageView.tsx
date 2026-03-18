@@ -6,8 +6,10 @@ export default function AnalyticsPageView() {
   const location = useLocation();
 
   useEffect(() => {
-    trackPageView(location.pathname || "/");
-  }, [location.pathname]);
+    // Track hash changes too (landing uses anchor navigation like /#pilot).
+    const path = `${location.pathname || "/"}${location.search || ""}${location.hash || ""}`;
+    trackPageView(path);
+  }, [location.pathname, location.search, location.hash]);
 
   return null;
 }
