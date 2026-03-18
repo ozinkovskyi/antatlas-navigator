@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:dev": "vite build --mode development",
-    "deploy": "npm run build && bash -lc \"bunx wrangler@latest pages deploy dist --project-name \\\"$CF_PROJECT_NAME\\\" --branch \\\"${CF_BRANCH:-main}\\\"\"",
+    "deploy": "npm run build && bash -lc \"npx -y wrangler@latest pages deploy dist --project-name \\\"$CF_PROJECT_NAME\\\" --branch \\\"${CF_BRANCH:-main}\\\"\"",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
