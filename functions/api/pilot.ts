@@ -2,6 +2,8 @@ export interface Env {
   RESEND_API_KEY: string;
   RESEND_FROM: string;
   RESEND_TO: string;
+  // Optional: when set, we also track a server-side Mixpanel event for successful submissions.
+  MIXPANEL_TOKEN?: string;
 }
 
 // Cloudflare Pages Function context (no @cloudflare/workers-types required)
@@ -61,8 +63,38 @@ function escapeHtml(s: string): string {
     .replace(/"/g, "&quot;");
 }
 
+function toBase64Utf8(input: string): string {
+  // btoa expects latin1; encode as UTF-8 first.
+  return btoa(unescape(encodeURIComponent(input)));
+}
+
+async function trackMixpanelEvent(token: string, event: string, props: Record<string, unknown>): Promise<void> {
+  try {
+    const payload = [
+      {
+        event,
+        properties: {
+          token,
+          time: Math.floor(Date.now() / 1000),
+          ...props,
+        },
+      },
+    ];
+    const body = new URLSearchParams({
+      data: toBase64Utf8(JSON.stringify(payload)),
+    });
+    await fetch("https://api.mixpanel.com/track?ip=1", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body,
+    });
+  } catch {
+    // best-effort; never break the form endpoint
+  }
+}
+
 export const onRequestPost = async (context: PilotContext) => {
-  const { RESEND_API_KEY, RESEND_FROM, RESEND_TO } = context.env;
+  const { RESEND_API_KEY, RESEND_FROM, RESEND_TO, MIXPANEL_TOKEN } = context.env;
   if (!RESEND_API_KEY || !RESEND_FROM || !RESEND_TO) {
     return jsonResponse(
       { error: "Server configuration error: missing Resend env vars" },
@@ -119,6 +151,19 @@ export const onRequestPost = async (context: PilotContext) => {
       { error: (resBody as { message?: string }).message ?? "Failed to send email" },
       res.status >= 400 && res.status < 600 ? res.status : 500
     );
+  }
+
+  if (typeof MIXPANEL_TOKEN === "string" && MIXPANEL_TOKEN.trim() && email) {
+    void trackMixpanelEvent(MIXPANEL_TOKEN.trim(), "Pilot Form Submitted (server)", {
+      distinct_id: email,
+      firstName: firstName || undefined,
+      lastName: lastName || undefined,
+      companyName: companyName || undefined,
+      jobTitle: jobTitle || undefined,
+      companySize: typeof data.companySize === "string" ? data.companySize : undefined,
+      repoCount: typeof data.repoCount === "string" ? data.repoCount : undefined,
+      source: "api/pilot",
+    });
   }
 
   return jsonResponse({ ok: true }, 200);

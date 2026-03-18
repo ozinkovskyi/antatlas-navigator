@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/select";
 import { track, identify } from "@/lib/analytics";
 import { Check, Loader2 } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 // When empty, form POSTs to /api/pilot (Cloudflare Pages Function). Set for local dev (e.g. Formspree).
 const PILOT_FORM_ENDPOINT = (import.meta.env.VITE_PILOT_FORM_ENDPOINT as string | undefined)?.trim() || "/api/pilot";
@@ -42,6 +42,24 @@ const PilotOffer = () => {
   const [jobTitle, setJobTitle] = useState("");
   const [repoCount, setRepoCount] = useState("");
 
+  const startedTrackedRef = useRef(false);
+  const formSessionId = useMemo(() => {
+    try {
+      return crypto.randomUUID();
+    } catch {
+      return String(Date.now());
+    }
+  }, []);
+
+  const trackStartedIfNeeded = () => {
+    if (startedTrackedRef.current) return;
+    startedTrackedRef.current = true;
+    track("Pilot Form Started", {
+      formSessionId,
+      endpoint: PILOT_FORM_ENDPOINT,
+    });
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -62,19 +80,33 @@ const PilotOffer = () => {
         }),
       });
       if (!res.ok) {
-        const text = await res.text();
-        throw new Error(text || `HTTP ${res.status}`);
+        const text = await res.text().catch(() => "");
+        const err = new Error(text || `HTTP ${res.status}`);
+        (err as Error & { status?: number; responseText?: string }).status = res.status;
+        (err as Error & { status?: number; responseText?: string }).responseText = text || undefined;
+        throw err;
       }
       track("Pilot Form Submitted", {
+        formSessionId,
         companySize: companySize || undefined,
         companyName,
         jobTitle,
         repoCount: repoCount || undefined,
+        endpoint: PILOT_FORM_ENDPOINT,
       });
       identify(email, { firstName, lastName, companyName, jobTitle });
       setSubmitted(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      const message = err instanceof Error ? err.message : "Something went wrong. Please try again.";
+      const status = err instanceof Error ? (err as Error & { status?: number }).status : undefined;
+      track("Pilot Form Submit Failed", {
+        formSessionId,
+        endpoint: PILOT_FORM_ENDPOINT,
+        status,
+        errorType: status ? "http" : "exception",
+        message,
+      });
+      setError(message);
     } finally {
       setLoading(false);
     }
@@ -137,13 +169,44 @@ const PilotOffer = () => {
                     <p className="text-sm text-destructive bg-destructive/10 p-3 rounded-md">{error}</p>
                   )}
                   <div className="grid grid-cols-2 gap-4">
-                    <Input placeholder="First name" required value={firstName} onChange={(e) => setFirstName(e.target.value)} />
-                    <Input placeholder="Last name" required value={lastName} onChange={(e) => setLastName(e.target.value)} />
+                    <Input
+                      placeholder="First name"
+                      required
+                      value={firstName}
+                      onFocus={trackStartedIfNeeded}
+                      onChange={(e) => { trackStartedIfNeeded(); setFirstName(e.target.value); }}
+                    />
+                    <Input
+                      placeholder="Last name"
+                      required
+                      value={lastName}
+                      onFocus={trackStartedIfNeeded}
+                      onChange={(e) => { trackStartedIfNeeded(); setLastName(e.target.value); }}
+                    />
                   </div>
-                  <Input placeholder="Work email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-                  <Input placeholder="Company name" required value={companyName} onChange={(e) => setCompanyName(e.target.value)} />
-                  <Input placeholder="Job title" required value={jobTitle} onChange={(e) => setJobTitle(e.target.value)} />
-                  <Select name="companySize" value={companySize} onValueChange={setCompanySize}>
+                  <Input
+                    placeholder="Work email"
+                    type="email"
+                    required
+                    value={email}
+                    onFocus={trackStartedIfNeeded}
+                    onChange={(e) => { trackStartedIfNeeded(); setEmail(e.target.value); }}
+                  />
+                  <Input
+                    placeholder="Company name"
+                    required
+                    value={companyName}
+                    onFocus={trackStartedIfNeeded}
+                    onChange={(e) => { trackStartedIfNeeded(); setCompanyName(e.target.value); }}
+                  />
+                  <Input
+                    placeholder="Job title"
+                    required
+                    value={jobTitle}
+                    onFocus={trackStartedIfNeeded}
+                    onChange={(e) => { trackStartedIfNeeded(); setJobTitle(e.target.value); }}
+                  />
+                  <Select name="companySize" value={companySize} onValueChange={(v) => { trackStartedIfNeeded(); setCompanySize(v); }}>
                     <SelectTrigger>
                       <SelectValue placeholder="Company size (people)" />
                     </SelectTrigger>
@@ -155,7 +218,12 @@ const PilotOffer = () => {
                       ))}
                     </SelectContent>
                   </Select>
-                  <Input placeholder="Number of repos / services (optional)" value={repoCount} onChange={(e) => setRepoCount(e.target.value)} />
+                  <Input
+                    placeholder="Number of repos / services (optional)"
+                    value={repoCount}
+                    onFocus={trackStartedIfNeeded}
+                    onChange={(e) => { trackStartedIfNeeded(); setRepoCount(e.target.value); }}
+                  />
 
                   <Button variant="accent" className="w-full" size="lg" type="submit" disabled={loading}>
                     {loading ? (
