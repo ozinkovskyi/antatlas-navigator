@@ -97,108 +97,134 @@ async function trackMixpanelEvent(
             data: toBase64Utf8(JSON.stringify(payload)),
         });
 
-        await fetch("https://api.mixpanel.com/track?ip=1", {
+        const res = await fetch("https://api.mixpanel.com/track?ip=1", {
             method: "POST",
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
             body,
         });
-    } catch {
-        // best effort
+
+        if (!res.ok) {
+            console.error("Mixpanel track failed", res.status, await res.text());
+        }
+    } catch (err) {
+        console.error("Mixpanel exception", err);
     }
 }
 
 export default {
     async fetch(request: Request, env: Env): Promise<Response> {
-        const url = new URL(request.url);
-
-        if (url.pathname === "/api/pilot" && request.method === "OPTIONS") {
-            return new Response(null, { status: 204, headers: corsHeaders });
-        }
-
-        if (url.pathname !== "/api/pilot") {
-            return new Response("Not Found", { status: 404 });
-        }
-
-        if (request.method !== "POST") {
-            return jsonResponse({ error: "Method not allowed" }, 405, {
-                Allow: "POST, OPTIONS",
-            });
-        }
-
-        const { RESEND_API_KEY, RESEND_FROM, RESEND_TO, MIXPANEL_TOKEN } = env;
-        console.log({
-            hasKey: !!env.RESEND_API_KEY,
-            hasFrom: !!env.RESEND_FROM,
-            hasTo: !!env.RESEND_TO,
-        });
-
-        if (!RESEND_API_KEY || !RESEND_FROM || !RESEND_TO) {
-            return jsonResponse(
-                { error: "Server configuration error: missing Resend env vars" },
-                500
-            );
-        }
-
-        let data: PilotBody;
         try {
-            const body = await request.json();
-            data = typeof body === "object" && body !== null ? (body as PilotBody) : {};
-        } catch {
-            return jsonResponse({ error: "Invalid JSON body" }, 400);
-        }
+            const url = new URL(request.url);
 
-        const email = typeof data.email === "string" ? data.email.trim() : "";
-        const firstName = typeof data.firstName === "string" ? data.firstName.trim() : "";
-        const lastName = typeof data.lastName === "string" ? data.lastName.trim() : "";
-        const companyName =
-            typeof data.companyName === "string" ? data.companyName.trim() : "";
-        const jobTitle = typeof data.jobTitle === "string" ? data.jobTitle.trim() : "";
+            if (url.pathname === "/api/pilot" && request.method === "OPTIONS") {
+                return new Response(null, { status: 204, headers: corsHeaders });
+            }
 
-        if (!email) {
-            return jsonResponse({ error: "Email is required" }, 400);
-        }
+            if (url.pathname !== "/api/pilot") {
+                return new Response("Not Found", { status: 404 });
+            }
 
-        const resend = new Resend(RESEND_API_KEY);
-        const idempotencyKey = `pilot-form/${email}`.slice(0, 256);
+            if (request.method !== "POST") {
+                return jsonResponse({ error: "Method not allowed" }, 405, {
+                    Allow: "POST, OPTIONS",
+                });
+            }
 
-        const { error } = await resend.emails.send(
-            {
+            const { RESEND_API_KEY, RESEND_FROM, RESEND_TO, MIXPANEL_TOKEN } = env;
+
+            console.log("env check<<<<<<<", {
+                hasKey: !!RESEND_API_KEY,
+                hasFrom: !!RESEND_FROM,
+                hasTo: !!RESEND_TO,
+            });
+
+            if (!RESEND_API_KEY || !RESEND_FROM || !RESEND_TO) {
+                return jsonResponse(
+                    { error: "Server configuration error: missing Resend env vars" },
+                    500
+                );
+            }
+
+            let data: PilotBody;
+            try {
+                const body = await request.json();
+                data = typeof body === "object" && body !== null ? (body as PilotBody) : {};
+            } catch (err) {
+                console.error("Invalid JSON", err);
+                return jsonResponse({ error: "Invalid JSON body" }, 400);
+            }
+
+            const email = typeof data.email === "string" ? data.email.trim() : "";
+            const firstName = typeof data.firstName === "string" ? data.firstName.trim() : "";
+            const lastName = typeof data.lastName === "string" ? data.lastName.trim() : "";
+            const companyName =
+                typeof data.companyName === "string" ? data.companyName.trim() : "";
+            const jobTitle = typeof data.jobTitle === "string" ? data.jobTitle.trim() : "";
+
+            if (!email) {
+                return jsonResponse({ error: "Email is required" }, 400);
+            }
+
+            console.log("about to send email", {
+                to: RESEND_TO,
                 from: RESEND_FROM,
-                to: [RESEND_TO],
                 replyTo: email,
-                subject: data._subject ?? "AntAtlas — 2-week pilot request",
-                html: buildEmailHtml({
-                    ...data,
+            });
+
+            const resend = new Resend(RESEND_API_KEY);
+            const idempotencyKey = `pilot-form/${email}`.slice(0, 256);
+
+            let sendResult;
+            try {
+                sendResult = await resend.emails.send(
+                    {
+                        from: RESEND_FROM,
+                        to: [RESEND_TO],
+                        replyTo: email,
+                        subject: data._subject ?? "AntAtlas — 2-week pilot request",
+                        html: buildEmailHtml({
+                            ...data,
+                            firstName: firstName || undefined,
+                            lastName: lastName || undefined,
+                            email,
+                            companyName: companyName || undefined,
+                            jobTitle: jobTitle || undefined,
+                        }),
+                    },
+                    { idempotencyKey }
+                );
+            } catch (err) {
+                console.error("Resend threw", err);
+                return jsonResponse({ error: "Resend request crashed" }, 500);
+            }
+
+            console.log("resend result", sendResult);
+
+            if (sendResult?.error) {
+                console.error("Resend API error", sendResult.error);
+                return jsonResponse(
+                    { error: sendResult.error.message ?? "Failed to send email" },
+                    500
+                );
+            }
+
+            if (typeof MIXPANEL_TOKEN === "string" && MIXPANEL_TOKEN.trim()) {
+                void trackMixpanelEvent(MIXPANEL_TOKEN.trim(), "Pilot Form Submitted (server)", {
+                    distinct_id: email,
                     firstName: firstName || undefined,
                     lastName: lastName || undefined,
-                    email,
                     companyName: companyName || undefined,
                     jobTitle: jobTitle || undefined,
-                }),
-            },
-            { idempotencyKey }
-        );
+                    companySize: typeof data.companySize === "string" ? data.companySize : undefined,
+                    repoCount: typeof data.repoCount === "string" ? data.repoCount : undefined,
+                    source: "api/pilot",
+                });
+            }
 
-        if (error) {
-            return jsonResponse(
-                { error: error.message ?? "Failed to send email" },
-                500
-            );
+            return jsonResponse({ ok: true }, 200);
+        } catch (err) {
+            console.error("Unhandled /api/pilot error", err);
+            return jsonResponse({ error: "Internal server error" }, 500);
         }
-
-        if (typeof MIXPANEL_TOKEN === "string" && MIXPANEL_TOKEN.trim()) {
-            void trackMixpanelEvent(MIXPANEL_TOKEN.trim(), "Pilot Form Submitted (server)", {
-                distinct_id: email,
-                firstName: firstName || undefined,
-                lastName: lastName || undefined,
-                companyName: companyName || undefined,
-                jobTitle: jobTitle || undefined,
-                companySize: typeof data.companySize === "string" ? data.companySize : undefined,
-                repoCount: typeof data.repoCount === "string" ? data.repoCount : undefined,
-                source: "api/pilot",
-            });
-        }
-
-        return jsonResponse({ ok: true }, 200);
     },
 };
