@@ -125,21 +125,25 @@ export const onRequestPost = async (context: PilotContext) => {
   const resend = new Resend(RESEND_API_KEY);
   const idempotencyKey = `pilot-form/${email}`.slice(0, 256);
 
-  const { data: sendData, error } = await resend.emails.send({
-    from: RESEND_FROM,
-    to: [RESEND_TO],
-    replyTo: email,
-    subject: data._subject ?? "AntAtlas — 2-week pilot request",
-    html: buildEmailHtml({
-      ...data,
-      firstName: firstName || undefined,
-      lastName: lastName || undefined,
-      email,
-      companyName: companyName || undefined,
-      jobTitle: jobTitle || undefined,
-    }),
-    idempotencyKey,
-  });
+  const { data: sendData, error } = await resend.emails.send(
+    {
+      from: RESEND_FROM,
+      to: [RESEND_TO],
+      replyTo: email,
+      subject: data._subject ?? "AntAtlas — 2-week pilot request",
+      html: buildEmailHtml({
+        ...data,
+        firstName: firstName || undefined,
+        lastName: lastName || undefined,
+        email,
+        companyName: companyName || undefined,
+        jobTitle: jobTitle || undefined,
+      }),
+    },
+    {
+      idempotencyKey,
+    }
+  );
 
   if (error) {
     return jsonResponse(

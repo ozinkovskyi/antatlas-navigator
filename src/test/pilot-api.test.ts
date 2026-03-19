@@ -116,15 +116,15 @@ describe("Cloudflare Pages Function: /api/pilot", () => {
     expect(resendCtor).toHaveBeenCalledWith(RESEND_API_KEY);
 
     expect(resendEmailsSend).toHaveBeenCalledTimes(1);
-    const [sendArgs] = resendEmailsSend.mock.calls[0] as [
+    const [sendArgs, sendOpts] = resendEmailsSend.mock.calls[0] as [
       {
         from: string;
         to: string[];
         replyTo: string;
         subject: string;
         html: string;
-        idempotencyKey: string;
       },
+      { idempotencyKey: string },
     ];
 
     expect(sendArgs.from).toBe(RESEND_FROM);
@@ -132,7 +132,7 @@ describe("Cloudflare Pages Function: /api/pilot", () => {
     expect(sendArgs.replyTo).toBe(replyTo);
     expect(sendArgs.subject).toBe("AntAtlas — 2-week pilot request");
     expect(sendArgs.html).toContain(replyTo);
-    expect(sendArgs.idempotencyKey).toMatch(/^pilot-form\//);
+    expect(sendOpts.idempotencyKey).toMatch(/^pilot-form\//);
   });
 });
 
