@@ -4,7 +4,7 @@ export interface Env {
     RESEND_API_KEY: string;
     RESEND_FROM: string;
     RESEND_TO: string;
-    MIXPANEL_TOKEN?: string;
+    VITE_MIXPANEL_TOKEN?: string;
 }
 
 type PilotBody = {
@@ -130,7 +130,7 @@ export default {
                 });
             }
 
-            const { RESEND_API_KEY, RESEND_FROM, RESEND_TO, MIXPANEL_TOKEN } = env;
+            const { RESEND_API_KEY, RESEND_FROM, RESEND_TO, VITE_MIXPANEL_TOKEN } = env;
 
             console.log("env check<<<<<<<", {
                 hasKey: !!RESEND_API_KEY,
@@ -208,8 +208,8 @@ export default {
                 );
             }
 
-            if (typeof MIXPANEL_TOKEN === "string" && MIXPANEL_TOKEN.trim()) {
-                void trackMixpanelEvent(MIXPANEL_TOKEN.trim(), "Pilot Form Submitted (server)", {
+            if (typeof VITE_MIXPANEL_TOKEN === "string" && VITE_MIXPANEL_TOKEN.trim()) {
+                void trackMixpanelEvent(VITE_MIXPANEL_TOKEN.trim(), "Pilot Form Submitted (server)", {
                     distinct_id: email,
                     firstName: firstName || undefined,
                     lastName: lastName || undefined,
