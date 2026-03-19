@@ -126,6 +126,11 @@ export default {
         }
 
         const { RESEND_API_KEY, RESEND_FROM, RESEND_TO, MIXPANEL_TOKEN } = env;
+        console.log({
+            hasKey: !!env.RESEND_API_KEY,
+            hasFrom: !!env.RESEND_FROM,
+            hasTo: !!env.RESEND_TO,
+        });
 
         if (!RESEND_API_KEY || !RESEND_FROM || !RESEND_TO) {
             return jsonResponse(
