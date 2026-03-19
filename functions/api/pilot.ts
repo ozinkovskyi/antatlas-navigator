@@ -1,3 +1,5 @@
+import { Resend } from "resend";
+
 export interface Env {
   RESEND_API_KEY: string;
   RESEND_FROM: string;
@@ -120,10 +122,13 @@ export const onRequestPost = async (context: PilotContext) => {
     return jsonResponse({ error: "Email is required" }, 400);
   }
 
-  const payload = {
+  const resend = new Resend(RESEND_API_KEY);
+  const idempotencyKey = `pilot-form/${email}`.slice(0, 256);
+
+  const { data: sendData, error } = await resend.emails.send({
     from: RESEND_FROM,
     to: [RESEND_TO],
-    reply_to: email,
+    replyTo: email,
     subject: data._subject ?? "AntAtlas — 2-week pilot request",
     html: buildEmailHtml({
       ...data,
@@ -133,25 +138,18 @@ export const onRequestPost = async (context: PilotContext) => {
       companyName: companyName || undefined,
       jobTitle: jobTitle || undefined,
     }),
-  };
-
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${RESEND_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
+    idempotencyKey,
   });
 
-  const resBody = await res.json().catch(() => ({}));
-
-  if (!res.ok) {
+  if (error) {
     return jsonResponse(
-      { error: (resBody as { message?: string }).message ?? "Failed to send email" },
-      res.status >= 400 && res.status < 600 ? res.status : 500
+      { error: error.message ?? "Failed to send email" },
+      500
     );
   }
+
+  // `sendData` contains the provider response id; this endpoint only needs success/failure.
+  void sendData;
 
   if (typeof MIXPANEL_TOKEN === "string" && MIXPANEL_TOKEN.trim() && email) {
     void trackMixpanelEvent(MIXPANEL_TOKEN.trim(), "Pilot Form Submitted (server)", {
