@@ -5,7 +5,7 @@ import ThemeToggle from "./ThemeToggle";
 import ScrollIndicator from "./ScrollIndicator";
 
 const Hero = () => (
-  <section className="relative min-h-screen flex flex-col overflow-hidden">
+  <section className="relative min-h-dvh flex flex-col overflow-hidden">
     <AntConstellation />
     <div className="pointer-events-none absolute inset-0">
       <div className="absolute -left-32 top-16 w-[420px] h-[420px] rounded-full bg-accent/[0.07] blur-[120px]" />
@@ -120,8 +120,11 @@ const Hero = () => (
       </div>
     </div>
 
-    {/* Bottom bar — pinned to bottom */}
-    <div className="relative z-50 pb-6 pt-8 animate-fade-in" style={{ animationDelay: "0.6s" }}>
+    {/* Bottom bar — pinned to bottom (safe-area aware for mobile browsers) */}
+    <div
+      className="relative z-50 pt-8 pb-[calc(1.25rem+env(safe-area-inset-bottom))] md:pb-[calc(1.5rem+env(safe-area-inset-bottom))] animate-fade-in"
+      style={{ animationDelay: "0.6s" }}
+    >
       <div className="container-wide flex items-center justify-between">
         <ThemeToggle />
         <ScrollIndicator />
