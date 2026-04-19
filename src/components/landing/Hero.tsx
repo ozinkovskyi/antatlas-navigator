@@ -81,7 +81,7 @@ const Hero = () => (
             className="text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-accent mb-5 md:mb-6 animate-fade-in-up"
             style={{ fontFamily: "'Clash Display', 'Lexend', system-ui, sans-serif", animationDelay: "0.12s" }}
           >
-            Living architecture map for distributed engineering teams
+            Keep system understanding trustworthy as distributed systems change
           </p>
 
           {/* Subheadline */}
@@ -89,8 +89,7 @@ const Hero = () => (
             className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-8 md:mb-10 leading-relaxed animate-fade-in-up"
             style={{ animationDelay: "0.2s" }}
           >
-            From your repos and specs to an always-current system map, feature trails, and PR-reviewed
-            Confluence docs.
+            AntAtlas shows what a change affects, where documentation drifts, and how system knowledge loses trust across repositories, specifications, and services.
           </p>
 
           {/* CTA */}
