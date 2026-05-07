@@ -1,24 +1,40 @@
 // Builds public/og-image.png — a 1200×630 PNG used by og:image / twitter:image.
 //
-// Renders the entire image as a single SVG (background + ant illustration +
-// brand text), then converts to PNG via sharp. No external assets needed
-// beyond what's already in the brand colour palette.
+// Renders the AntAtlas wordmark + ant logo, both centered horizontally and
+// stacked vertically as a single group. Wordmark mirrors the landing page's
+// hero h1 styling (font-bold, tracking-tight, leading-none, "Ant" in white +
+// "Atlas" in accent orange).
 //
 // Run with: node scripts/generate-og-image.mjs
-// Re-run when the title/tagline copy changes.
 
 import sharp from "sharp";
-import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const outPath = resolve(__dirname, "../public/og-image.png");
 
-// 1200×630 — the exact OG/Twitter recommended size, declared in index.html
-// via og:image:width / og:image:height.
 const W = 1200;
 const H = 630;
+const CX = W / 2;
+
+// Layout: wordmark on top, ant below, vertically centered as a group.
+const WORDMARK_Y = 270;     // baseline
+const ANT_SCALE = 3.2;
+const ANT_CX_RAW = 60;
+const ANT_CY_RAW = 50;
+const ANT_CX = CX;
+const ANT_CY = 460;
+const ANT_TX = ANT_CX - ANT_CX_RAW * ANT_SCALE;
+const ANT_TY = ANT_CY - ANT_CY_RAW * ANT_SCALE;
+
+// Hero h1 styling parity (Tailwind text-8xl ≈ 96px, tracking-tight ≈ -0.025em,
+// font-bold = 700, leading-none = line-height 1). font-family falls back through
+// the same stack as index.css; "Clash Display" is unlikely to be installed on
+// the headless renderer, so system-ui will take over — visually similar weight.
+const FONT_STACK = `'Clash Display', Lexend, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif`;
+const WORDMARK_SIZE = 140;
+const WORDMARK_TRACKING = -3.5;
 
 const svg = `
 <svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
@@ -32,15 +48,20 @@ const svg = `
       <stop offset="100%" stop-color="#b84a1f"/>
     </linearGradient>
     <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ea6b3c" stop-opacity="0.15"/>
+      <stop offset="0%" stop-color="#ea6b3c" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#ea6b3c" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
   <rect width="${W}" height="${H}" fill="url(#bg)"/>
-  <circle cx="220" cy="315" r="280" fill="url(#halo)"/>
+  <circle cx="${ANT_CX}" cy="${ANT_CY}" r="280" fill="url(#halo)"/>
 
-  <g transform="translate(120, 175) scale(2.8)">
+  <text x="${CX}" y="${WORDMARK_Y}" text-anchor="middle"
+        fill="#ffffff" font-size="${WORDMARK_SIZE}" font-weight="700"
+        letter-spacing="${WORDMARK_TRACKING}"
+        font-family="${FONT_STACK}">Ant<tspan fill="#ea6b3c">Atlas</tspan></text>
+
+  <g transform="translate(${ANT_TX}, ${ANT_TY}) scale(${ANT_SCALE})">
     <ellipse cx="60" cy="88" rx="15" ry="13" fill="url(#ant-grad)"/>
     <ellipse cx="60" cy="64" rx="11" ry="10" fill="url(#ant-grad)"/>
     <ellipse cx="60" cy="44" rx="13" ry="12" fill="url(#ant-grad)"/>
@@ -59,28 +80,6 @@ const svg = `
     <circle cx="53" cy="40" r="2" fill="#1a9e8c"/>
     <circle cx="69" cy="40" r="2" fill="#1a9e8c"/>
   </g>
-
-  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="540" y="180" fill="#ea6b3c" font-size="48" font-weight="700" letter-spacing="4">ANTATLAS</text>
-    <text x="540" y="262" fill="#ffffff" font-size="52" font-weight="700">The context layer for</text>
-    <text x="540" y="326" fill="#ffffff" font-size="52" font-weight="700">engineering systems.</text>
-    <text x="540" y="390" fill="#9ca3af" font-size="22" font-weight="400">Spots docs drift after code and API changes —</text>
-    <text x="540" y="423" fill="#9ca3af" font-size="22" font-weight="400">shows what&apos;s affected, explains why,</text>
-    <text x="540" y="456" fill="#9ca3af" font-size="22" font-weight="400">and suggests an update you can approve.</text>
-  </g>
-
-  <!-- Call-to-action pill (validator flagged "missing CTA") -->
-  <g transform="translate(540, 510)">
-    <rect x="0" y="0" width="220" height="56" rx="12" fill="#ea6b3c"/>
-    <text x="110" y="36" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="600"
-          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-      Start a pilot →
-    </text>
-  </g>
-  <text x="780" y="546" fill="#6b7280" font-size="20" font-weight="400"
-        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    antatlas.ai
-  </text>
 </svg>
 `.trim();
 
