@@ -1,9 +1,7 @@
 // Builds public/og-image.png — a 1200×630 PNG used by og:image / twitter:image.
 //
-// Renders the AntAtlas wordmark + ant logo, both centered horizontally and
-// stacked vertically as a single group. Wordmark mirrors the landing page's
-// hero h1 styling (font-bold, tracking-tight, leading-none, "Ant" in white +
-// "Atlas" in accent orange).
+// Renders the ant logo strictly centered (geometric centre of the canvas) on
+// the dark gradient background. No text, no wordmark — pure brand mark.
 //
 // Run with: node scripts/generate-og-image.mjs
 
@@ -17,24 +15,16 @@ const outPath = resolve(__dirname, "../public/og-image.png");
 const W = 1200;
 const H = 630;
 const CX = W / 2;
+const CY = H / 2;
 
-// Layout: wordmark on top, ant below, vertically centered as a group.
-const WORDMARK_Y = 270;     // baseline
-const ANT_SCALE = 3.2;
+// Source ant viewBox is "30 18 60 64". The drawing's natural centre lands
+// roughly at (60, 50). Scale up and translate so the centre sits exactly at
+// the canvas centre (CX, CY).
+const ANT_SCALE = 5;
 const ANT_CX_RAW = 60;
 const ANT_CY_RAW = 50;
-const ANT_CX = CX;
-const ANT_CY = 460;
-const ANT_TX = ANT_CX - ANT_CX_RAW * ANT_SCALE;
-const ANT_TY = ANT_CY - ANT_CY_RAW * ANT_SCALE;
-
-// Hero h1 styling parity (Tailwind text-8xl ≈ 96px, tracking-tight ≈ -0.025em,
-// font-bold = 700, leading-none = line-height 1). font-family falls back through
-// the same stack as index.css; "Clash Display" is unlikely to be installed on
-// the headless renderer, so system-ui will take over — visually similar weight.
-const FONT_STACK = `'Clash Display', Lexend, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif`;
-const WORDMARK_SIZE = 140;
-const WORDMARK_TRACKING = -3.5;
+const ANT_TX = CX - ANT_CX_RAW * ANT_SCALE;
+const ANT_TY = CY - ANT_CY_RAW * ANT_SCALE;
 
 const svg = `
 <svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
@@ -54,12 +44,7 @@ const svg = `
   </defs>
 
   <rect width="${W}" height="${H}" fill="url(#bg)"/>
-  <circle cx="${ANT_CX}" cy="${ANT_CY}" r="280" fill="url(#halo)"/>
-
-  <text x="${CX}" y="${WORDMARK_Y}" text-anchor="middle"
-        fill="#ffffff" font-size="${WORDMARK_SIZE}" font-weight="700"
-        letter-spacing="${WORDMARK_TRACKING}"
-        font-family="${FONT_STACK}">Ant<tspan fill="#ea6b3c">Atlas</tspan></text>
+  <circle cx="${CX}" cy="${CY}" r="320" fill="url(#halo)"/>
 
   <g transform="translate(${ANT_TX}, ${ANT_TY}) scale(${ANT_SCALE})">
     <ellipse cx="60" cy="88" rx="15" ry="13" fill="url(#ant-grad)"/>
