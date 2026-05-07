@@ -61,14 +61,26 @@ const svg = `
   </g>
 
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="540" y="200" fill="#9ca3af" font-size="22" font-weight="500" letter-spacing="3">ANTATLAS</text>
-    <text x="540" y="285" fill="#ffffff" font-size="56" font-weight="700">The context layer</text>
-    <text x="540" y="350" fill="#ffffff" font-size="56" font-weight="700">for </text>
-    <text x="700" y="350" fill="#ea6b3c" font-size="56" font-weight="700">engineering systems.</text>
-    <text x="540" y="445" fill="#9ca3af" font-size="22" font-weight="400">Spots docs drift after code and API changes —</text>
-    <text x="540" y="478" fill="#9ca3af" font-size="22" font-weight="400">shows what&apos;s affected, explains why,</text>
-    <text x="540" y="511" fill="#9ca3af" font-size="22" font-weight="400">and suggests an update you can approve.</text>
+    <text x="540" y="180" fill="#ea6b3c" font-size="48" font-weight="700" letter-spacing="4">ANTATLAS</text>
+    <text x="540" y="262" fill="#ffffff" font-size="52" font-weight="700">The context layer for</text>
+    <text x="540" y="326" fill="#ffffff" font-size="52" font-weight="700">engineering systems.</text>
+    <text x="540" y="390" fill="#9ca3af" font-size="22" font-weight="400">Spots docs drift after code and API changes —</text>
+    <text x="540" y="423" fill="#9ca3af" font-size="22" font-weight="400">shows what&apos;s affected, explains why,</text>
+    <text x="540" y="456" fill="#9ca3af" font-size="22" font-weight="400">and suggests an update you can approve.</text>
   </g>
+
+  <!-- Call-to-action pill (validator flagged "missing CTA") -->
+  <g transform="translate(540, 510)">
+    <rect x="0" y="0" width="220" height="56" rx="12" fill="#ea6b3c"/>
+    <text x="110" y="36" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="600"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+      Start a pilot →
+    </text>
+  </g>
+  <text x="780" y="546" fill="#6b7280" font-size="20" font-weight="400"
+        font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    antatlas.ai
+  </text>
 </svg>
 `.trim();
 
