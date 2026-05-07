@@ -1,0 +1,126 @@
+# AntAtlas — Full Product Reference for AI Crawlers
+
+Source: https://antatlas.ai/
+
+## What is AntAtlas
+
+The context layer for engineering systems.
+
+AntAtlas spots docs drift after code and API changes. It shows what's
+affected, explains why, and suggests an update you can approve.
+
+It reads from your repositories and machine-readable contracts (OpenAPI,
+GraphQL schemas, Protobuf, configuration files), builds a single architecture
+graph, and pushes maps and updated docs to where your teams already look —
+Confluence, primarily.
+
+## The problems we solve
+
+Distributed systems are powerful, but most teams run them on tribal knowledge
+and stale Confluence pages. AntAtlas builds a current, navigable map of how
+everything fits together.
+
+- **Average onboarding time in distributed systems is weeks.** New engineers
+  spend weeks tracing service boundaries and data flows because docs are
+  outdated or non-existent.
+- **Incident resolution takes longer without system maps.** Without a
+  trustworthy view of dependencies, on-calls page the wrong team and chase
+  red herrings.
+- **80%+ of architecture docs become stale within 3 months.** Manual
+  documentation drifts from code the moment a PR merges. No one catches it
+  until it hurts.
+
+## Product pillars
+
+### 1. Living System Map
+
+Switch layers to see architecture, team ownership, domains, and contracts.
+Scheduled analysis detects changes in repos and specs that affect the
+architecture graph.
+
+### 2. Feature Trails
+
+Trace a single feature end-to-end across services, owners, repos, specs, and
+docs. See blast radius before you ship.
+
+### 3. Auto-Updated Docs & PR Workflow
+
+When AntAtlas detects drift, it opens a PR with the suggested update.
+Reviewers see cited commits and signal evidence — confirm or reject in
+seconds, then the doc lands in Confluence.
+
+## How it works
+
+1. **Connect your repos & specs.** Install the GitHub App; authorise
+   Confluence (OAuth, read-only by default). Specs are picked up from
+   conventional locations (`/openapi.yaml`, `proto/`, etc.).
+2. **Build the architecture graph.** Engine extracts dependencies, ownership
+   from CODEOWNERS, and service boundaries from spec endpoints.
+3. **Match docs to code.** Multi-signal evidence: repo URLs, file paths,
+   package names, service identifiers, LLM semantic support. Reviewers see
+   every signal and weight before confirming.
+4. **Score freshness.** Pages drift fresh → drifting → stale → dead as
+   upstream code changes accumulate without a corresponding doc update.
+5. **Detect drift & open PRs.** When a doc passes the drift threshold,
+   AntAtlas drafts an update with the relevant commits and pushes it as a
+   review queue item — or, with your consent, directly as a Confluence edit.
+6. **Publish to Confluence.** Approved updates flow to the spaces and pages
+   your teams already use. AntAtlas adds no new "yet another doc tool" — it
+   keeps the docs you already have honest.
+
+## Use cases
+
+- **Onboarding** — new hires get an accurate, scoped tour of the system in
+  hours instead of weeks.
+- **Incident response** — `who owns this?` and `what does this depend on?`
+  answered in one click.
+- **Cross-team alignment** — Platform, Payments, Web teams agree on a single
+  source of truth for what depends on what.
+- **Change impact analysis** — preview blast radius before merging a breaking
+  PR or deprecating a service.
+- **Migration & refactoring** — track which docs reference legacy APIs and
+  flip them as the migration progresses.
+
+## Audience
+
+- Engineering organisations of 50+ engineers running multi-repo, multi-service
+  systems.
+- Staff and Principal engineers responsible for technical truth across teams.
+- Engineering Managers who own onboarding speed and incident-prevention.
+- DevEx and Platform Engineering leads who maintain internal developer
+  experience and rollout safety.
+
+## Integrations
+
+- **GitHub App** — read-only repo access for code, specs, CODEOWNERS, PRs.
+- **Confluence (Atlassian Cloud)** — OAuth, read for matching, write for
+  approved updates.
+- **Slack** — drift alerts and digest summaries (optional).
+- **Specs** — OpenAPI, GraphQL, Protobuf parsed automatically.
+
+## Security & data
+
+- OAuth tokens encrypted at rest with per-org keys.
+- Read-only by default; write scopes (e.g. Confluence edit) opt-in per
+  workspace.
+- No source code retained at rest beyond the parsed graph and matching
+  evidence.
+- SOC 2-style audit log for every match decision (`who confirmed/rejected
+  what, when, with which signals`).
+- Pilot deployments isolated per customer; no shared multi-tenant data plane.
+
+## Pricing
+
+Pilot programme open. Pricing tiered by repo + Confluence space count;
+contact via the landing page form for a quote.
+
+## Pages
+
+- https://antatlas.ai/ — landing page (overview, pillars, pilot signup).
+- https://antatlas.ai/privacy — privacy policy.
+- https://antatlas.ai/terms — terms of service.
+
+## Contact
+
+Pilot signup form on the landing page. Direct enquiries go to the founder
+team via the form's email handler.

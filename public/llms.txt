@@ -1,0 +1,22 @@
+# AntAtlas
+
+> The context layer for engineering systems. AntAtlas spots docs drift after code and API changes — shows what's affected, explains why, and suggests an update you can approve. We connect GitHub repos and Confluence spaces, score doc-code freshness, surface coverage gaps, and open PRs with suggested updates when drift is detected.
+
+## Product
+
+- [AntAtlas — landing page](https://antatlas.ai/): Overview, value props, and pilot signup.
+- [Privacy policy](https://antatlas.ai/privacy): How we handle customer data and GitHub/Confluence tokens.
+- [Terms of service](https://antatlas.ai/terms): Pilot terms and acceptable use.
+
+## How it works
+
+- **Connect** — install the GitHub App and authorise Confluence (OAuth, read-only by default).
+- **Match** — engine links Confluence pages to repos/files/specs using multi-signal evidence (repo URL, file path, package name, LLM semantic support).
+- **Score freshness** — pages drift from "fresh" → "drifting" → "stale" → "dead" as upstream code changes accumulate without doc updates.
+- **Review** — humans confirm/reject auto-linked matches in a triage queue; freshness is recomputed on every decision.
+- **Propose** — when a doc drifts, AntAtlas suggests an update with cited commits.
+
+## Audience
+
+- Engineering organisations (50+ engineers, multi-repo) where docs and code routinely diverge.
+- Staff/Principal engineers, Engineering Managers, DevEx and Platform teams.
