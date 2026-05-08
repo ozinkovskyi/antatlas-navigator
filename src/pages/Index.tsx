@@ -36,8 +36,10 @@ const Index = () => {
             What AntAtlas looks like on a demo system
           </h2>
           <p className="body-md text-muted-foreground max-w-xl mx-auto">
-            This interactive map represents how AntAtlas maps a sample e-commerce architecture from demo
-            repos. In a 2-week pilot, we build a similar living map for your own system.
+            Built from sample e-commerce repos. Same engine you&apos;d run on your stack, just with our
+            demo data. The 2-week pilot doesn&apos;t include the map itself: it ships documentation
+            freshness and change visibility on your real repos and Confluence first. Architecture mapping
+            follows once that&apos;s solid.
           </p>
         </div>
         <div className="relative max-w-5xl mx-auto animate-fade-in-up">

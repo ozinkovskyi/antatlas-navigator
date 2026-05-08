@@ -3,8 +3,8 @@ import { ShieldCheck, Eye, ClipboardCheck, Lock } from "lucide-react";
 const items = [
   { icon: Eye, title: "Read-only access", desc: "AntAtlas only reads your repos and specs. No write access to your code, no agents on your clusters." },
   { icon: Lock, title: "Least privilege", desc: "Fine-grained permissions per repo and path. You control exactly what AntAtlas can see." },
-  { icon: ClipboardCheck, title: "Approval-based updates", desc: "Every change is proposed for review — an in-app diff for Confluence pages, a pull request for repo docs. Nothing is published without your approval." },
-  { icon: ShieldCheck, title: "Audit trail", desc: "Full history of what was detected, proposed, and published — all linked back to source files and commits." },
+  { icon: ClipboardCheck, title: "Approval-based updates", desc: "Every change is proposed for review: an in-app diff for Confluence pages, a pull request for repo docs. Nothing is published without your approval." },
+  { icon: ShieldCheck, title: "Audit trail", desc: "Full history of what was detected, proposed, and published, all linked back to source files and commits." },
 ];
 
 const SecurityTrust = () => (

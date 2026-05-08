@@ -25,8 +25,8 @@ const COMPANY_SIZES = [
 const deliverables = [
   "Confluence integration configured (or similar resource)",
   "Existing pages matched to repos and services, with evidence",
-  "Drift detection active — see when code changes affect documented pages",
-  "Coverage gaps surfaced — services without docs, docs without services",
+  "Drift detection active: see when code changes affect documented pages",
+  "Coverage gaps surfaced: services without docs, docs without services",
   "First batch of update proposals for your top-stale pages",
 ];
 
@@ -128,7 +128,7 @@ const PilotOffer = () => {
               <p className="body-md text-muted-foreground mb-8">
                 We&apos;ll spend 2 weeks connecting your repos and Confluence (or a similar resource),
                 matching documented pages to running services, and surfacing the docs that disagree with
-                current code — so you see AntAtlas on your real system, not a slide.
+                current code, so you see AntAtlas on your real system, not a slide.
               </p>
 
               <div className="space-y-3 mb-8">

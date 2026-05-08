@@ -16,11 +16,11 @@ const pillars = [
   {
     icon: ClipboardCheck,
     title: "Trust the match before you trust the update",
-    subtitle: "Every doc↔service link shows the evidence. You confirm or reject — auto-linked is never auto-published.",
+    subtitle: "Every doc↔service link shows the evidence. You confirm or reject. Auto-linked is never auto-published.",
     bullets: [
       "Match review queue with auto-linked, needs review, confirmed, and unmapped states.",
       "Each match shows the signals: path mention, code reference, owner overlap, prior human confirmations.",
-      "Updates are proposed for review — an in-app diff for Confluence pages, a pull request for repo docs. You approve before anything is published.",
+      "Updates are proposed for review: an in-app diff for Confluence pages, a pull request for repo docs. You approve before anything is published.",
     ],
     mockLabel: "Confluence: “Payments flow” ↔ packages/api/src/routes/payments.ts · auto-linked · 4 signals",
     accent: false,
@@ -48,9 +48,10 @@ const ProductPillars = () => (
         </p>
         <h2 className="heading-lg mb-4">One graph. Living docs. Trustworthy updates.</h2>
         <p className="body-md text-muted-foreground">
-          AntAtlas connects your code, specs, and tools like Confluence into one graph — then keeps your
+          AntAtlas connects your code, specs, and tools like Confluence into one graph, then keeps your
           docs honest. We surface what went stale, show you the evidence behind every match, and propose
-          updates you can approve in-app or via PR.
+          updates you can approve in-app or via PR. Architecture diagrams and feature trails over the same
+          graph come next; the pilot focuses on freshness and change visibility.
         </p>
       </div>
 
@@ -102,7 +103,7 @@ const ProductPillars = () => (
         <p className="text-sm text-muted-foreground">
           Live today: <strong className="text-foreground">GitHub</strong> (repos and PRs, read-only) and{" "}
           <strong className="text-foreground">Confluence</strong> (approval-gated writes). More integrations
-          are scoped per pilot — tell us about your stack when you apply.
+          are scoped per pilot. Tell us about your stack when you apply.
         </p>
       </div>
     </div>

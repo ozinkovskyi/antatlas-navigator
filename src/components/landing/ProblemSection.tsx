@@ -17,7 +17,7 @@ const problems = [
     icon: FileQuestion,
     label: "Confluence pages drift from code the moment a PR merges",
     detail:
-      "Manual documentation lags every change. Nobody catches it until it hurts — in production, in onboarding, or in the next migration.",
+      "Manual documentation lags every change. Nobody catches it until it hurts in production, in onboarding, or in the next migration.",
   },
   {
     icon: Users,

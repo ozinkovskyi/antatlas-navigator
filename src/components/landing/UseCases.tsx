@@ -19,7 +19,7 @@ const cases = [
   {
     icon: Handshake,
     title: "Cross-team alignment",
-    desc: "Feature Trails show exactly which teams and services are in scope for a cross-cutting change — no more 'who owns this?' meetings.",
+    desc: "Feature Trails show exactly which teams and services are in scope for a cross-cutting change. No more 'who owns this?' meetings.",
   },
   {
     icon: ArrowRightLeft,
