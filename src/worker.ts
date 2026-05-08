@@ -4,8 +4,6 @@ export interface Env {
     RESEND_API_KEY: string;
     RESEND_FROM: string;
     RESEND_TO: string;
-    VITE_MIXPANEL_TOKEN?: string;
-    VITE_MIXPANEL_API_HOST?: string;
 }
 
 type PilotBody = {
@@ -33,7 +31,6 @@ type JsonHeaders = Record<string, string>;
 
 const ROUTE_PATH = "/api/pilot";
 const DEFAULT_SUBJECT = "AntAtlas — 2-week pilot request";
-const DEFAULT_MIXPANEL_HOST = "https://api-eu.mixpanel.com";
 
 const corsHeaders: JsonHeaders = {
     "Access-Control-Allow-Origin": "*",
@@ -160,17 +157,6 @@ function buildEmailHtml(data: NormalizedPilotSubmission): string {
 </html>`;
 }
 
-function toBase64Utf8(input: string): string {
-    const bytes = new TextEncoder().encode(input);
-    let binary = "";
-
-    for (const byte of bytes) {
-        binary += String.fromCharCode(byte);
-    }
-
-    return btoa(binary);
-}
-
 class ValidationError extends Error {
     public readonly field?: string;
 
@@ -201,50 +187,6 @@ async function parseJsonBody<T>(request: Request): Promise<T> {
     }
 
     return parsed as T;
-}
-
-async function trackMixpanelEvent(
-    host: string,
-    token: string,
-    event: string,
-    properties: Record<string, unknown>,
-    requestId: string
-): Promise<void> {
-    try {
-        const payload = [
-            {
-                event,
-                properties: {
-                    token,
-                    time: Math.floor(Date.now() / 1000),
-                    ...properties,
-                },
-            },
-        ];
-
-        const body = new URLSearchParams({
-            data: toBase64Utf8(JSON.stringify(payload)),
-        });
-
-        const response = await fetch(`${host.replace(/\/$/, "")}/track?ip=1`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded",
-            },
-            body,
-        });
-
-        if (!response.ok) {
-            const text = await response.text();
-            logError("Mixpanel track failed", undefined, {
-                requestId,
-                status: response.status,
-                responseText: text.slice(0, 500),
-            });
-        }
-    } catch (error) {
-        logError("Mixpanel exception", error, {requestId});
-    }
 }
 
 function assertEnv(env: Env): asserts env is Env {
@@ -339,28 +281,6 @@ export default {
                 requestId,
                 resendEmailId: resendResult.data?.id,
             });
-
-            const mixpanelToken = env.VITE_MIXPANEL_TOKEN?.trim();
-            if (mixpanelToken) {
-                const mixpanelHost = env.VITE_MIXPANEL_API_HOST?.trim() || DEFAULT_MIXPANEL_HOST;
-
-                void trackMixpanelEvent(
-                    mixpanelHost,
-                    mixpanelToken,
-                    "Pilot Form Submitted (server)",
-                    {
-                        distinct_id: submission.email,
-                        firstName: submission.firstName,
-                        lastName: submission.lastName,
-                        companyName: submission.companyName,
-                        jobTitle: submission.jobTitle,
-                        companySize: submission.companySize,
-                        repoCount: submission.repoCount,
-                        source: "api/pilot",
-                    },
-                    requestId
-                );
-            }
 
             return jsonResponse({
                 ok: true,

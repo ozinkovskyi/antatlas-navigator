@@ -84,19 +84,13 @@ const Hero = () => (
             The context layer for engineering systems
           </p>
 
-          {/* Subheadline */}
-          <p
-            className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-8 md:mb-10 leading-relaxed animate-fade-in-up"
-            style={{ animationDelay: "0.2s" }}
-          >
+          {/* Subheadline — LCP element. No animation/delay so it paints immediately. */}
+          <p className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-8 md:mb-10 leading-relaxed">
             AntAtlas spots docs drift after code and API changes. It shows what's affected, explains why, and suggests an update you can approve.
           </p>
 
           {/* CTA */}
-          <div
-            className="animate-fade-in-up"
-            style={{ animationDelay: "0.35s" }}
-          >
+          <div>
             <Button variant="accent" className="px-6 py-2.5 h-auto text-sm font-semibold rounded-lg shadow-[0_0_30px_hsl(var(--neon-accent)/0.3)] hover:shadow-[0_0_50px_hsl(var(--neon-accent)/0.5)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 group" asChild>
               <a href="#pilot">
                 Join the 2-week pilot

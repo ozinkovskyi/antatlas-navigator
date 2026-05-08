@@ -76,25 +76,9 @@ function getCampaignProps(): Campaign {
   }
 }
 
-function currentPath(): string {
-  try {
-    return `${window.location.pathname || "/"}${window.location.search || ""}${window.location.hash || ""}`;
-  } catch {
-    return "/";
-  }
-}
-
 export function initAnalytics(): void {
   void loadMixpanel().then((mixpanel) => {
     if (!mixpanel) return;
-
-    // Entry event: one per session on initial load.
-    // Geo (country/region/city) is auto-enriched by Mixpanel server-side from the request IP.
-    mixpanel.track("Site Opened", {
-      path: currentPath(),
-      title: document.title,
-      url: window.location.href,
-    });
 
     const campaign = getCampaignProps();
     // Keep "first touch" attribution stable.
@@ -152,19 +136,3 @@ export function trackPageView(path: string, title?: string): void {
   });
 }
 
-export function identify(userId: string, traits?: Record<string, unknown>): void {
-  void loadMixpanel().then((mixpanel) => {
-    if (!mixpanel) return;
-    mixpanel.identify(userId);
-    if (traits && Object.keys(traits).length > 0) {
-      mixpanel.people.set(traits);
-    }
-  });
-}
-
-export function reset(): void {
-  void loadMixpanel().then((mixpanel) => {
-    if (!mixpanel) return;
-    mixpanel.reset();
-  });
-}

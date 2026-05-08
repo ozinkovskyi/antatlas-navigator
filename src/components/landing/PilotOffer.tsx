@@ -7,9 +7,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { track, identify } from "@/lib/track-lazy";
+import { track } from "@/lib/track-lazy";
 import { Check, Loader2 } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useState } from "react";
 
 // When empty, form POSTs to /api/pilot (Cloudflare Pages Function). Set for local dev (e.g. Formspree).
 const PILOT_FORM_ENDPOINT = (import.meta.env.VITE_PILOT_FORM_ENDPOINT as string | undefined)?.trim() || "/api/pilot";
@@ -42,24 +42,6 @@ const PilotOffer = () => {
   const [jobTitle, setJobTitle] = useState("");
   const [repoCount, setRepoCount] = useState("");
 
-  const startedTrackedRef = useRef(false);
-  const formSessionId = useMemo(() => {
-    try {
-      return crypto.randomUUID();
-    } catch {
-      return String(Date.now());
-    }
-  }, []);
-
-  const trackStartedIfNeeded = () => {
-    if (startedTrackedRef.current) return;
-    startedTrackedRef.current = true;
-    track("Pilot Form Started", {
-      formSessionId,
-      endpoint: PILOT_FORM_ENDPOINT,
-    });
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -81,31 +63,17 @@ const PilotOffer = () => {
       });
       if (!res.ok) {
         const text = await res.text().catch(() => "");
-        const err = new Error(text || `HTTP ${res.status}`);
-        (err as Error & { status?: number; responseText?: string }).status = res.status;
-        (err as Error & { status?: number; responseText?: string }).responseText = text || undefined;
-        throw err;
+        throw new Error(text || `HTTP ${res.status}`);
       }
       track("Pilot Form Submitted", {
-        formSessionId,
         companySize: companySize || undefined,
         companyName,
         jobTitle,
         repoCount: repoCount || undefined,
-        endpoint: PILOT_FORM_ENDPOINT,
       });
-      identify(email, { firstName, lastName, companyName, jobTitle });
       setSubmitted(true);
     } catch (err) {
       const message = err instanceof Error ? err.message : "Something went wrong. Please try again.";
-      const status = err instanceof Error ? (err as Error & { status?: number }).status : undefined;
-      track("Pilot Form Submit Failed", {
-        formSessionId,
-        endpoint: PILOT_FORM_ENDPOINT,
-        status,
-        errorType: status ? "http" : "exception",
-        message,
-      });
       setError(message);
     } finally {
       setLoading(false);
@@ -173,15 +141,13 @@ const PilotOffer = () => {
                       placeholder="First name"
                       required
                       value={firstName}
-                      onFocus={trackStartedIfNeeded}
-                      onChange={(e) => { trackStartedIfNeeded(); setFirstName(e.target.value); }}
+                      onChange={(e) => setFirstName(e.target.value)}
                     />
                     <Input
                       placeholder="Last name"
                       required
                       value={lastName}
-                      onFocus={trackStartedIfNeeded}
-                      onChange={(e) => { trackStartedIfNeeded(); setLastName(e.target.value); }}
+                      onChange={(e) => setLastName(e.target.value)}
                     />
                   </div>
                   <Input
@@ -189,24 +155,21 @@ const PilotOffer = () => {
                     type="email"
                     required
                     value={email}
-                    onFocus={trackStartedIfNeeded}
-                    onChange={(e) => { trackStartedIfNeeded(); setEmail(e.target.value); }}
+                    onChange={(e) => setEmail(e.target.value)}
                   />
                   <Input
                     placeholder="Company name"
                     required
                     value={companyName}
-                    onFocus={trackStartedIfNeeded}
-                    onChange={(e) => { trackStartedIfNeeded(); setCompanyName(e.target.value); }}
+                    onChange={(e) => setCompanyName(e.target.value)}
                   />
                   <Input
                     placeholder="Job title"
                     required
                     value={jobTitle}
-                    onFocus={trackStartedIfNeeded}
-                    onChange={(e) => { trackStartedIfNeeded(); setJobTitle(e.target.value); }}
+                    onChange={(e) => setJobTitle(e.target.value)}
                   />
-                  <Select name="companySize" value={companySize} onValueChange={(v) => { trackStartedIfNeeded(); setCompanySize(v); }}>
+                  <Select name="companySize" value={companySize} onValueChange={setCompanySize}>
                     <SelectTrigger>
                       <SelectValue placeholder="Company size (people)" />
                     </SelectTrigger>
@@ -221,8 +184,7 @@ const PilotOffer = () => {
                   <Input
                     placeholder="Number of repos / services (optional)"
                     value={repoCount}
-                    onFocus={trackStartedIfNeeded}
-                    onChange={(e) => { trackStartedIfNeeded(); setRepoCount(e.target.value); }}
+                    onChange={(e) => setRepoCount(e.target.value)}
                   />
 
                   <Button

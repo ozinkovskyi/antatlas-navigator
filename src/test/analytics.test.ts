@@ -39,7 +39,7 @@ describe("analytics", () => {
 
   const flushAsync = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
 
-  it("initAnalytics does not fetch any third-party origin (no ip-api.com call)", async () => {
+  it("initAnalytics does not fetch any third-party origin and does not auto-track", async () => {
     const { initAnalytics } = await import("../lib/analytics");
 
     initAnalytics();
@@ -47,10 +47,8 @@ describe("analytics", () => {
 
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(mixpanelInit).toHaveBeenCalledTimes(1);
-    expect(mixpanelTrack).toHaveBeenCalledWith(
-      "Site Opened",
-      expect.objectContaining({ path: expect.any(String) }),
-    );
+    // initAnalytics only sets attribution super-properties; it does not fire any events.
+    expect(mixpanelTrack).not.toHaveBeenCalled();
   });
 
   it("track does not include geo properties (Mixpanel server-side enriches)", async () => {

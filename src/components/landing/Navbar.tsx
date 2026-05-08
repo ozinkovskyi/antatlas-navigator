@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { track } from "@/lib/track-lazy";
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
@@ -54,7 +53,7 @@ const Navbar = () => {
 
         <div className="hidden md:flex items-center gap-3">
           <Button variant="accent" size="sm" asChild>
-            <a href={linkHref("#pilot")} onClick={() => track("CTA Clicked", { cta: "Join the 2-week pilot", location: "navbar_desktop" })}>
+            <a href={linkHref("#pilot")}>
               Join the 2-week pilot
             </a>
           </Button>
@@ -86,7 +85,7 @@ const Navbar = () => {
             ))}
             <div className="flex gap-3 pt-4">
               <Button variant="accent" className="flex-1" asChild>
-                <a href={linkHref("#pilot")} onClick={() => { track("CTA Clicked", { cta: "Join the 2-week pilot", location: "navbar_mobile" }); setMobileOpen(false); }}>
+                <a href={linkHref("#pilot")} onClick={() => setMobileOpen(false)}>
                   Join the 2-week pilot
                 </a>
               </Button>
