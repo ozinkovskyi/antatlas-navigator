@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: "How accurate is it?",
-    a: "Every generated artifact is linked to its source: a spec file, a config, a code reference. Changes are proposed via PR so your team reviews accuracy before anything is published. No hallucinated documentation.",
+    a: "Every generated artifact is linked to its source — a spec file, a config, a code reference. Changes are proposed for review (an in-app diff for wiki pages, a pull request for repo docs) so your team checks accuracy before anything is published. No hallucinated documentation.",
   },
   {
     q: "What's required to onboard?",
@@ -20,11 +20,11 @@ const faqs = [
   },
   {
     q: "Does it replace Backstage or Compass?",
-    a: "No — it complements them. AntAtlas focuses on architecture maps, feature flows, and auto-updated documentation. It can push data into Backstage or Compass as a source plugin.",
+    a: "Different problem. Service catalogs like Backstage and Compass help engineers discover what exists. AntAtlas keeps your docs honest about what already exists — spotting when wiki pages and READMEs disagree with current code, then proposing updates you approve. We sit alongside a catalog, not instead of it. Pilot integrations are scoped per team — tell us about your stack when you apply.",
   },
   {
     q: "Where does the data live?",
-    a: "Your code never leaves your infrastructure during analysis. The generated knowledge graph and documentation are stored in your configured destination (Confluence, Git). We don't retain source code.",
+    a: "Your code never leaves your infrastructure during analysis. The generated knowledge graph and documentation are stored in your configured destinations — your wiki and your Git host. We don't retain source code.",
   },
   {
     q: "Which stacks do you support today?",

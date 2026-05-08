@@ -1,40 +1,40 @@
-import { Map, Route, RefreshCcw, Layers, GitPullRequest, Search } from "lucide-react";
+import { Map, RefreshCcw, ClipboardCheck, Layers, GitPullRequest, Search } from "lucide-react";
 
 const pillars = [
   {
-    icon: Map,
-    title: "Living System Map",
-    subtitle: "A zoomable view of your services, data stores, and dependencies.",
+    icon: RefreshCcw,
+    title: "Doc freshness, not vibes",
+    subtitle: "AntAtlas reads your repos and tools like Confluence, and tells you exactly which pages went stale, where, and why.",
     bullets: [
-      "Services, microfrontends, APIs, events, and data stores — all connected in one graph.",
-      "Switch layers to see architecture, team ownership, domains, and contracts.",
-      "Hover to highlight paths. Click to see owners, contracts, and runbooks.",
+      "Scheduled analysis spots code, spec, and config changes that affect documented behavior.",
+      "Every stale page links back to the commit, file, or contract change that made it stale.",
+      "Coverage gaps surface the services and code paths your docs never covered in the first place.",
     ],
-    mockLabel: "Architecture layer → API layer → Ownership layer",
-    accent: false,
-  },
-  {
-    icon: Route,
-    title: "Feature Trails",
-    subtitle: "End-to-end flows across frontends, services, and events.",
-    bullets: [
-      "Trace a feature from the UI through gateways, services, and event streams.",
-      "Generate sequence diagrams and dependency views from the same underlying graph.",
-      "Know which teams, services, and contracts are in scope before you ship a change.",
-    ],
-    mockLabel: "Checkout flow: MFE → API Gateway → Order Service → Payment → Events",
+    mockLabel: "12 stale pages · 4 coverage gaps · 1 commit changed payment routing",
     accent: true,
   },
   {
-    icon: RefreshCcw,
-    title: "Auto-Updated Docs & PR Workflow",
-    subtitle: "Docs that update when your code does — with your approval.",
+    icon: ClipboardCheck,
+    title: "Trust the match before you trust the update",
+    subtitle: "Every doc↔service link shows the evidence. You confirm or reject — auto-linked is never auto-published.",
     bullets: [
-      "Scheduled analysis detects changes in repos and specs that affect the architecture graph.",
-      "Drift detection shows what changed, where, and which diagrams/docs are impacted.",
-      "Updates are proposed via PR — reviewable, traceable, and linked back to source files.",
+      "Match review queue with auto-linked, needs review, confirmed, and unmapped states.",
+      "Each match shows the signals: path mention, code reference, owner overlap, prior human confirmations.",
+      "Updates are proposed for review — an in-app diff for wiki pages, a pull request for repo docs. You approve before anything is published.",
     ],
-    mockLabel: "3 changes detected → PR #412 opened → Confluence synced",
+    mockLabel: "Wiki: “Payments flow” ↔ packages/api/src/routes/payments.ts · auto-linked · 4 signals",
+    accent: false,
+  },
+  {
+    icon: Map,
+    title: "A living system map on top of the same graph",
+    subtitle: "Once the doc-code graph is built, you also get a zoomable view of services, dependencies, and ownership.",
+    bullets: [
+      "Services, microfrontends, APIs, events, and data stores connected in one navigable graph.",
+      "Switch layers to see architecture, team ownership, and contracts.",
+      "Hover to highlight paths. Click to see owners and source files.",
+    ],
+    mockLabel: "Architecture layer → Ownership layer → Contracts layer",
     accent: false,
   },
 ];
@@ -46,10 +46,11 @@ const ProductPillars = () => (
         <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
           Product
         </p>
-        <h2 className="heading-lg mb-4">One code-driven graph. Three views.</h2>
+        <h2 className="heading-lg mb-4">One graph. Living docs. Trustworthy updates.</h2>
         <p className="body-md text-muted-foreground">
-          AntAtlas reads your repos and specs to build a single architecture graph. On top of it, you get a
-          living system map, feature trails, and auto-updated documentation where your teams already look.
+          AntAtlas connects your code, specs, and tools like Confluence into one graph — then keeps your
+          docs honest. We surface what went stale, show you the evidence behind every match, and propose
+          updates you can approve in-app or via PR.
         </p>
       </div>
 
@@ -99,9 +100,9 @@ const ProductPillars = () => (
       <div className="mt-20 text-center surface-card p-8 max-w-2xl mx-auto">
         <p className="text-sm font-semibold mb-2">Integrations</p>
         <p className="text-sm text-muted-foreground">
-          Confluence as the primary destination, plus GitHub / GitLab, Backstage, Compass, and more. AntAtlas
-          reads from your repos and machine-readable contracts and configuration, then pushes maps and
-          metadata into the tools your teams already use.
+          Live today: <strong className="text-foreground">GitHub</strong> (repos and PRs, read-only) and{" "}
+          <strong className="text-foreground">Confluence</strong> (approval-gated writes). More integrations
+          are scoped per pilot — tell us about your stack when you apply.
         </p>
       </div>
     </div>

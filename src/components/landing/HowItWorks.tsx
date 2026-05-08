@@ -16,13 +16,13 @@ const steps = [
   },
   {
     num: "04",
-    title: "Detect drift & open PRs",
-    desc: "On a schedule, AntAtlas detects changes that affect the architecture graph and proposes updates via PRs you can diff and comment on.",
+    title: "Detect drift & propose updates",
+    desc: "When code, specs, or contracts change, AntAtlas opens a proposal: an in-app diff for wiki pages, a pull request for repo-side docs. You review every change before it ships.",
   },
   {
     num: "05",
-    title: "Publish to Confluence",
-    desc: "Once approved, updated diagrams and docs are synced into your Confluence workspace so teams always see the current state.",
+    title: "Publish on approval",
+    desc: "Once you approve, AntAtlas updates your wiki or merges the PR. Every change is audit-logged and linked back to the source commit.",
   },
 ];
 

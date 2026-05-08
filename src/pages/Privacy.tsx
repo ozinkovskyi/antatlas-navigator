@@ -199,7 +199,7 @@ const Privacy = () => {
               <h2 className="heading-md text-foreground pt-4">Contact Us</h2>
               <p>Don&apos;t hesitate to contact us if you have any questions.</p>
               <ul className="list-none pl-0 space-y-1">
-                <li>Via Email: v.ozinkovskyi@antantlas.ai</li>
+                <li>Via Email: support@antatlas.ai</li>
                 <li>Via this Link: antatlas.ai</li>
               </ul>
             </div>

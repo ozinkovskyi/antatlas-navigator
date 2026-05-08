@@ -26,7 +26,7 @@ const deliverables = [
   "Top-level architecture map of your system",
   "3 feature trails mapped end-to-end",
   "Auto-generated C4 + sequence diagrams",
-  "Confluence sync configured",
+  "Wiki sync configured",
   "Drift detection active on connected repos",
 ];
 
@@ -127,7 +127,7 @@ const PilotOffer = () => {
               </h2>
               <p className="body-md text-muted-foreground mb-8">
                 We&apos;ll work with your team for 2 weeks to map your top-level architecture and 3 key feature
-                flows, set up Confluence sync, and turn on drift detection — so you see AntAtlas on your real
+                flows, set up wiki sync, and turn on drift detection — so you see AntAtlas on your real
                 system, not a slide.
               </p>
 
