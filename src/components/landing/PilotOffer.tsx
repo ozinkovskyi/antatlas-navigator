@@ -23,11 +23,11 @@ const COMPANY_SIZES = [
 ];
 
 const deliverables = [
-  "Top-level architecture map of your system",
-  "3 feature trails mapped end-to-end",
-  "Auto-generated C4 + sequence diagrams",
-  "Wiki sync configured",
-  "Drift detection active on connected repos",
+  "Confluence integration configured (or similar resource)",
+  "Existing pages matched to repos and services, with evidence",
+  "Drift detection active — see when code changes affect documented pages",
+  "Coverage gaps surfaced — services without docs, docs without services",
+  "First batch of update proposals for your top-stale pages",
 ];
 
 const PilotOffer = () => {
@@ -126,9 +126,9 @@ const PilotOffer = () => {
                 See a living map of your own system before you commit.
               </h2>
               <p className="body-md text-muted-foreground mb-8">
-                We&apos;ll work with your team for 2 weeks to map your top-level architecture and 3 key feature
-                flows, set up wiki sync, and turn on drift detection — so you see AntAtlas on your real
-                system, not a slide.
+                We&apos;ll spend 2 weeks connecting your repos and Confluence (or a similar resource),
+                matching documented pages to running services, and surfacing the docs that disagree with
+                current code — so you see AntAtlas on your real system, not a slide.
               </p>
 
               <div className="space-y-3 mb-8">
@@ -141,8 +141,8 @@ const PilotOffer = () => {
               </div>
 
               <p className="text-xs text-muted-foreground">
-                <strong>Success criteria:</strong> Your team finds and corrects at least 3 documentation gaps
-                or misunderstandings surfaced by the map within the pilot.
+                <strong>Success criteria:</strong> Your team finds and corrects at least 3 stale or missing
+                documentation pages surfaced by AntAtlas within the pilot.
               </p>
             </div>
 
@@ -248,8 +248,8 @@ const PilotOffer = () => {
         <div className="mt-12 text-center max-w-xl mx-auto">
           <p className="text-sm font-semibold mb-1">Pricing model</p>
           <p className="text-sm text-muted-foreground">
-            Platform subscription based on connected repos and sync frequency. The 2-week pilot is free while
-            we&apos;re in early access.
+            Pricing scales with the number of connected repos and how often we sync. The 2-week pilot is
+            free while we&apos;re in early access.
           </p>
         </div>
       </div>

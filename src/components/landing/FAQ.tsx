@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: "How accurate is it?",
-    a: "Every generated artifact is linked to its source — a spec file, a config, a code reference. Changes are proposed for review (an in-app diff for wiki pages, a pull request for repo docs) so your team checks accuracy before anything is published. No hallucinated documentation.",
+    a: "Every generated artifact is linked to its source — a spec file, a config, a code reference. Changes are proposed for review (an in-app diff for Confluence pages, a pull request for repo docs) so your team checks accuracy before anything is published. No hallucinated documentation.",
   },
   {
     q: "What's required to onboard?",
@@ -20,15 +20,15 @@ const faqs = [
   },
   {
     q: "Does it replace Backstage or Compass?",
-    a: "Different problem. Service catalogs like Backstage and Compass help engineers discover what exists. AntAtlas keeps your docs honest about what already exists — spotting when wiki pages and READMEs disagree with current code, then proposing updates you approve. We sit alongside a catalog, not instead of it. Pilot integrations are scoped per team — tell us about your stack when you apply.",
+    a: "Different problem. Service catalogs like Backstage and Compass help engineers discover what exists. AntAtlas keeps your docs honest about what already exists — spotting when Confluence pages and READMEs disagree with current code, then proposing updates you approve. We sit alongside a catalog, not instead of it. Pilot integrations are scoped per team — tell us about your stack when you apply.",
   },
   {
     q: "Where does the data live?",
-    a: "Your code never leaves your infrastructure during analysis. The generated knowledge graph and documentation are stored in your configured destinations — your wiki and your Git host. We don't retain source code.",
+    a: "Your code never leaves your infrastructure during analysis. The generated knowledge graph and documentation are stored in your configured destinations — Confluence and your Git host. We don't retain source code.",
   },
   {
     q: "Which stacks do you support today?",
-    a: "AntAtlas works with any stack where architecture is described in code and specs — we are not tied to specific languages or frameworks. If you have Git repos and machine-readable contracts, configuration, or manifests that describe services and dependencies, we can build a map; mention any unusual parts of your setup in your pilot request so we can advise on coverage.",
+    a: "AntAtlas works with any stack where architecture is described in code and specs — we are not tied to specific languages or frameworks. If you have Git repos and machine-readable contracts, configuration, or manifests that describe services and dependencies, we can build a map. The free pilot focuses on documentation freshness and change visibility — broader architecture mapping is part of paid plans. Mention any unusual parts of your setup in your pilot request so we can advise on coverage.",
   },
   {
     q: "How early is AntAtlas?",
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "What does pricing look like?",
-    a: "Platform subscription based on the number of connected repos, plus analysis runs based on sync frequency. The 2-week pilot is completely free while we're in early access. Contact us for a tailored quote.",
+    a: "Pricing scales with the number of connected repos, plus analysis runs based on sync frequency. The 2-week pilot is completely free while we're in early access. Contact us for a tailored quote.",
   },
 ];
 

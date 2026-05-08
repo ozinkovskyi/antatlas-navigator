@@ -20,9 +20,9 @@ const pillars = [
     bullets: [
       "Match review queue with auto-linked, needs review, confirmed, and unmapped states.",
       "Each match shows the signals: path mention, code reference, owner overlap, prior human confirmations.",
-      "Updates are proposed for review — an in-app diff for wiki pages, a pull request for repo docs. You approve before anything is published.",
+      "Updates are proposed for review — an in-app diff for Confluence pages, a pull request for repo docs. You approve before anything is published.",
     ],
-    mockLabel: "Wiki: “Payments flow” ↔ packages/api/src/routes/payments.ts · auto-linked · 4 signals",
+    mockLabel: "Confluence: “Payments flow” ↔ packages/api/src/routes/payments.ts · auto-linked · 4 signals",
     accent: false,
   },
   {

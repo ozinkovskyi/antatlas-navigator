@@ -4,7 +4,7 @@ const cases = [
   {
     icon: UserPlus,
     title: "Onboarding",
-    desc: "New engineers explore a live system map and feature trails instead of hunting through outdated wikis. Onboarding time drops from weeks to days.",
+    desc: "New engineers explore a live system map and feature trails instead of hunting through outdated Confluence pages. Onboarding time drops from weeks to days.",
   },
   {
     icon: Siren,

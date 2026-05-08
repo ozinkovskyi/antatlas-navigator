@@ -15,7 +15,7 @@ const problems = [
   },
   {
     icon: FileQuestion,
-    label: "Wikis drift from code the moment a PR merges",
+    label: "Confluence pages drift from code the moment a PR merges",
     detail:
       "Manual documentation lags every change. Nobody catches it until it hurts — in production, in onboarding, or in the next migration.",
   },
@@ -39,8 +39,8 @@ const ProblemSection = () => (
         </h2>
         <p className="body-md text-muted-foreground">
           Distributed systems are powerful, but most teams run them on tribal knowledge and outdated
-          docs. APM shows runtime traffic. Wikis show last quarter&apos;s design. Neither gives you a
-          current, navigable map of how everything fits together.
+          docs. APM shows runtime traffic. Confluence shows last quarter&apos;s design. Neither gives you
+          a current, navigable map of how everything fits together.
         </p>
       </div>
 

@@ -17,12 +17,12 @@ const steps = [
   {
     num: "04",
     title: "Detect drift & propose updates",
-    desc: "When code, specs, or contracts change, AntAtlas opens a proposal: an in-app diff for wiki pages, a pull request for repo-side docs. You review every change before it ships.",
+    desc: "When code, specs, or contracts change, AntAtlas opens a proposal: an in-app diff for Confluence pages, a pull request for repo-side docs. You review every change before it ships.",
   },
   {
     num: "05",
     title: "Publish on approval",
-    desc: "Once you approve, AntAtlas updates your wiki or merges the PR. Every change is audit-logged and linked back to the source commit.",
+    desc: "Once you approve, AntAtlas updates Confluence or merges the PR. Every change is audit-logged and linked back to the source commit.",
   },
 ];
 
