@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { track } from "@/lib/analytics";
+import { track } from "@/lib/track-lazy";
 import { useState, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";

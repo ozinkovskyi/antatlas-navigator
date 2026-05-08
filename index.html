@@ -17,6 +17,37 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
 
+    <!-- Preload primary heading font (Clash Display 600) for above-the-fold headings. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/clash-display-600.woff2" crossorigin />
+
+    <!-- Apply persisted theme synchronously, before body paints, to avoid FOUC. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark = saved ? saved === "dark" : true;
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+
+    <!-- Inline above-the-fold styles. Keeps FCP/LCP painted text legible
+         even before the main CSS chunk arrives. Tailwind classes still apply
+         once the stylesheet loads; these inline rules just ensure the static
+         hero placeholder is readable in the gap. -->
+    <style>
+      :root { color-scheme: light dark; }
+      html.dark { background: hsl(222 30% 6%); color: hsl(210 30% 94%); }
+      html:not(.dark) { background: hsl(220 20% 97%); color: hsl(222 25% 12%); }
+      .pre-react-shell { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6rem 1.5rem 4rem; text-align: center; font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      .pre-react-wordmark { font-size: clamp(3rem, 12vw, 8rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin: 0 0 1rem; font-family: 'Clash Display', 'Lexend', system-ui, sans-serif; }
+      .pre-react-wordmark .accent { color: hsl(16 85% 56%); }
+      .pre-react-eyebrow { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: hsl(16 85% 56%); margin: 0 0 1.5rem; font-family: 'Clash Display', 'Lexend', system-ui, sans-serif; }
+      .pre-react-tagline { font-size: clamp(1rem, 2.4vw, 1.125rem); max-width: 36rem; line-height: 1.6; margin: 0; opacity: 0.72; }
+    </style>
+
     <!-- Facebook / LinkedIn / Slack / Discord / Telegram Meta Tags -->
     <meta property="og:url" content="https://antatlas.ai/" />
     <meta property="og:type" content="website" />
@@ -44,7 +75,16 @@
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root"><!--
+      Static FCP/LCP-eligible shell. Replaced when React mounts via createRoot.
+      Keep visuals close to the real Hero so the swap is invisible.
+    -->
+      <div class="pre-react-shell">
+        <h1 class="pre-react-wordmark">Ant<span class="accent">Atlas</span></h1>
+        <p class="pre-react-eyebrow">The context layer for engineering systems</p>
+        <p class="pre-react-tagline">AntAtlas spots docs drift after code and API changes. It shows what&apos;s affected, explains why, and suggests an update you can approve.</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

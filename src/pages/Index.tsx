@@ -1,6 +1,6 @@
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import Navbar from "@/components/landing/Navbar";
 import Hero from "@/components/landing/Hero";
-import AntColonyHero from "@/components/landing/colony/AntColonyHero";
 import StarsBackground from "@/components/landing/StarsBackground";
 import ProblemSection from "@/components/landing/ProblemSection";
 import ProductPillars from "@/components/landing/ProductPillars";
@@ -10,51 +10,88 @@ import SecurityTrust from "@/components/landing/SecurityTrust";
 import PilotOffer from "@/components/landing/PilotOffer";
 import FAQ from "@/components/landing/FAQ";
 import FooterCTA from "@/components/landing/FooterCTA";
+import ColonySkeleton from "@/components/landing/colony/ColonySkeleton";
+
+const AntColonyHero = lazy(() => import("@/components/landing/colony/AntColonyHero"));
 
 const Index = () => {
-  if (typeof document !== 'undefined') {
-    const saved = localStorage.getItem("theme");
-    const isDark = saved ? saved === "dark" : true;
-    document.documentElement.classList.toggle("dark", isDark);
-  }
+  const colonyRef = useRef<HTMLDivElement>(null);
+  const [colonyVisible, setColonyVisible] = useState(false);
+
+  // Theme class is applied by the synchronous inline script in `index.html`
+  // before React mounts (FOUC-safe). No useEffect needed here.
+
+  // Defer mounting the heavy Canvas demo until its section is near the viewport.
+  useEffect(() => {
+    const el = colonyRef.current;
+    if (!el || colonyVisible) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setColonyVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setColonyVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [colonyVisible]);
 
   return (
     <div className="min-h-dvh bg-background relative">
-    <StarsBackground />
-    <div className="relative z-10">
-    <Navbar />
-    <Hero />
-    <ProblemSection />
-    <ProductPillars />
-    <section className="py-12 md:py-20" id="sample-map">
-      <div className="container-wide">
-        <div className="text-center mb-8 md:mb-10">
-          <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
-            Sample system map
-          </p>
-          <h2 className="heading-lg mb-4">
-            What AntAtlas looks like on a demo system
-          </h2>
-          <p className="body-md text-muted-foreground max-w-xl mx-auto">
-            Built from sample e-commerce repos. Same engine you&apos;d run on your stack, just with our
-            demo data. The 2-week pilot doesn&apos;t include the map itself: it ships documentation
-            freshness and change visibility on your real repos and Confluence first. Architecture mapping
-            follows once that&apos;s solid.
-          </p>
-        </div>
-        <div className="relative max-w-5xl mx-auto animate-fade-in-up">
-          <AntColonyHero />
-        </div>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:rounded focus:bg-background focus:px-3 focus:py-2 focus:text-foreground focus:shadow-lg focus:ring-2 focus:ring-ring"
+      >
+        Skip to main content
+      </a>
+      <StarsBackground />
+      <div className="relative z-10">
+        <Navbar />
+        <main id="main-content">
+          <Hero />
+          <ProblemSection />
+          <ProductPillars />
+          <section className="py-12 md:py-20" id="sample-map">
+            <div className="container-wide">
+              <div className="text-center mb-8 md:mb-10">
+                <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
+                  Sample system map
+                </p>
+                <h2 className="heading-lg mb-4">
+                  What AntAtlas looks like on a demo system
+                </h2>
+                <p className="body-md text-muted-foreground max-w-xl mx-auto">
+                  Built from sample e-commerce repos. Same engine you&apos;d run on your stack, just with our
+                  demo data. The 2-week pilot doesn&apos;t include the map itself: it ships documentation
+                  freshness and change visibility on your real repos and Confluence first. Architecture mapping
+                  follows once that&apos;s solid.
+                </p>
+              </div>
+              <div
+                ref={colonyRef}
+                className="relative max-w-5xl mx-auto animate-fade-in-up"
+              >
+                <Suspense fallback={<ColonySkeleton />}>
+                  {colonyVisible ? <AntColonyHero /> : <ColonySkeleton />}
+                </Suspense>
+              </div>
+            </div>
+          </section>
+          <HowItWorks />
+          <UseCases />
+          <SecurityTrust />
+          <PilotOffer />
+          <FAQ />
+          <FooterCTA />
+        </main>
       </div>
-    </section>
-    <HowItWorks />
-    <UseCases />
-    <SecurityTrust />
-    <PilotOffer />
-    <FAQ />
-    <FooterCTA />
     </div>
-  </div>
   );
 };
 

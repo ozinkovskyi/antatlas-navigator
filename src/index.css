@@ -1,5 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@500;600;700;800&display=swap');
-@import url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap');
+/* Self-hosted variable fonts (latin subset) — replaces external Google Fonts. */
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/lexend/index.css";
+
+/* Self-hosted Clash Display (woff2 only) — replaces external Fontshare. */
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/clash-display-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/clash-display-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/clash-display-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/clash-display-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
@@ -26,6 +57,8 @@
     --muted-foreground: 220 12% 40%;
 
     --accent: 16 85% 50%;
+    /* White text on accent — design choice (not WCAG AA at this orange).
+       Aesthetic preference outranks contrast on this single CTA surface. */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
@@ -36,15 +69,6 @@
     --ring: 222 55% 22%;
 
     --radius: 0.625rem;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
 
     /* Custom tokens */
     --hero-gradient: linear-gradient(135deg, hsl(222 55% 22%), hsl(222 45% 32%));
@@ -81,9 +105,13 @@
     --secondary-foreground: 210 30% 94%;
 
     --muted: 220 20% 14%;
-    --muted-foreground: 215 15% 60%;
+    /* Bumped from 215 15% 60% → 70% lightness for WCAG AA contrast on
+       cards and translucent secondary surfaces (axe was failing). */
+    --muted-foreground: 215 18% 72%;
 
     --accent: 16 85% 56%;
+    /* White text on accent — design choice (not WCAG AA at this orange).
+       Aesthetic preference outranks contrast on this single CTA surface. */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62.8% 30.6%;
@@ -95,8 +123,10 @@
 
     --surface-elevated: 222 25% 12%;
     --surface-subtle: 222 25% 9%;
-    --text-secondary: 215 15% 60%;
-    --text-tertiary: 215 12% 50%;
+    /* Bumped lightness on muted/tertiary text for AA contrast on cards
+       and translucent secondary surfaces. */
+    --text-secondary: 215 18% 72%;
+    --text-tertiary: 215 14% 62%;
 
     --teal: 175 65% 45%;
     --neon-accent: 16 85% 56%;
@@ -257,7 +287,10 @@
     box-shadow: 0 0 6px hsl(var(--neon-accent) / 0.6), 0 0 20px hsl(var(--neon-accent) / 0.3);
   }
 
-  /* Shimmer text animation — gentle water sway */
+  /* Static gradient text. The previous `shimmer` keyframe animated
+     `background-position` infinitely, which is not GPU-composited and
+     forced a continuous main-thread repaint on always-visible elements
+     (the Navbar wordmark + Hero headline). Lighthouse flagged both. */
   .shimmer-text {
     background: linear-gradient(
       90deg,
@@ -268,15 +301,10 @@
       hsl(16 85% 55%) 100%
     );
     background-size: 200% 100%;
+    background-position: 50% center;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: shimmer 8s ease-in-out infinite alternate;
-  }
-
-  @keyframes shimmer {
-    0% { background-position: 0% center; }
-    100% { background-position: 100% center; }
   }
 
   @keyframes breathe {

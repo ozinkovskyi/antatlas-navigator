@@ -20,6 +20,10 @@ const StarsBackground = () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const reducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const stars: { x: number; y: number; r: number; opacity: number; speed: number; phase: number }[] = [];
 
     const resize = () => {
@@ -39,7 +43,26 @@ const StarsBackground = () => {
       });
     }
 
-    let frame: number;
+    const drawStatic = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const s of stars) {
+        const baseOpacity = isDark ? s.opacity : s.opacity * 0.18;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = isDark
+          ? `rgba(255,255,255,${baseOpacity})`
+          : `rgba(0,0,0,${baseOpacity})`;
+        ctx.fill();
+      }
+    };
+
+    if (reducedMotion) {
+      drawStatic();
+      window.addEventListener("resize", resize);
+      return () => window.removeEventListener("resize", resize);
+    }
+
+    let frame = 0;
     const draw = (t: number) => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (const s of stars) {
@@ -54,12 +77,29 @@ const StarsBackground = () => {
       }
       frame = requestAnimationFrame(draw);
     };
-    frame = requestAnimationFrame(draw);
 
-    window.addEventListener("resize", resize);
-    return () => {
+    const start = () => {
+      if (frame !== 0) return;
+      frame = requestAnimationFrame(draw);
+    };
+    const stop = () => {
+      if (frame === 0) return;
       cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+
+    start();
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      stop();
       window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [isDark]);
 

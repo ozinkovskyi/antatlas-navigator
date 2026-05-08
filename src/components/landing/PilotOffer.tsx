@@ -7,7 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { track, identify } from "@/lib/analytics";
+import { track, identify } from "@/lib/track-lazy";
 import { Check, Loader2 } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
@@ -225,10 +225,17 @@ const PilotOffer = () => {
                     onChange={(e) => { trackStartedIfNeeded(); setRepoCount(e.target.value); }}
                   />
 
-                  <Button variant="accent" className="w-full" size="lg" type="submit" disabled={loading}>
+                  <Button
+                    variant="accent"
+                    className="w-full"
+                    size="lg"
+                    type="submit"
+                    disabled={loading}
+                    aria-label="Join the 2-week pilot"
+                  >
                     {loading ? (
                       <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
                         Sending…
                       </>
                     ) : (

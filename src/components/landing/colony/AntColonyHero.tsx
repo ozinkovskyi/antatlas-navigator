@@ -1278,6 +1278,10 @@ const AntColonyHero = () => {
     for (let i = 0; i < 12; i++) spawnAnt();
     const spawnTimer = setInterval(() => spawnAnt(), 500);
 
+    const reducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const loop = () => {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
@@ -1285,12 +1289,37 @@ const AntColonyHero = () => {
       draw(ctx, timeRef.current);
       animRef.current = requestAnimationFrame(loop);
     };
-    animRef.current = requestAnimationFrame(loop);
+    const drawOnce = () => {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      draw(ctx, timeRef.current);
+    };
+    const start = () => {
+      if (animRef.current) return;
+      animRef.current = requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      if (!animRef.current) return;
+      cancelAnimationFrame(animRef.current);
+      animRef.current = 0;
+    };
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else if (!reducedMotion) start();
+    };
+
+    if (reducedMotion) {
+      drawOnce();
+    } else {
+      start();
+    }
+    document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
-      cancelAnimationFrame(animRef.current);
+      stop();
       clearInterval(spawnTimer);
       window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("mousemove", onMove);
       canvas.removeEventListener("mousedown", onDown);
       canvas.removeEventListener("mouseup", onUp);

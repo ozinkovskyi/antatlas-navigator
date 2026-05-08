@@ -1,0 +1,25 @@
+# Apply security headers to every response. Cloudflare merges path-specific
+# rules below on top of these defaults.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=(), usb=(), interest-cohort=()
+  # HSTS without `preload` for the first rollout. Promote to the preload list
+  # only after a 30-day stability window — submission is one-way.
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api-eu.mixpanel.com https://api.mixpanel.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
+
+# Hashed Vite outputs are content-addressable; lock them down for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML shell must revalidate so deploys take effect immediately.
+# `Link` headers let Cloudflare emit 103 Early Hints to preload the LCP font.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+  Link: </fonts/clash-display-600.woff2>; rel=preload; as=font; type=font/woff2; crossorigin
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Link: </fonts/clash-display-600.woff2>; rel=preload; as=font; type=font/woff2; crossorigin
