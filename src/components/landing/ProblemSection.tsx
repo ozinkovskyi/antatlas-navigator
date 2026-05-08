@@ -38,9 +38,9 @@ const ProblemSection = () => (
           Your system changes faster than your diagrams.
         </h2>
         <p className="body-md text-muted-foreground">
-          Distributed systems are powerful, but most teams run them on tribal knowledge and outdated
-          docs. APM shows runtime traffic. Confluence shows last quarter&apos;s design. Neither gives you
-          a current, navigable map of how everything fits together.
+          Distributed systems are powerful, but most teams run them on tribal knowledge, outdated docs,
+          and invisible coverage gaps. APM shows runtime traffic. Confluence shows last quarter&apos;s
+          design. Neither tells you which docs disagree with current code, or where the gaps live.
         </p>
       </div>
 
