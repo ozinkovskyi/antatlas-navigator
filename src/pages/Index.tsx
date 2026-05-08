@@ -4,6 +4,7 @@ import Hero from "@/components/landing/Hero";
 import StarsBackground from "@/components/landing/StarsBackground";
 import ProblemSection from "@/components/landing/ProblemSection";
 import ProductPillars from "@/components/landing/ProductPillars";
+import FreshnessShowcase from "@/components/landing/FreshnessShowcase";
 import HowItWorks from "@/components/landing/HowItWorks";
 import UseCases from "@/components/landing/UseCases";
 import SecurityTrust from "@/components/landing/SecurityTrust";
@@ -57,20 +58,18 @@ const Index = () => {
           <Hero />
           <ProblemSection />
           <ProductPillars />
-          <section className="py-12 md:py-20" id="sample-map">
+          <FreshnessShowcase />
+          <section className="hidden md:block section-padding" id="sample-map">
             <div className="container-wide">
-              <div className="text-center mb-8 md:mb-10">
+              <div className="text-center max-w-2xl mx-auto mb-16">
                 <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
-                  Sample system map
+                  Sample map
                 </p>
                 <h2 className="heading-lg mb-4">
-                  What AntAtlas looks like on a demo system
+                  What AntAtlas looks like on a demo system.
                 </h2>
-                <p className="body-md text-muted-foreground max-w-xl mx-auto">
-                  Built from sample e-commerce repos. Same engine you&apos;d run on your stack, just with our
-                  demo data. The 2-week pilot doesn&apos;t include the map itself: it ships documentation
-                  freshness and change visibility on your real repos and Confluence first. Architecture mapping
-                  follows once that&apos;s solid.
+                <p className="body-md text-muted-foreground">
+                  Architecture mapping ships after the pilot.
                 </p>
               </div>
               <div

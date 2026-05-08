@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     q: "Where does the data live?",
-    a: "Your code never leaves your infrastructure during analysis. The generated knowledge graph and documentation are stored in your configured destinations: Confluence and your Git host. We don't retain source code.",
+    a: "We read your code and docs during analysis, but we don't retain either. The knowledge graph we generate is written to your configured destinations: Confluence and your Git host. Nothing stays on our side after the run.",
   },
   {
     q: "Which stacks do you support today?",

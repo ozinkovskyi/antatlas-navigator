@@ -48,10 +48,7 @@ const ProductPillars = () => (
         </p>
         <h2 className="heading-lg mb-4">One graph. Living docs. Trustworthy updates.</h2>
         <p className="body-md text-muted-foreground">
-          AntAtlas connects your code, specs, and tools like Confluence into one graph, then keeps your
-          docs honest. We surface what went stale, show you the evidence behind every match, and propose
-          updates you can approve in-app or via PR. Architecture diagrams and feature trails over the same
-          graph come next; the pilot focuses on freshness and change visibility.
+          Three pieces of the same system.
         </p>
       </div>
 

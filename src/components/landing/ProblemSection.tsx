@@ -39,8 +39,7 @@ const ProblemSection = () => (
         </h2>
         <p className="body-md text-muted-foreground">
           Distributed systems are powerful, but most teams run them on tribal knowledge, outdated docs,
-          and invisible coverage gaps. APM shows runtime traffic. Confluence shows last quarter&apos;s
-          design. Neither tells you which docs disagree with current code, or where the gaps live.
+          and invisible coverage gaps.
         </p>
       </div>
 

@@ -108,10 +108,10 @@ const Hero = () => (
             </p>
             <div className="mt-3">
               <a
-                href="#sample-map"
+                href="#freshness-preview"
                 className="text-xs md:text-sm text-muted-foreground/80 hover:text-foreground transition-colors underline-offset-4 hover:underline"
               >
-                Prefer to look around first? See a sample system map
+                Prefer to look around first? See sample screens
               </a>
             </div>
           </div>
