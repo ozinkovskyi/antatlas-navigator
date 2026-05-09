@@ -1,5 +1,5 @@
 import Navbar from "@/components/landing/Navbar";
-import DeferredCanvas from "@/components/landing/DeferredCanvas";
+import StarsBackground from "@/components/landing/StarsBackground";
 import FooterCTA from "@/components/landing/FooterCTA";
 import { Button } from "@/components/ui/button";
 
@@ -12,7 +12,7 @@ const Privacy = () => {
 
   return (
     <div className="min-h-screen bg-background relative">
-      <DeferredCanvas loader={() => import("@/components/landing/StarsBackground")} />
+      <StarsBackground />
       <div className="relative z-10">
         <Navbar />
 

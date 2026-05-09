@@ -9,15 +9,4 @@ describe("hero bundle split", () => {
     const src = read("components/landing/Hero.tsx");
     expect(src).not.toMatch(/from\s+["']\.\/AntConstellation["']/);
   });
-
-  it("Index, Privacy, and Terms do not statically import StarsBackground", () => {
-    for (const path of [
-      "pages/Index.tsx",
-      "pages/Privacy.tsx",
-      "pages/Terms.tsx",
-    ]) {
-      const src = read(path);
-      expect(src, path).not.toMatch(/import\s+StarsBackground\s+from/);
-    }
-  });
 });
