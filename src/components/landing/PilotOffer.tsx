@@ -205,7 +205,7 @@ const PilotOffer = () => {
                     )}
                   </Button>
                   <p className="text-xs text-muted-foreground text-center">
-                    Early access · No credit card required · Read-only repo access.
+                    Early access · Read-only repo access.
                   </p>
                 </form>
               )}

@@ -100,7 +100,7 @@ const Hero = () => (
             <p className="text-xs text-muted-foreground/60 mt-4 tracking-wide">
               Free 2-week pilot · Early-access cohort · Read-only repo access
             </p>
-            <div className="mt-3">
+            <div className="mt-3 hidden md:block">
               <a
                 href="#freshness-preview"
                 className="text-xs md:text-sm text-muted-foreground/80 hover:text-foreground transition-colors underline-offset-4 hover:underline"
