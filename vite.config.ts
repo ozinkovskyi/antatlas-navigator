@@ -45,6 +45,13 @@ export default defineConfig(async () => {
             if (id.includes("/AntConstellation")) {
               return "hero-fx";
             }
+            if (
+              id.includes("/landing/Hero.tsx") ||
+              id.includes("/landing/ThemeToggle") ||
+              id.includes("/landing/ScrollIndicator")
+            ) {
+              return "hero";
+            }
             if (!id.includes("node_modules")) return undefined;
             if (
               id.includes("/react-router") ||
