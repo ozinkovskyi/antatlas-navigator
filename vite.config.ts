@@ -42,6 +42,12 @@ export default defineConfig(async () => {
         output: {
           // Rolldown (Vite 8) requires `manualChunks` to be a function.
           manualChunks(id: string) {
+            if (
+              id.includes("/AntConstellation") ||
+              id.includes("/StarsBackground")
+            ) {
+              return "hero-fx";
+            }
             if (!id.includes("node_modules")) return undefined;
             if (
               id.includes("/react-router") ||

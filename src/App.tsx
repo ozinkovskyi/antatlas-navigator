@@ -1,17 +1,12 @@
 import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import AnalyticsPageView from "@/components/AnalyticsPageView";
+import { scheduleIdle } from "@/lib/scheduleIdle";
 import Index from "./pages/Index";
 
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Terms = lazy(() => import("./pages/Terms"));
 const NotFound = lazy(() => import("./pages/NotFound"));
-
-type IdleFn = (cb: () => void) => void;
-const scheduleIdle: IdleFn =
-  typeof window !== "undefined" && "requestIdleCallback" in window
-    ? (cb) => (window as unknown as { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(cb)
-    : (cb) => setTimeout(cb, 1);
 
 const App = () => {
   useEffect(() => {

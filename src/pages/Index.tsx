@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import Navbar from "@/components/landing/Navbar";
 import Hero from "@/components/landing/Hero";
-import StarsBackground from "@/components/landing/StarsBackground";
+import DeferredCanvas from "@/components/landing/DeferredCanvas";
 import ColonySkeleton from "@/components/landing/colony/ColonySkeleton";
 
 // Hero ships in the main bundle for fastest first paint. Everything below the
@@ -54,7 +54,7 @@ const Index = () => {
       >
         Skip to main content
       </a>
-      <StarsBackground />
+      <DeferredCanvas loader={() => import("@/components/landing/StarsBackground")} />
       <div className="relative z-10">
         <Navbar />
         <main id="main-content">

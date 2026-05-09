@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import AntConstellation from "./AntConstellation";
+import DeferredCanvas from "./DeferredCanvas";
 import ThemeToggle from "./ThemeToggle";
 import ScrollIndicator from "./ScrollIndicator";
 
 const Hero = () => (
   <section className="relative min-h-dvh flex flex-col overflow-hidden">
-    <AntConstellation />
+    <DeferredCanvas loader={() => import("./AntConstellation")} />
     <div className="pointer-events-none absolute inset-0">
       <div className="absolute -left-32 top-16 w-[420px] h-[420px] rounded-full bg-accent/[0.07] blur-[120px]" />
       <div className="absolute -right-32 top-24 w-[360px] h-[360px] rounded-full bg-[hsl(175_65%_45%/0.05)] blur-[120px]" />
