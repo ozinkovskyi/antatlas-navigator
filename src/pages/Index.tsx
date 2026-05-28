@@ -4,18 +4,22 @@ import Hero from "@/components/landing/Hero";
 import StarsBackground from "@/components/landing/StarsBackground";
 import ColonySkeleton from "@/components/landing/colony/ColonySkeleton";
 
-// Hero ships in the main bundle for fastest first paint. Everything below the
-// fold is split into its own chunk and fetched in parallel after the main
-// entry has parsed.
-const ProblemSection = lazy(() => import("@/components/landing/ProblemSection"));
-const ProductPillars = lazy(() => import("@/components/landing/ProductPillars"));
-const FreshnessShowcase = lazy(() => import("@/components/landing/FreshnessShowcase"));
-const HowItWorks = lazy(() => import("@/components/landing/HowItWorks"));
-const UseCases = lazy(() => import("@/components/landing/UseCases"));
-const SecurityTrust = lazy(() => import("@/components/landing/SecurityTrust"));
-const PilotOffer = lazy(() => import("@/components/landing/PilotOffer"));
-const FAQ = lazy(() => import("@/components/landing/FAQ"));
-const FooterCTA = lazy(() => import("@/components/landing/FooterCTA"));
+// Content sections render eagerly so SSG produces full HTML for crawlers
+// + AI agents. Bundle-split lost meaning when we moved to SSG — HTML
+// paints first, JS hydrates in parallel.
+import ProblemSection from "@/components/landing/ProblemSection";
+import ProductPillars from "@/components/landing/ProductPillars";
+import FreshnessShowcase from "@/components/landing/FreshnessShowcase";
+import HowItWorks from "@/components/landing/HowItWorks";
+import UseCases from "@/components/landing/UseCases";
+import SecurityTrust from "@/components/landing/SecurityTrust";
+import PilotOffer from "@/components/landing/PilotOffer";
+import FAQ from "@/components/landing/FAQ";
+import FooterCTA from "@/components/landing/FooterCTA";
+
+// AntColonyHero is a heavy Canvas demo; keep lazy + viewport-gated. AI
+// crawlers don't read canvas content, so missing it from SSG HTML is
+// acceptable.
 const AntColonyHero = lazy(() => import("@/components/landing/colony/AntColonyHero"));
 
 const Index = () => {
@@ -59,9 +63,9 @@ const Index = () => {
         <Navbar />
         <main id="main-content">
           <Hero />
-          <Suspense fallback={null}><ProblemSection /></Suspense>
-          <Suspense fallback={null}><ProductPillars /></Suspense>
-          <Suspense fallback={null}><FreshnessShowcase /></Suspense>
+          <ProblemSection />
+          <ProductPillars />
+          <FreshnessShowcase />
           <section className="hidden md:block section-padding" id="sample-map">
             <div className="container-wide">
               <div className="text-center max-w-2xl mx-auto mb-16">
@@ -85,16 +89,26 @@ const Index = () => {
               </div>
             </div>
           </section>
-          <Suspense fallback={null}><HowItWorks /></Suspense>
-          <Suspense fallback={null}><UseCases /></Suspense>
-          <Suspense fallback={null}><SecurityTrust /></Suspense>
-          <Suspense fallback={null}><PilotOffer /></Suspense>
-          <Suspense fallback={null}><FAQ /></Suspense>
-          <Suspense fallback={null}><FooterCTA /></Suspense>
+          <HowItWorks />
+          <UseCases />
+          <SecurityTrust />
+          <PilotOffer />
+          <FAQ />
+          <FooterCTA />
         </main>
       </div>
     </div>
   );
+};
+
+// SSG: consumed by entry-server.tsx + scripts/prerender.mjs to inject
+// per-page <title>, <meta name="description">, canonical, OG, and
+// Twitter tags into the prerendered HTML.
+export const head = {
+  title: "AntAtlas — The context layer for engineering systems",
+  description:
+    "AntAtlas spots docs drift after code and API changes. It shows what's affected, explains why, and suggests an update you can approve.",
+  path: "/",
 };
 
 export default Index;

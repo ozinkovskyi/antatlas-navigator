@@ -8,7 +8,10 @@
   },
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    // SSG: each known route ships a real HTML file (dist/<route>/index.html);
+    // unknown paths serve dist/404.html instead of falling back to the
+    // landing. AI agents + crawlers get an honest 404 + the NotFound page.
+    "not_found_handling": "404-page"
   },
   "compatibility_flags": ["nodejs_compat"]
 }

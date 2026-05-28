@@ -4,12 +4,8 @@ import FooterCTA from "@/components/landing/FooterCTA";
 import { Button } from "@/components/ui/button";
 
 const Terms = () => {
-  if (typeof document !== "undefined") {
-    const saved = localStorage.getItem("theme");
-    const isDark = saved ? saved === "dark" : true;
-    document.documentElement.classList.toggle("dark", isDark);
-  }
-
+  // Theme already set by the inline script in index.html and kept in
+  // sync by ThemeToggle — no per-page render side effect needed.
   return (
     <div className="min-h-screen bg-background relative">
       <StarsBackground />
@@ -192,6 +188,13 @@ const Terms = () => {
       </div>
     </div>
   );
+};
+
+export const head = {
+  title: "Terms of use — AntAtlas",
+  description:
+    "The terms governing your use of the AntAtlas pilot.",
+  path: "/terms",
 };
 
 export default Terms;

@@ -170,7 +170,7 @@ const PilotOffer = () => {
                     onChange={(e) => setJobTitle(e.target.value)}
                   />
                   <Select name="companySize" value={companySize} onValueChange={setCompanySize}>
-                    <SelectTrigger>
+                    <SelectTrigger aria-label="Company size (people)">
                       <SelectValue placeholder="Company size (people)" />
                     </SelectTrigger>
                     <SelectContent>

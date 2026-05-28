@@ -4,12 +4,9 @@ import FooterCTA from "@/components/landing/FooterCTA";
 import { Button } from "@/components/ui/button";
 
 const Privacy = () => {
-  if (typeof document !== "undefined") {
-    const saved = localStorage.getItem("theme");
-    const isDark = saved ? saved === "dark" : true;
-    document.documentElement.classList.toggle("dark", isDark);
-  }
-
+  // The inline pre-mount script in index.html already applies the
+  // persisted `html.dark` class before React boots, and ThemeToggle
+  // keeps it in sync after mount. No render-time side effect needed.
   return (
     <div className="min-h-screen bg-background relative">
       <StarsBackground />
@@ -219,6 +216,13 @@ const Privacy = () => {
       </div>
     </div>
   );
+};
+
+export const head = {
+  title: "Privacy & data handling — AntAtlas",
+  description:
+    "How AntAtlas handles your data, tokens, and Confluence content.",
+  path: "/privacy",
 };
 
 export default Privacy;

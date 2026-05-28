@@ -5,12 +5,17 @@ import path from "path";
 import { cloudflare } from "@cloudflare/vite-plugin";
 
 // https://vitejs.dev/config/
-export default defineConfig(async () => {
+export default defineConfig(async ({ command }) => {
+  // CF plugin: needed in `vite dev` so /api/pilot runs locally against
+  // the Workers runtime, and harmful in `vite build` because it rewrites
+  // the dist/ layout into a Workers-Sites shape that breaks the SSG
+  // prerender step. `wrangler deploy` bundles src/worker.ts from
+  // wrangler.jsonc directly — no Vite-time bundling needed for prod.
   const plugins: Parameters<typeof defineConfig>[0] extends infer T
     ? T extends { plugins?: infer P }
       ? P
       : never
-    : never = [react(), cloudflare()];
+    : never = command === "build" ? [react()] : [react(), cloudflare()];
 
   // Bundle visualizer is opt-in via `ANALYZE=1 npm run build`.
   if (process.env.ANALYZE) {

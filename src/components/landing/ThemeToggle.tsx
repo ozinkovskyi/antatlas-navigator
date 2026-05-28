@@ -2,13 +2,23 @@ import { useState, useEffect, useRef } from "react";
 import { Sun, Moon } from "lucide-react";
 
 const ThemeToggle = () => {
-  const [isDark, setIsDark] = useState(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved) return saved === "dark";
-    return true;
-  });
+  // SSG hydration safety: the initial render MUST match what the server
+  // produced. Server returned `true` (default dark). We do the same on
+  // first client render, then a mount-time useEffect reconciles to the
+  // persisted localStorage value. The inline script in index.html has
+  // already applied the right `html.dark` class pre-mount, so the
+  // visible flash is only the toggle icon flipping if the saved value
+  // differs from the default.
+  const [isDark, setIsDark] = useState(true);
   const [flipping, setFlipping] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
+
+  // Reconcile state with localStorage AFTER mount — runs once, can't
+  // affect SSR output, can't desync hydration.
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved) setIsDark(saved === "dark");
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);

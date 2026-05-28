@@ -21,4 +21,10 @@ const NotFound = () => {
   );
 };
 
+export const head = {
+  title: "Page not found — AntAtlas",
+  description: "The page you're looking for doesn't exist.",
+  path: "/404",
+};
+
 export default NotFound;
