@@ -2,7 +2,7 @@ import mockTable from "@/assets/mock_demo_1.png";
 import mockDetail from "@/assets/mock_demo_2.png";
 
 const FreshnessShowcase = () => (
-  <section className="hidden md:block section-padding" id="freshness-preview">
+  <section className="section-padding" id="freshness-preview">
     <div className="container-wide">
       <div className="text-center max-w-2xl mx-auto mb-16">
         <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
