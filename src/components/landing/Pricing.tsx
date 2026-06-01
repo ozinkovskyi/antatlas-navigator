@@ -34,13 +34,13 @@ const tiers: Tier[] = [
   {
     name: "Design Partner",
     price: "$0",
-    period: "for 8 weeks",
+    period: "for 4 weeks",
     description:
       "First 3-5 pilots. Free, time-bounded. Post-pilot price named upfront in the agreement.",
     features: [
       "Full product access during pilot",
       "Direct founder support",
-      "8-week scope, success metric defined upfront",
+      "4-week scope, success metric defined upfront",
       "1-page pilot report delivered at end",
     ],
     cta: "Apply for pilot",
@@ -124,7 +124,7 @@ const Pricing = () => {
           </p>
           <h2 className="heading-lg mb-4">Honest pricing. Named upfront in pilot.</h2>
           <p className="body-md text-muted-foreground">
-            The 2-week pilot is free. After pilot you choose Team or Business based on team size.
+            The 4-week pilot is free. After pilot you choose Team or Business based on team size.
             Pricing scales with engineers and repos — not seats. You're not penalized for adding readers.
           </p>
         </div>
@@ -275,7 +275,7 @@ const Pricing = () => {
                   priceCurrency: "USD",
                   availability: "https://schema.org/InStock",
                   description:
-                    "Free 8-week pilot. First 3-5 customers. Post-pilot price named upfront.",
+                    "Free 4-week pilot. First 3-5 customers. Post-pilot price named upfront.",
                   url: "https://antatlas.ai/pricing",
                 },
                 {

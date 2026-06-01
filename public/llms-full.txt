@@ -113,7 +113,7 @@ seconds, then the doc lands in Confluence.
 
 Four-tier ladder, honest gated-features list. Full detail at https://antatlas.ai/pricing.
 
-- **Design Partner** — $0 for 8 weeks. First 3-5 pilots. Post-pilot price
+- **Design Partner** — $0 for 4 weeks. First 3-5 pilots. Post-pilot price
   (Team or Business) is named upfront in the agreement, so buyers pre-commit
   to renewal price before signing.
 - **Team** — $390/mo launch price (list $500). For YC, Seed, or Series A

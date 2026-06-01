@@ -59,7 +59,7 @@ const Navbar = () => {
         <div className="hidden md:flex items-center gap-3">
           <Button variant="accent" size="sm" asChild>
             <a href={linkHref("#pilot")}>
-              Join the 2-week pilot
+              Join the 4-week pilot
             </a>
           </Button>
         </div>
@@ -91,7 +91,7 @@ const Navbar = () => {
             <div className="flex gap-3 pt-4">
               <Button variant="accent" className="flex-1" asChild>
                 <a href={linkHref("#pilot")} onClick={() => setMobileOpen(false)}>
-                  Join the 2-week pilot
+                  Join the 4-week pilot
                 </a>
               </Button>
             </div>

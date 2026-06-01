@@ -96,7 +96,7 @@ describe("Cloudflare Pages Function: /api/pilot", () => {
         jobTitle: "CTO",
         companySize: "11-50",
         repoCount: "12",
-        _subject: "AntAtlas — 2-week pilot request",
+        _subject: "AntAtlas — 4-week pilot request",
       }),
     });
 
@@ -130,7 +130,7 @@ describe("Cloudflare Pages Function: /api/pilot", () => {
     expect(sendArgs.from).toBe(RESEND_FROM);
     expect(sendArgs.to).toEqual([RESEND_TO]);
     expect(sendArgs.replyTo).toBe(replyTo);
-    expect(sendArgs.subject).toBe("AntAtlas — 2-week pilot request");
+    expect(sendArgs.subject).toBe("AntAtlas — 4-week pilot request");
     expect(sendArgs.html).toContain(replyTo);
     expect(sendOpts.idempotencyKey).toMatch(/^pilot-form\//);
   });

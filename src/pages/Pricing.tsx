@@ -31,7 +31,7 @@ const PricingPage = () => {
 export const head = {
   title: "AntAtlas Pricing — Team $390, Business $1,490, Enterprise from $4,500",
   description:
-    "Honest 4-tier pricing for AntAtlas. 2-week pilot is free. Team $390/mo, Business $1,490/mo, Enterprise from $4,500/mo (or $2,900 BYOK). YC alumni get 50% off Team for the first 12 months.",
+    "Honest 4-tier pricing for AntAtlas. 4-week pilot is free. Team $390/mo, Business $1,490/mo, Enterprise from $4,500/mo (or $2,900 BYOK). YC alumni get 50% off Team for the first 12 months.",
   path: "/pricing",
   image: "/og-pricing.png",
 };

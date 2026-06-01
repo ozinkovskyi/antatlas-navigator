@@ -93,12 +93,12 @@ const Hero = () => (
           <div>
             <Button variant="accent" className="px-6 py-2.5 h-auto text-sm font-semibold rounded-lg shadow-[0_0_30px_hsl(var(--neon-accent)/0.3)] hover:shadow-[0_0_50px_hsl(var(--neon-accent)/0.5)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 group" asChild>
               <a href="#pilot">
-                Join the 2-week pilot
+                Join the 4-week pilot
                 <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </Button>
             <p className="text-xs text-muted-foreground/60 mt-4 tracking-wide">
-              Free 2-week pilot · Early-access cohort · Read-only repo access
+              Free 4-week pilot · Early-access cohort · Read-only repo access
             </p>
             <div className="mt-3">
               <a

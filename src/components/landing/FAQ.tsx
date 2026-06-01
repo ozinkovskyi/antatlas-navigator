@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "What does pricing look like?",
-    a: "Pricing scales with the number of connected repos, plus analysis runs based on sync frequency. The 2-week pilot is completely free while we're in early access. Contact us for a tailored quote.",
+    a: "Pricing scales with the number of connected repos, plus analysis runs based on sync frequency. The 4-week pilot is completely free while we're in early access. Contact us for a tailored quote.",
   },
 ];
 

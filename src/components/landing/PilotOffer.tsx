@@ -58,7 +58,7 @@ const PilotOffer = () => {
           jobTitle,
           companySize: companySize || undefined,
           repoCount: repoCount || undefined,
-          _subject: "AntAtlas — 2-week pilot request",
+          _subject: "AntAtlas — 4-week pilot request",
         }),
       });
       if (!res.ok) {
@@ -88,13 +88,13 @@ const PilotOffer = () => {
             {/* Left */}
             <div className="p-8 md:p-12 lg:p-16">
               <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
-                2-week pilot
+                4-week pilot
               </p>
               <h2 className="heading-lg mb-4">
                 See a living map of your own system before you commit.
               </h2>
               <p className="body-md text-muted-foreground mb-8">
-                We&apos;ll spend 2 weeks connecting your repos and Confluence (or a similar resource),
+                We&apos;ll spend 4 weeks connecting your repos and Confluence (or a similar resource),
                 matching documented pages to running services, and surfacing the docs that disagree with
                 current code, so you see AntAtlas on your real system, not a slide.
               </p>
@@ -128,7 +128,7 @@ const PilotOffer = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="w-full space-y-4">
-                  <h3 className="heading-md mb-2">Apply for a 2-week pilot</h3>
+                  <h3 className="heading-md mb-2">Apply for a 4-week pilot</h3>
                   <p className="text-sm text-muted-foreground mb-6">
                     Tell us a bit about your setup. We&apos;ll review your request and get back within 2
                     business days.
@@ -193,7 +193,7 @@ const PilotOffer = () => {
                     size="lg"
                     type="submit"
                     disabled={loading}
-                    aria-label="Join the 2-week pilot"
+                    aria-label="Join the 4-week pilot"
                   >
                     {loading ? (
                       <>
@@ -201,7 +201,7 @@ const PilotOffer = () => {
                         Sending…
                       </>
                     ) : (
-                      "Join the 2-week pilot"
+                      "Join the 4-week pilot"
                     )}
                   </Button>
                   <p className="text-xs text-muted-foreground text-center">
@@ -217,7 +217,7 @@ const PilotOffer = () => {
         <div className="mt-12 text-center max-w-xl mx-auto">
           <p className="text-sm font-semibold mb-1">Pricing after pilot</p>
           <p className="text-sm text-muted-foreground">
-            Pilot is free for 8 weeks. After pilot: <strong className="text-foreground">Team $390/mo</strong> (≤25 engineers) or{" "}
+            Pilot is free for 4 weeks. After pilot: <strong className="text-foreground">Team $390/mo</strong> (≤25 engineers) or{" "}
             <strong className="text-foreground">Business $1,490/mo</strong> (25-100 engineers), depending on size.
             Enterprise from $4,500/mo or $2,900 BYOK.{" "}
             <a href="/pricing" className="text-accent hover:underline">See full pricing</a>.
