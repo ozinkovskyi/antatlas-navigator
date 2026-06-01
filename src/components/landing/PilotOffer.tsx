@@ -23,11 +23,9 @@ const PRICING_TIERS = [
 ];
 
 const deliverables = [
-  "Confluence integration configured (or similar resource)",
-  "Existing pages matched to repos and services, with evidence",
-  "Drift detection active: see when code changes affect documented pages",
-  "Coverage gaps surfaced: services without docs, docs without services",
-  "First batch of update proposals for your top-stale pages",
+  "Day 2: GitHub + Confluence connected, pages matched to code with audit evidence",
+  "Day 7: drift detection live on every PR, with the commits and files behind each flag",
+  "Day 14: ≥5 named stale pages, commit-attributed, ready for your team to fix or kill",
 ];
 
 const PilotOffer = () => {
@@ -84,6 +82,15 @@ const PilotOffer = () => {
               <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
                 4-week pilot
               </p>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/30 mb-5">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 animate-ping" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                </span>
+                <span className="text-xs font-semibold text-foreground">
+                  3 of 5 design-partner slots open
+                </span>
+              </div>
               <h2 className="heading-lg mb-4">
                 See the docs lying about your code.
               </h2>
@@ -104,8 +111,8 @@ const PilotOffer = () => {
 
               <p className="text-xs text-muted-foreground">
                 <strong>Success criteria:</strong> by day 14, your team has reviewed ≥5 stale Confluence
-                pages tied to specific commits, each with a named owner and team. If we miss that bar, the
-                pilot extends free until we do.
+                pages tied to specific commits, each with a named owner and team. If we miss that bar,
+                your first paid month is on us.
               </p>
             </div>
 

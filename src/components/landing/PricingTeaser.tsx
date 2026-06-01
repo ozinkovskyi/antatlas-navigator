@@ -34,13 +34,16 @@ const PricingTeaser = () => (
         ))}
       </div>
 
-      <div className="text-center">
+      <div className="text-center space-y-3">
         <Button variant="outline" asChild>
           <a href="/pricing">
             See full pricing
             <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
           </a>
         </Button>
+        <p className="text-xs text-muted-foreground">
+          YC alumni: 50% off Team for the first 12 months.
+        </p>
       </div>
     </div>
   </section>

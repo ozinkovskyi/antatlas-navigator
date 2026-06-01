@@ -98,7 +98,7 @@ const Hero = () => (
               </a>
             </Button>
             <p className="text-xs text-muted-foreground/60 mt-4 tracking-wide">
-              Free 4-week pilot · Early-access cohort · Read-only repo access
+              Free 4-week pilot · Then $390/mo Team or up · Read-only repo access
             </p>
             <div className="mt-3">
               <a
