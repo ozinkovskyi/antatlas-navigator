@@ -146,10 +146,16 @@ function injectHead(html, head) {
 const beasties = new Beasties({
   path: DIST,
   publicPath: "/",
-  // `swap`: <link rel="preload" as="style" onload="this.rel='stylesheet'">
-  // — non-render-blocking pattern. The deferred CSS still loads in
-  // parallel with the page; once it lands it swaps in synchronously.
-  preload: "swap",
+  // `false`: keep the original <link rel="stylesheet"> unchanged. Render-
+  // blocking (~50 ms LCP cost on the full 88 KB CSS) but JS-free and
+  // CSP-proof — no inline onload handler needed. We previously tried
+  // "swap" and "media", both of which require an inline onload swap;
+  // when CSP `script-src 'unsafe-inline'` failed to cover inline event
+  // handlers in some browsers, the swap never fired and nested routes
+  // (/pricing, /privacy, /terms) rendered unstyled because they have
+  // <1 KB of inline critical CSS to fall back on. Correctness > LCP
+  // optimization for a solo-founder pre-revenue landing.
+  preload: false,
   // Trim each used rule out of the shipped CSS file once it's inlined.
   // Without this, we pay double bytes: inline + duplicate in deferred
   // CSS. Beasties processes pages serially and mutates the source CSS
