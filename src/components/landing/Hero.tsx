@@ -105,7 +105,7 @@ const Hero = () => (
                 href="#freshness-preview"
                 className="text-xs md:text-sm text-muted-foreground/80 hover:text-foreground transition-colors underline-offset-4 hover:underline"
               >
-                Prefer to look around first? See sample screens
+                Prefer to look first? Watch the 2-min demo
               </a>
             </div>
           </div>
