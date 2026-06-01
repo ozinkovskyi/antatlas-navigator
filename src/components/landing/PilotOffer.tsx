@@ -14,12 +14,12 @@ import { useState } from "react";
 // When empty, form POSTs to /api/pilot (Cloudflare Pages Function). Set for local dev (e.g. Formspree).
 const PILOT_FORM_ENDPOINT = (import.meta.env.VITE_PILOT_FORM_ENDPOINT as string | undefined)?.trim() || "/api/pilot";
 
-const COMPANY_SIZES = [
-  { value: "1-10", label: "1–10" },
-  { value: "11-50", label: "11–50" },
-  { value: "51-200", label: "51–200" },
-  { value: "201-1000", label: "201–1,000" },
-  { value: "1000+", label: "1,000+" },
+const PRICING_TIERS = [
+  { value: "not-sure", label: "Not sure yet" },
+  { value: "design-partner", label: "Design Partner (free pilot)" },
+  { value: "team", label: "Team ($390/mo)" },
+  { value: "business", label: "Business ($1,490/mo)" },
+  { value: "enterprise", label: "Enterprise ($4,500+/mo)" },
 ];
 
 const deliverables = [
@@ -34,13 +34,11 @@ const PilotOffer = () => {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [companySize, setCompanySize] = useState<string>("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
-  const [companyName, setCompanyName] = useState("");
-  const [jobTitle, setJobTitle] = useState("");
-  const [repoCount, setRepoCount] = useState("");
+  const [pricingTier, setPricingTier] = useState<string>("");
+  const [helpRequest, setHelpRequest] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,10 +52,8 @@ const PilotOffer = () => {
           firstName,
           lastName,
           email,
-          companyName,
-          jobTitle,
-          companySize: companySize || undefined,
-          repoCount: repoCount || undefined,
+          pricingTier: pricingTier || undefined,
+          helpRequest: helpRequest || undefined,
           _subject: "AntAtlas — 4-week pilot request",
         }),
       });
@@ -66,10 +62,8 @@ const PilotOffer = () => {
         throw new Error(text || `HTTP ${res.status}`);
       }
       track("Pilot Form Submitted", {
-        companySize: companySize || undefined,
-        companyName,
-        jobTitle,
-        repoCount: repoCount || undefined,
+        pricingTier: pricingTier || undefined,
+        hasHelpRequest: Boolean(helpRequest),
       });
       setSubmitted(true);
     } catch (err) {
@@ -157,34 +151,24 @@ const PilotOffer = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                   />
-                  <Input
-                    placeholder="Company name"
-                    required
-                    value={companyName}
-                    onChange={(e) => setCompanyName(e.target.value)}
-                  />
-                  <Input
-                    placeholder="Job title"
-                    required
-                    value={jobTitle}
-                    onChange={(e) => setJobTitle(e.target.value)}
-                  />
-                  <Select name="companySize" value={companySize} onValueChange={setCompanySize}>
-                    <SelectTrigger aria-label="Company size (people)">
-                      <SelectValue placeholder="Company size (people)" />
+                  <Select name="pricingTier" value={pricingTier} onValueChange={setPricingTier}>
+                    <SelectTrigger aria-label="Plan you're considering">
+                      <SelectValue placeholder="Plan you're considering" />
                     </SelectTrigger>
                     <SelectContent>
-                      {COMPANY_SIZES.map((opt) => (
+                      {PRICING_TIERS.map((opt) => (
                         <SelectItem key={opt.value} value={opt.value}>
                           {opt.label}
                         </SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
-                  <Input
-                    placeholder="Number of repos / services (optional)"
-                    value={repoCount}
-                    onChange={(e) => setRepoCount(e.target.value)}
+                  <textarea
+                    placeholder="How can we help?"
+                    value={helpRequest}
+                    onChange={(e) => setHelpRequest(e.target.value)}
+                    rows={4}
+                    className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm resize-y min-h-[100px]"
                   />
 
                   <Button

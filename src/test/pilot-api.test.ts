@@ -92,10 +92,8 @@ describe("Cloudflare Pages Function: /api/pilot", () => {
         email: replyTo,
         firstName: "Ada",
         lastName: "Lovelace",
-        companyName: "Analytical Engine Ltd",
-        jobTitle: "CTO",
-        companySize: "11-50",
-        repoCount: "12",
+        pricingTier: "team",
+        helpRequest: "We need to fix our payment routing docs after last migration.",
         _subject: "AntAtlas — 4-week pilot request",
       }),
     });

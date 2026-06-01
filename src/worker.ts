@@ -17,10 +17,8 @@ type PilotBody = {
     firstName?: unknown;
     lastName?: unknown;
     email?: unknown;
-    companyName?: unknown;
-    jobTitle?: unknown;
-    companySize?: unknown;
-    repoCount?: unknown;
+    pricingTier?: unknown;
+    helpRequest?: unknown;
     _subject?: unknown;
 };
 
@@ -28,10 +26,8 @@ type NormalizedPilotSubmission = {
     firstName?: string;
     lastName?: string;
     email: string;
-    companyName?: string;
-    jobTitle?: string;
-    companySize?: string;
-    repoCount?: string;
+    pricingTier?: string;
+    helpRequest?: string;
 };
 
 type JsonHeaders = Record<string, string>;
@@ -120,10 +116,8 @@ function normalizePilotBody(input: PilotBody): NormalizedPilotSubmission {
         email: email.toLowerCase(),
         firstName: toOptionalTrimmedString(input.firstName, 100),
         lastName: toOptionalTrimmedString(input.lastName, 100),
-        companyName: toOptionalTrimmedString(input.companyName, 200),
-        jobTitle: toOptionalTrimmedString(input.jobTitle, 200),
-        companySize: toOptionalTrimmedString(input.companySize, 100),
-        repoCount: toOptionalTrimmedString(input.repoCount, 100),
+        pricingTier: toOptionalTrimmedString(input.pricingTier, 100),
+        helpRequest: toOptionalTrimmedString(input.helpRequest, 2000),
     };
 }
 
@@ -132,10 +126,8 @@ function buildEmailHtml(data: NormalizedPilotSubmission): string {
         ["First name", data.firstName],
         ["Last name", data.lastName],
         ["Email", data.email],
-        ["Company", data.companyName],
-        ["Job title", data.jobTitle],
-        ["Company size", data.companySize],
-        ["Repos / services", data.repoCount],
+        ["Plan considering", data.pricingTier],
+        ["How can we help?", data.helpRequest],
     ].filter(([, value]) => Boolean(value)) as Array<[string, string]>;
 
     const tr = rows
@@ -259,10 +251,8 @@ export default {
                 requestId,
                 hasFirstName: Boolean(submission.firstName),
                 hasLastName: Boolean(submission.lastName),
-                hasCompanyName: Boolean(submission.companyName),
-                hasJobTitle: Boolean(submission.jobTitle),
-                hasCompanySize: Boolean(submission.companySize),
-                hasRepoCount: Boolean(submission.repoCount),
+                hasPricingTier: Boolean(submission.pricingTier),
+                hasHelpRequest: Boolean(submission.helpRequest),
             });
 
             const resend = new Resend(env.RESEND_API_KEY.trim());
