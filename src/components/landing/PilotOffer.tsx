@@ -91,7 +91,7 @@ const PilotOffer = () => {
                 4-week pilot
               </p>
               <h2 className="heading-lg mb-4">
-                See which Confluence pages are lying about your code &mdash; on your real repos, before you pay.
+                See which Documentation pages are lying about your code &mdash; on your real repos, before you pay.
               </h2>
               <p className="body-md text-muted-foreground mb-8">
                 We&apos;ll spend 4 weeks connecting your repos and Confluence (or a similar resource),
