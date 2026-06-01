@@ -156,11 +156,17 @@ const beasties = new Beasties({
   // <1 KB of inline critical CSS to fall back on. Correctness > LCP
   // optimization for a solo-founder pre-revenue landing.
   preload: false,
-  // Trim each used rule out of the shipped CSS file once it's inlined.
-  // Without this, we pay double bytes: inline + duplicate in deferred
-  // CSS. Beasties processes pages serially and mutates the source CSS
-  // file between passes — the last page sees the smallest tail.
-  pruneSource: true,
+  // Keep the shared CSS file intact. Beasties mutates the source CSS
+  // file on disk between page passes when pruneSource is true: rules
+  // inlined into the first page get stripped from source, so later
+  // pages (/pricing, /privacy, /terms) end up with a shared CSS file
+  // that's missing the classes they actually use. The homepage hides
+  // this because its 22 KB of inline critical CSS covers the gap;
+  // nested routes have <1 KB inline and render unstyled.
+  // Cost of disabling: shared CSS file ships at its full ~80 KB
+  // (~12 KB gzipped) instead of being pruned down. Trivial for a
+  // 5-page marketing landing. Correctness > pruning savings.
+  pruneSource: false,
   // Drop any selector that has no matching DOM node in the prerendered
   // HTML — shrinks the inline payload from ~25 KB → ~10-15 KB on the
   // landing page (most Tailwind classes are unused per-page).
