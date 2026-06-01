@@ -115,17 +115,16 @@ const PilotOffer = () => {
                   <div className="w-12 h-12 rounded-full bg-accent/10 text-accent flex items-center justify-center mx-auto mb-4">
                     <Check className="h-6 w-6" />
                   </div>
-                  <h3 className="heading-md mb-2">Demo request received</h3>
+                  <h3 className="heading-md mb-2">Thanks. We&apos;ll be in touch.</h3>
                   <p className="text-sm text-muted-foreground">
-                    We'll review your request and reach out within 2 business days.
+                    We read every message and reply within 2 business days.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="w-full space-y-4">
-                  <h3 className="heading-md mb-2">Apply for a 4-week pilot</h3>
+                  <h3 className="heading-md mb-2">Contact sales</h3>
                   <p className="text-sm text-muted-foreground mb-6">
-                    Tell us a bit about your setup. We&apos;ll review your request and get back within 2
-                    business days.
+                    Tell us about your team and how we can help. We&apos;ll come back within 2 business days.
                   </p>
                   {error && (
                     <p className="text-sm text-destructive bg-destructive/10 p-3 rounded-md">{error}</p>
@@ -177,7 +176,7 @@ const PilotOffer = () => {
                     size="lg"
                     type="submit"
                     disabled={loading}
-                    aria-label="Join the 4-week pilot"
+                    aria-label="Send message to sales"
                   >
                     {loading ? (
                       <>
@@ -185,7 +184,7 @@ const PilotOffer = () => {
                         Sending…
                       </>
                     ) : (
-                      "Join the 4-week pilot"
+                      "Send"
                     )}
                   </Button>
                   <p className="text-xs text-muted-foreground text-center">
