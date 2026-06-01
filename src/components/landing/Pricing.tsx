@@ -1,6 +1,20 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { track } from "@/lib/track-lazy";
 import { ArrowRight, Check, Zap } from "lucide-react";
+
+const ANNUAL_DISCOUNT = 0.15;
+
+// Business is the only tier with a true monthly/annual toggle on the page.
+// Team is monthly-only (low-friction signup), Enterprise is always annual
+// (procurement reality). Encoded here so the JSX stays declarative.
+const BUSINESS_MONTHLY = 1490;
+const BUSINESS_ANNUAL = Math.round(BUSINESS_MONTHLY * (1 - ANNUAL_DISCOUNT));
+const BUSINESS_ANNUAL_YEAR = BUSINESS_ANNUAL * 12;
+const BUSINESS_ANNUAL_SAVINGS = (BUSINESS_MONTHLY - BUSINESS_ANNUAL) * 12;
+
+const fmtUSD = (n: number) =>
+  `$${n.toLocaleString("en-US")}`;
 
 type Tier = {
   name: string;
@@ -109,22 +123,78 @@ const notBuiltYet = [
   },
 ];
 
-const Pricing = () => (
-  <section className="section-padding" id="pricing">
-    <div className="container-wide">
-      <div className="text-center max-w-2xl mx-auto mb-16">
-        <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
-          Pricing
-        </p>
-        <h2 className="heading-lg mb-4">Honest pricing. Named upfront in pilot.</h2>
-        <p className="body-md text-muted-foreground">
-          The 2-week pilot is free. After pilot you choose Team or Business based on team size.
-          Pricing scales with engineers and repos — not seats. You're not penalized for adding readers.
-        </p>
-      </div>
+const Pricing = () => {
+  const [billingPeriod, setBillingPeriod] = useState<"monthly" | "annual">(
+    "monthly",
+  );
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6 mb-16">
-        {tiers.map((tier) => (
+  const handleBillingToggle = (next: "monthly" | "annual") => {
+    if (next === billingPeriod) return;
+    setBillingPeriod(next);
+    track("Pricing Billing Toggled", { period: next });
+  };
+
+  return (
+    <section className="section-padding" id="pricing">
+      <div className="container-wide">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
+            Pricing
+          </p>
+          <h2 className="heading-lg mb-4">Honest pricing. Named upfront in pilot.</h2>
+          <p className="body-md text-muted-foreground">
+            The 2-week pilot is free. After pilot you choose Team or Business based on team size.
+            Pricing scales with engineers and repos — not seats. You're not penalized for adding readers.
+          </p>
+        </div>
+
+        {/* Monthly/Annual billing toggle. Affects Business price only —
+            Team is monthly-only, Enterprise is annual-only by procurement reality. */}
+        <div className="flex flex-col items-center gap-2 mb-10">
+          <div className="inline-flex bg-surface-subtle/60 rounded-lg p-1 border border-border/40">
+            <button
+              type="button"
+              onClick={() => handleBillingToggle("monthly")}
+              className={`px-5 py-2 text-xs font-semibold rounded-md transition-colors ${
+                billingPeriod === "monthly"
+                  ? "bg-accent text-accent-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+              aria-pressed={billingPeriod === "monthly"}
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              onClick={() => handleBillingToggle("annual")}
+              className={`px-5 py-2 text-xs font-semibold rounded-md transition-colors ${
+                billingPeriod === "annual"
+                  ? "bg-accent text-accent-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+              aria-pressed={billingPeriod === "annual"}
+            >
+              Annual <span className="opacity-70 ml-1">−15%</span>
+            </button>
+          </div>
+          <p className="text-[10px] text-muted-foreground/70">
+            Annual discount applies to Business. Team is monthly-only. Enterprise is always annual.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6 mb-16">
+          {tiers.map((tier) => {
+            const isAnnualBusiness =
+              billingPeriod === "annual" && tier.name === "Business";
+            const displayPrice = isAnnualBusiness
+              ? fmtUSD(BUSINESS_ANNUAL)
+              : tier.price;
+            const displayListPrice = isAnnualBusiness
+              ? fmtUSD(BUSINESS_MONTHLY)
+              : tier.listPrice;
+            const displayPeriod = isAnnualBusiness ? "/mo · billed annually" : tier.period;
+            const isEnterprise = tier.name === "Enterprise";
+            return (
           <div
             key={tier.name}
             className={`surface-card p-6 flex flex-col relative ${
@@ -146,15 +216,26 @@ const Pricing = () => (
             <p className="text-xs text-muted-foreground mb-4 leading-relaxed min-h-[4.5rem]">
               {tier.description}
             </p>
-            <div className="mb-5 flex items-baseline flex-wrap gap-x-2">
-              <span className="text-3xl font-bold">{tier.price}</span>
-              {tier.listPrice && (
+            <div className="mb-2 flex items-baseline flex-wrap gap-x-2">
+              <span className="text-3xl font-bold">{displayPrice}</span>
+              {displayListPrice && (
                 <span className="text-sm text-muted-foreground/60 line-through">
-                  {tier.listPrice}
+                  {displayListPrice}
                 </span>
               )}
-              <span className="text-xs text-muted-foreground">{tier.period}</span>
+              <span className="text-xs text-muted-foreground">{displayPeriod}</span>
             </div>
+            {isAnnualBusiness && (
+              <p className="text-[10px] text-accent font-semibold mb-3">
+                {fmtUSD(BUSINESS_ANNUAL_YEAR)}/yr · save {fmtUSD(BUSINESS_ANNUAL_SAVINGS)}/year
+              </p>
+            )}
+            {isEnterprise && (
+              <p className="text-[10px] text-muted-foreground/70 italic mb-3">
+                Annual contract required
+              </p>
+            )}
+            {!isAnnualBusiness && !isEnterprise && <div className="mb-3" />}
             <ul className="space-y-2 mb-6 flex-1">
               {tier.features.map((f) => (
                 <li
@@ -183,7 +264,38 @@ const Pricing = () => (
               </a>
             </Button>
           </div>
-        ))}
+            );
+          })}
+        </div>
+
+        {/* How we compare — one-line buyer-language vs named competitors */}
+      <div className="max-w-4xl mx-auto mb-12">
+        <p className="text-xs font-medium uppercase tracking-widest text-accent mb-4 text-center">
+          How we compare
+        </p>
+        <div className="grid md:grid-cols-3 gap-4">
+          <div className="surface-card p-5">
+            <p className="text-sm font-semibold text-foreground mb-1.5">vs Mintlify Pro $250</p>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              We watch private Confluence + GitHub for drift. Mintlify hosts public docs. Different
+              problem, different buyer.
+            </p>
+          </div>
+          <div className="surface-card p-5">
+            <p className="text-sm font-semibold text-foreground mb-1.5">vs Cortex.io ~$25/dev</p>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Org-level pricing, not per-seat. You're not penalized for adding readers, and your
+              catalog isn't our wedge.
+            </p>
+          </div>
+          <div className="surface-card p-5">
+            <p className="text-sm font-semibold text-foreground mb-1.5">vs Backstage / Roadie</p>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Complementary. They tell you services exist. We tell you the docs about them are
+              lying. Teams run both.
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Decision tree */}
@@ -194,6 +306,21 @@ const Pricing = () => (
           <strong className="text-foreground">Business</strong> — multi-team review with Champions, route-file
           detection, up to 100 repos.{" "}
           <strong className="text-foreground">Enterprise</strong> — SOC 2, SSO, or SCIM required.
+        </p>
+      </div>
+
+      {/* Early access commitment — placeholder until paid-customer logos clear */}
+      <div className="max-w-3xl mx-auto mb-12 surface-card p-6 md:p-8 text-center">
+        <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
+          Early access · design partner cohort
+        </p>
+        <p className="text-base md:text-lg text-foreground mb-3 leading-relaxed italic">
+          &ldquo;By day 14 we surface ≥5 stale Confluence pages tied to specific commits, each with a
+          named owner and team. If we miss that bar, you don&apos;t pay anything to keep using the
+          tool.&rdquo;
+        </p>
+        <p className="text-xs text-muted-foreground">
+          Our pilot-success commitment. Customer quotes published here as design partners go on the record.
         </p>
       </div>
 
@@ -296,9 +423,10 @@ const Pricing = () => (
             },
           }),
         }}
-      />
-    </div>
-  </section>
-);
+        />
+      </div>
+    </section>
+  );
+};
 
 export default Pricing;
