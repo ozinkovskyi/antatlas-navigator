@@ -21,7 +21,7 @@ const Navbar = () => {
     { label: "How it works", href: "#how-it-works", type: "hash" as const },
     { label: "Pricing", href: "/pricing", type: "route" as const },
     { label: "Security", href: "#security", type: "hash" as const },
-    { label: "Pilot", href: "#pilot", type: "hash" as const },
+    { label: "Contact sales", href: "#pilot", type: "hash" as const },
   ];
 
   const linkHref = (link: typeof links[number] | string) => {
