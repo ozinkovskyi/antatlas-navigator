@@ -8,10 +8,21 @@
   },
   "assets": {
     "directory": "./dist",
-    // SSG: each known route ships a real HTML file (dist/<route>/index.html);
-    // unknown paths serve dist/404.html instead of falling back to the
-    // landing. AI agents + crawlers get an honest 404 + the NotFound page.
-    "not_found_handling": "404-page"
+    // SPA fallback: prerendered HTML at dist/<route>/index.html (built per
+    // scripts/prerender.mjs) is matched first and served with HTTP 200.
+    // Unknown paths fall back to dist/index.html so React Router can render
+    // the in-app NotFound component for client-side navigation. We
+    // previously used "404-page" so AI crawlers got an explicit 404, but
+    // that mode broke `vite dev` via @cloudflare/vite-plugin (every dev
+    // request hits the Worker first and the plugin's emulated assets
+    // binding doesn't serve dist/ in dev, only built/static files).
+    "not_found_handling": "single-page-application",
+    // Bind so src/worker.ts can fall through to env.ASSETS.fetch for non-API
+    // paths in dev. In production, assets-first routing means the platform
+    // serves static files before the Worker runs and this binding is unused
+    // for non-API paths — but explicit forwarding keeps the dev path
+    // identical to prod's behavior.
+    "binding": "ASSETS"
   },
   "compatibility_flags": ["nodejs_compat"]
 }

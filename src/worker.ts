@@ -4,6 +4,13 @@ export interface Env {
     RESEND_API_KEY: string;
     RESEND_FROM: string;
     RESEND_TO: string;
+    // Auto-bound by Cloudflare Workers Assets (per wrangler.jsonc `assets`
+    // config). In production, assets-first routing means the platform serves
+    // static files before the Worker runs, so this binding is rarely needed.
+    // In `vite dev` via @cloudflare/vite-plugin, every request hits this
+    // Worker first — we MUST forward non-API paths to `env.ASSETS.fetch`
+    // to let the prerendered HTML at `dist/<route>/index.html` resolve.
+    ASSETS: { fetch: (request: Request) => Promise<Response> };
 }
 
 type PilotBody = {
@@ -221,7 +228,10 @@ export default {
 
         try {
             if (url.pathname !== ROUTE_PATH) {
-                return new Response("Not Found", { status: 404 });
+                // Non-API request — let the assets binding resolve it (serves
+                // dist/<route>/index.html for known routes; falls back to
+                // dist/404.html per wrangler.jsonc `not_found_handling`).
+                return env.ASSETS.fetch(request);
             }
 
             if (request.method === "OPTIONS") {
