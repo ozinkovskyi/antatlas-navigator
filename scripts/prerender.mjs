@@ -26,6 +26,7 @@ const SITE_ORIGIN = "https://antatlas.ai";
 // Cloudflare's static-asset resolution serves it for /privacy.
 const ROUTES = [
   { url: "/",        out: "index.html" },
+  { url: "/pricing", out: "pricing/index.html" },
   { url: "/privacy", out: "privacy/index.html" },
   { url: "/terms",   out: "terms/index.html" },
   { url: "/404",     out: "404.html" },
@@ -67,8 +68,13 @@ function injectHead(html, head) {
   const canonical = head.path === "/" ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${head.path}`;
   const title = attr(head.title);
   const description = attr(head.description);
+  // Route-scoped OG/Twitter image override. When `head.image` is set (e.g.
+  // /pricing → /og-pricing.png), rewrite the share-preview asset URLs so
+  // posts about that route render with the tier-prices card instead of the
+  // generic site-wide logo.
+  const imageUrl = head.image ? `${SITE_ORIGIN}${head.image}` : null;
 
-  return html
+  let next = html
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
     .replace(
       /<meta name="description" content="[^"]*"/,
@@ -102,6 +108,34 @@ function injectHead(html, head) {
       /<meta name="twitter:description" content="[^"]*"/,
       `<meta name="twitter:description" content="${description}"`,
     );
+
+  if (imageUrl) {
+    const safeImage = attr(imageUrl);
+    const safeAlt = attr(`${head.title}`);
+    next = next
+      .replace(
+        /<meta property="og:image" content="[^"]*"/,
+        `<meta property="og:image" content="${safeImage}"`,
+      )
+      .replace(
+        /<meta property="og:image:secure_url" content="[^"]*"/,
+        `<meta property="og:image:secure_url" content="${safeImage}"`,
+      )
+      .replace(
+        /<meta property="og:image:alt" content="[^"]*"/,
+        `<meta property="og:image:alt" content="${safeAlt}"`,
+      )
+      .replace(
+        /<meta name="twitter:image" content="[^"]*"/,
+        `<meta name="twitter:image" content="${safeImage}"`,
+      )
+      .replace(
+        /<meta name="twitter:image:alt" content="[^"]*"/,
+        `<meta name="twitter:image:alt" content="${safeAlt}"`,
+      );
+  }
+
+  return next;
 }
 
 // Beasties: scans each generated HTML to find which CSS selectors are

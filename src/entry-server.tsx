@@ -11,6 +11,7 @@ import { StaticRouter } from "react-router-dom/server";
 
 import { AppRoutes } from "./App";
 import { head as indexHead } from "./pages/Index";
+import { head as pricingHead } from "./pages/Pricing";
 import { head as privacyHead } from "./pages/Privacy";
 import { head as termsHead } from "./pages/Terms";
 import { head as notFoundHead } from "./pages/NotFound";
@@ -19,10 +20,18 @@ export interface PageHead {
   title: string;
   description: string;
   path: string;
+  /**
+   * Optional absolute path (under /) to a route-specific OG/Twitter image.
+   * When unset, the prerender pipeline keeps the site-wide /og-image.png
+   * baked into the HTML template. Used by /pricing to surface tier prices
+   * in social-share previews instead of the generic logo.
+   */
+  image?: string;
 }
 
 const HEADS: Record<string, PageHead> = {
   "/": indexHead,
+  "/pricing": pricingHead,
   "/privacy": privacyHead,
   "/terms": termsHead,
   "/404": notFoundHead,

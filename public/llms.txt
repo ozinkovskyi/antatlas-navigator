@@ -5,8 +5,18 @@
 ## Product
 
 - [AntAtlas — landing page](https://antatlas.ai/): Overview, value props, and pilot signup.
+- [Pricing](https://antatlas.ai/pricing): 4-tier ladder with prices, gated features, and honest list of what's not built yet.
 - [Privacy policy](https://antatlas.ai/privacy): How we handle customer data and GitHub/Confluence tokens.
 - [Terms of service](https://antatlas.ai/terms): Pilot terms and acceptable use.
+
+## Pricing (June 2026)
+
+- **Design Partner** — $0 for 8 weeks. First 3-5 pilots. Post-pilot price (Team or Business) named upfront in the agreement.
+- **Team** — $390/mo launch price (list $500). For YC, Seed, or Series A teams with ≤25 engineers, ≤25 repos, ≤5 Confluence spaces. Includes AI drafter (100 drafts + 500 summaries / month). Card billing, 30-day cancel. YC alumni: 50% off first 12 months.
+- **Business** — $1,490/mo. For Series B+ with 25-100 engineers and 25-100 repos. Adds Champion-per-service approval gating, route-file detection (no OpenAPI required), 400 drafts + 2,000 summaries / month. ACH billing, quarterly or annual (15% off annual).
+- **Enterprise** — From $4,500/mo (negotiated to $15K) or $2,900/mo BYOK (you provide the Anthropic key). For 100+ engineers requiring SOC 2, SSO/SAML, SCIM, audit export, dedicated AM, SLA. Annual PO, MSA.
+
+What's gated today (we don't promise what we haven't shipped): route-file detection beyond OpenAPI (Q3 2026); architecture map and dependency graph (post-pilot); SSO/SAML/SCIM (Enterprise tier, on request); Slack and email notifications (post-pilot).
 
 ## How it works
 

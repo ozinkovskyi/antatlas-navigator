@@ -14,7 +14,9 @@
     "preview": "npm run build && wrangler dev",
     "test": "vitest run",
     "test:watch": "vitest",
-    "generate:og": "node scripts/generate-og-image.mjs",
+    "generate:og": "node scripts/generate-og-image.mjs && node scripts/generate-og-pricing.mjs",
+    "generate:og:landing": "node scripts/generate-og-image.mjs",
+    "generate:og:pricing": "node scripts/generate-og-pricing.mjs",
     "check:size": "node scripts/check-bundle-size.mjs",
     "analyze": "ANALYZE=1 vite build"
   },

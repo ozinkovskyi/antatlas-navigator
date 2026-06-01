@@ -13,6 +13,7 @@ import FreshnessShowcase from "@/components/landing/FreshnessShowcase";
 import HowItWorks from "@/components/landing/HowItWorks";
 import UseCases from "@/components/landing/UseCases";
 import SecurityTrust from "@/components/landing/SecurityTrust";
+import Pricing from "@/components/landing/Pricing";
 import PilotOffer from "@/components/landing/PilotOffer";
 import FAQ from "@/components/landing/FAQ";
 import FooterCTA from "@/components/landing/FooterCTA";
@@ -92,6 +93,7 @@ const Index = () => {
           <HowItWorks />
           <UseCases />
           <SecurityTrust />
+          <Pricing />
           <PilotOffer />
           <FAQ />
           <FooterCTA />

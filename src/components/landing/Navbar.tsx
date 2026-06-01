@@ -17,14 +17,19 @@ const Navbar = () => {
   }, []);
 
   const links = [
-    { label: "Product", href: "#product" },
-    { label: "How it works", href: "#how-it-works" },
-    { label: "Use cases", href: "#use-cases" },
-    { label: "Security", href: "#security" },
-    { label: "Pilot", href: "#pilot" },
+    { label: "Product", href: "#product", type: "hash" as const },
+    { label: "How it works", href: "#how-it-works", type: "hash" as const },
+    { label: "Pricing", href: "/pricing", type: "route" as const },
+    { label: "Security", href: "#security", type: "hash" as const },
+    { label: "Pilot", href: "#pilot", type: "hash" as const },
   ];
 
-  const linkHref = (hash: string) => (isHome ? hash : `/${hash}`);
+  const linkHref = (link: typeof links[number] | string) => {
+    if (typeof link === "string") {
+      return isHome ? link : `/${link}`;
+    }
+    return link.type === "route" ? link.href : isHome ? link.href : `/${link.href}`;
+  };
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/60 backdrop-blur-2xl border-b border-border/20" : "bg-transparent border-b border-transparent"}`}>
@@ -43,7 +48,7 @@ const Navbar = () => {
           {links.map((l) => (
             <a
               key={l.label}
-              href={linkHref(l.href)}
+              href={linkHref(l)}
               className="text-[13px] font-medium text-muted-foreground/80 hover:text-foreground transition-colors duration-200 uppercase tracking-[0.08em]"
             >
               {l.label}
@@ -76,7 +81,7 @@ const Navbar = () => {
             {links.map((l) => (
               <a
                 key={l.label}
-                href={linkHref(l.href)}
+                href={linkHref(l)}
                 className="text-sm font-medium text-muted-foreground/80 hover:text-foreground uppercase tracking-[0.08em]"
                 onClick={() => setMobileOpen(false)}
               >

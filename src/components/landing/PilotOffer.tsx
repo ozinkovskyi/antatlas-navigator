@@ -215,10 +215,12 @@ const PilotOffer = () => {
 
         {/* Pricing teaser */}
         <div className="mt-12 text-center max-w-xl mx-auto">
-          <p className="text-sm font-semibold mb-1">Pricing model</p>
+          <p className="text-sm font-semibold mb-1">Pricing after pilot</p>
           <p className="text-sm text-muted-foreground">
-            Pricing scales with the number of connected repos and how often we sync. The 2-week pilot is
-            free while we&apos;re in early access.
+            Pilot is free for 8 weeks. After pilot: <strong className="text-foreground">Team $390/mo</strong> (≤25 engineers) or{" "}
+            <strong className="text-foreground">Business $1,490/mo</strong> (25-100 engineers), depending on size.
+            Enterprise from $4,500/mo or $2,900 BYOK.{" "}
+            <a href="/pricing" className="text-accent hover:underline">See full pricing</a>.
           </p>
         </div>
       </div>

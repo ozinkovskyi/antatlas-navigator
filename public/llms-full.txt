@@ -109,14 +109,44 @@ seconds, then the doc lands in Confluence.
   what, when, with which signals`).
 - Pilot deployments isolated per customer; no shared multi-tenant data plane.
 
-## Pricing
+## Pricing (June 2026)
 
-Pilot programme open. Pricing tiered by repo + Confluence space count;
-contact via the landing page form for a quote.
+Four-tier ladder, honest gated-features list. Full detail at https://antatlas.ai/pricing.
+
+- **Design Partner** — $0 for 8 weeks. First 3-5 pilots. Post-pilot price
+  (Team or Business) is named upfront in the agreement, so buyers pre-commit
+  to renewal price before signing.
+- **Team** — $390/mo launch price (list $500). For YC, Seed, or Series A
+  teams: up to 25 engineers, 25 repos, 5 Confluence spaces. Includes the AI
+  drafter (100 drafts + 500 summaries per month), Owner/Approver/Viewer
+  roles, audit log, repo diagnostics. Card billing, 30-day cancel.
+  YC alumni: 50% off the first 12 months.
+- **Business** — $1,490/mo. For Series B+ teams: 25-100 engineers, 25-100
+  repos. Adds Champion-per-service approval gating, route-file detection
+  (no OpenAPI required), 400 drafts + 2,000 summaries per month, up to 25
+  seats. ACH billing, quarterly or annual (15% off annual).
+- **Enterprise** — From $4,500/mo (negotiated to $15K) or $2,900/mo BYOK
+  (customer provides the Anthropic key and AntAtlas does not see tokens).
+  For 100+ engineers with SOC 2 / SSO / SCIM requirements. Adds SSO/SAML,
+  SCIM, audit export (CSV/JSON), MSA, DPA, dedicated AM, SLA. Annual PO.
+
+What's gated today (honest list, not yet shipped):
+
+- Route-file detection beyond OpenAPI ships Q3 2026; today's spec drift
+  requires OpenAPI / AsyncAPI files.
+- Architecture map and dependency graph ship post-pilot; today's product is
+  freshness-only.
+- SSO / SAML / SCIM is Enterprise tier on request; Clerk-based auth today.
+- Slack and email notifications ship post-pilot; today's review queue is
+  in-app only.
+
+Operation-based AI metering (drafts + summaries + match signals) rather than
+token-based — buyer thinks in operations, not tokens.
 
 ## Pages
 
 - https://antatlas.ai/ — landing page (overview, pillars, pilot signup).
+- https://antatlas.ai/pricing — pricing tiers, gated-features list, decision tree.
 - https://antatlas.ai/privacy — privacy policy.
 - https://antatlas.ai/terms — terms of service.
 
