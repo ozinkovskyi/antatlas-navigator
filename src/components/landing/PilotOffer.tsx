@@ -176,7 +176,7 @@ const PilotOffer = () => {
                     size="lg"
                     type="submit"
                     disabled={loading}
-                    aria-label="Send message to sales"
+                    aria-label="Book a call with sales"
                   >
                     {loading ? (
                       <>
@@ -184,7 +184,7 @@ const PilotOffer = () => {
                         Sending…
                       </>
                     ) : (
-                      "Send"
+                      "Book a call"
                     )}
                   </Button>
                   <p className="text-xs text-muted-foreground text-center">
