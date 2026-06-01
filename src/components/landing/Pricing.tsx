@@ -104,25 +104,6 @@ const tiers: Tier[] = [
   },
 ];
 
-const notBuiltYet = [
-  {
-    title: "Route-file detection beyond OpenAPI",
-    detail: "Q3 2026. Today's spec drift requires OpenAPI / AsyncAPI files.",
-  },
-  {
-    title: "Architecture map & dependency graph",
-    detail: "Post-pilot. Today's product is freshness-only.",
-  },
-  {
-    title: "SSO / SAML / SCIM",
-    detail: "Enterprise tier, on request. Clerk-based auth today.",
-  },
-  {
-    title: "Slack & email notifications",
-    detail: "Post-pilot. Today: in-app review queue only.",
-  },
-];
-
 const Pricing = () => {
   const [billingPeriod, setBillingPeriod] = useState<"monthly" | "annual">(
     "monthly",
@@ -268,81 +249,7 @@ const Pricing = () => {
           })}
         </div>
 
-        {/* How we compare — one-line buyer-language vs named competitors */}
-      <div className="max-w-4xl mx-auto mb-12">
-        <p className="text-xs font-medium uppercase tracking-widest text-accent mb-4 text-center">
-          How we compare
-        </p>
-        <div className="grid md:grid-cols-3 gap-4">
-          <div className="surface-card p-5">
-            <p className="text-sm font-semibold text-foreground mb-1.5">vs Mintlify Pro $250</p>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              We watch private Confluence + GitHub for drift. Mintlify hosts public docs. Different
-              problem, different buyer.
-            </p>
-          </div>
-          <div className="surface-card p-5">
-            <p className="text-sm font-semibold text-foreground mb-1.5">vs Cortex.io ~$25/dev</p>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Org-level pricing, not per-seat. You're not penalized for adding readers, and your
-              catalog isn't our wedge.
-            </p>
-          </div>
-          <div className="surface-card p-5">
-            <p className="text-sm font-semibold text-foreground mb-1.5">vs Backstage / Roadie</p>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Complementary. They tell you services exist. We tell you the docs about them are
-              lying. Teams run both.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Decision tree */}
-      <div className="text-center max-w-2xl mx-auto mb-12 surface-card p-6">
-        <p className="text-sm font-semibold mb-3">Not sure which tier fits?</p>
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          <strong className="text-foreground">Team</strong> — ≤25 engineers, ≤25 repos, ≤5 Confluence spaces.{" "}
-          <strong className="text-foreground">Business</strong> — multi-team review with Champions, route-file
-          detection, up to 100 repos.{" "}
-          <strong className="text-foreground">Enterprise</strong> — SOC 2, SSO, or SCIM required.
-        </p>
-      </div>
-
-      {/* Early access commitment — placeholder until paid-customer logos clear */}
-      <div className="max-w-3xl mx-auto mb-12 surface-card p-6 md:p-8 text-center">
-        <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
-          Early access · design partner cohort
-        </p>
-        <p className="text-base md:text-lg text-foreground mb-3 leading-relaxed italic">
-          &ldquo;By day 14 we surface ≥5 stale Confluence pages tied to specific commits, each with a
-          named owner and team. If we miss that bar, you don&apos;t pay anything to keep using the
-          tool.&rdquo;
-        </p>
-        <p className="text-xs text-muted-foreground">
-          Our pilot-success commitment. Customer quotes published here as design partners go on the record.
-        </p>
-      </div>
-
-      {/* What's not built yet — honest list */}
-      <div className="surface-card p-6 md:p-8 max-w-3xl mx-auto bg-surface-subtle/30">
-        <p className="text-xs font-medium uppercase tracking-widest text-accent mb-2 text-center">
-          What's not built yet
-        </p>
-        <p className="text-sm text-center text-muted-foreground mb-6">
-          We don't promise what we haven't shipped. Here's what's gated today.
-        </p>
-        <div className="grid sm:grid-cols-2 gap-x-6 gap-y-4">
-          {notBuiltYet.map((item) => (
-            <div key={item.title}>
-              <p className="text-sm font-semibold text-foreground mb-1">{item.title}</p>
-              <p className="text-xs text-muted-foreground leading-relaxed">{item.detail}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Schema.org Product + AggregateOffer for AI/SERP citations */}
+        {/* Schema.org Product + AggregateOffer for AI/SERP citations */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
