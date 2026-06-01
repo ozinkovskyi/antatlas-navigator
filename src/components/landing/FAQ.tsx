@@ -7,36 +7,16 @@ import {
 
 const faqs = [
   {
-    q: "Does it work without runtime traffic?",
-    a: "Yes. AntAtlas builds its knowledge graph from source code, specs (OpenAPI, AsyncAPI), IaC configs, and MFE manifests. Telemetry data is optional and additive: it enriches the map but isn't required.",
+    q: "Does it replace Backstage, Compass, or Cortex?",
+    a: "Different problem. Service catalogs tell you which services exist. AntAtlas tells you which docs about those services are lying. Teams run both — we sit alongside a catalog, not instead of it.",
   },
   {
-    q: "How accurate is it?",
-    a: "Every generated artifact is linked to its source: a spec file, a config, a code reference. Changes are proposed for review (an in-app diff for Confluence pages, a pull request for repo docs) so your team checks accuracy before anything is published. No hallucinated documentation.",
-  },
-  {
-    q: "What's required to onboard?",
-    a: "Read-only access to your Git repos and any OpenAPI / AsyncAPI specs. Setup typically takes under an hour. No agents, sidecars, or runtime dependencies.",
-  },
-  {
-    q: "Does it replace Backstage or Compass?",
-    a: "Different problem. Service catalogs like Backstage and Compass help engineers discover what exists. AntAtlas keeps your docs honest about what already exists, spotting when Confluence pages and READMEs disagree with current code, then proposing updates you approve. We sit alongside a catalog, not instead of it. Pilot integrations are scoped per team. Tell us about your stack when you apply.",
-  },
-  {
-    q: "Where does the data live?",
-    a: "We read your code and docs during analysis, but we don't retain either. The knowledge graph we generate is written to your configured destinations: Confluence and your Git host. Nothing stays on our side after the run.",
-  },
-  {
-    q: "Which stacks do you support today?",
-    a: "AntAtlas works with any stack where architecture is described in code and specs. We are not tied to specific languages or frameworks. If you have Git repos and machine-readable contracts, configuration, or manifests that describe services and dependencies, we can build a map. The free pilot focuses on documentation freshness and change visibility; broader architecture mapping is part of paid plans. Mention any unusual parts of your setup in your pilot request so we can advise on coverage.",
-  },
-  {
-    q: "How early is AntAtlas?",
-    a: "We are pre-GA and running hands-on pilots with a small number of teams. Expect a real product with some rough edges, direct access to the founder, and a say in what we build next.",
+    q: "Where does our data live?",
+    a: "Read-only access to GitHub and Confluence during analysis. We don't retain code or doc bodies at rest beyond a few KB of match evidence per page. Approved drafts write back to your Confluence under your account with audit attribution. Nothing ships off-platform.",
   },
   {
     q: "What does pricing look like?",
-    a: "Pricing scales with the number of connected repos, plus analysis runs based on sync frequency. The 4-week pilot is completely free while we're in early access. Contact us for a tailored quote.",
+    a: "$0 for the 4-week pilot. After pilot: $390/mo Team (≤25 engineers), $1,490/mo Business (25-100 engineers), or $4,500+ Enterprise (SSO/SCIM, dedicated AM, BYOK option at $2,900/mo). Full breakdown at antatlas.ai/pricing.",
   },
 ];
 

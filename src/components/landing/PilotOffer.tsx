@@ -103,8 +103,9 @@ const PilotOffer = () => {
               </div>
 
               <p className="text-xs text-muted-foreground">
-                <strong>Success criteria:</strong> Your team finds and corrects at least 3 stale or missing
-                documentation pages surfaced by AntAtlas within the pilot.
+                <strong>Success criteria:</strong> by day 14, your team has reviewed ≥5 stale Confluence
+                pages tied to specific commits, each with a named owner and team. If we miss that bar, the
+                pilot extends free until we do.
               </p>
             </div>
 

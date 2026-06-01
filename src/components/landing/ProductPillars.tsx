@@ -1,4 +1,4 @@
-import { Map, RefreshCcw, ClipboardCheck, Layers, GitPullRequest, Search } from "lucide-react";
+import { FileEdit, RefreshCcw, ClipboardCheck, Layers, GitPullRequest, Search } from "lucide-react";
 
 const pillars = [
   {
@@ -26,15 +26,15 @@ const pillars = [
     accent: false,
   },
   {
-    icon: Map,
-    title: "A living system map on top of the same graph",
-    subtitle: "Once the doc-code graph is built, you also get a zoomable view of services, dependencies, and ownership.",
+    icon: FileEdit,
+    title: "Reviewable AI drafts, never auto-published",
+    subtitle: "When drift crosses the threshold, AntAtlas drafts the update. You see the diff, approve or reject. Nothing lands in Confluence without your sign-off.",
     bullets: [
-      "Services, microfrontends, APIs, events, and data stores connected in one navigable graph.",
-      "Switch layers to see architecture, team ownership, and contracts.",
-      "Hover to highlight paths. Click to see owners and source files.",
+      "Drafter fires on confirmed-stale pages, not on noise.",
+      "Diff view shows current vs proposed Confluence content side-by-side.",
+      "Approve writes to Confluence under your account; reject closes the proposal with a reason.",
     ],
-    mockLabel: "Architecture layer → Ownership layer → Contracts layer",
+    mockLabel: "Page \"Payments flow\" · 1 draft pending · 3 commits since last review · approve / reject",
     accent: false,
   },
 ];
