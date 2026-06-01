@@ -69,18 +69,6 @@ const FreshnessShowcase = () => {
             </div>
           </div>
         </figure>
-
-        <p className="mt-6 text-center text-xs text-muted-foreground">
-          Hosted on YouTube. Direct link:{" "}
-          <a
-            href={`https://www.youtube.com/watch?v=${VIDEO_ID}`}
-            className="text-accent hover:underline"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            youtube.com/watch?v={VIDEO_ID}
-          </a>
-        </p>
       </div>
 
       {/* Schema.org VideoObject for AI/SERP citations. ChatGPT/Perplexity
