@@ -18,6 +18,10 @@ const faqs = [
     q: "What does pricing look like?",
     a: "$0 for the 4-week pilot. After pilot: $390/mo Team (≤25 engineers), $1,490/mo Business (25-100 engineers), or $4,500+ Enterprise (SSO/SCIM, dedicated AM, BYOK option at $2,900/mo). Full breakdown at antatlas.ai/pricing.",
   },
+  {
+    q: "Does AntAtlas help our AI tools too?",
+    a: "Indirectly today. Fresh, accurate Confluence pages are better context for the agents your team already uses (Cursor, Copilot, Claude) — fewer bad suggestions and retries when the doc they're grounded on isn't stale. Direct integration via an MCP server ships late 2026.",
+  },
 ];
 
 const FAQ = () => (
