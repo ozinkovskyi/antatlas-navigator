@@ -7,20 +7,28 @@ import {
 
 const faqs = [
   {
-    q: "Does it replace Backstage, Compass, or Cortex?",
-    a: "Different problem. Service catalogs tell you which services exist. AntAtlas tells you which docs about those services are lying. Teams run both — we sit alongside a catalog, not instead of it.",
+    q: "What is a live context layer?",
+    a: "It is a structured, source-backed model of how your software works. AntAtlas connects features, execution flows, conditions, state, dependencies, contracts, and tests so an AI coding agent can start with system context instead of rebuilding it from scratch.",
   },
   {
-    q: "Where does our data live?",
-    a: "Read-only access to GitHub and Confluence during analysis. We don't retain code or doc bodies at rest beyond a few KB of match evidence per page. Approved drafts write back to your Confluence under your account with audit attribution. Nothing ships off-platform.",
+    q: "How is AntAtlas different from code search or RAG?",
+    a: "Search retrieves files that match a query. AntAtlas models how a feature behaves and how its parts connect, including relationships that share no obvious keyword or direct call. The model becomes an index for selecting the right context for the task.",
   },
   {
-    q: "What does pricing look like?",
-    a: "$0 for the 4-week pilot. After pilot: $390/mo Team (≤25 engineers), $1,490/mo Business (25-100 engineers), or $4,500+ Enterprise (SSO/SCIM, dedicated AM, BYOK option at $2,900/mo). Full breakdown at antatlas.ai/pricing.",
+    q: "Can it trace a feature across multiple repositories?",
+    a: "Yes. Feature Trails connect the parts of one behavior across services and repositories. Every cross-repository handoff is anchored on both sides, while private or unknown parts of a flow remain explicit instead of being guessed.",
   },
   {
-    q: "Does AntAtlas help our AI tools too?",
-    a: "Indirectly today. Fresh, accurate Confluence pages are better context for the agents your team already uses (Cursor, Copilot, Claude) — fewer bad suggestions and retries when the doc they're grounded on isn't stale. Direct integration via an MCP server ships late 2026.",
+    q: "How can an agent trust the context?",
+    a: "Meaningful facts are tied to evidence in the source: repository, commit, file, symbol, and location. Confidence and known gaps stay visible, so the agent can verify a claim before relying on it.",
+  },
+  {
+    q: "Does AntAtlas replace our coding agent?",
+    a: "No. Claude Code, Cursor, Codex, or another coding agent still plans and implements the change. AntAtlas supplies the system understanding and task-specific context that agent would otherwise have to rediscover.",
+  },
+  {
+    q: "Does AntAtlas store our source code or repository data?",
+    a: "No. AntAtlas does not store your source code or repository data. Your system graphs are generated and stored on the client side, so your codebase stays under your control.",
   },
 ];
 
