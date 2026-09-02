@@ -2,7 +2,7 @@ import { ChevronDown } from "lucide-react";
 
 const ScrollIndicator = () => {
   const handleClick = () => {
-    const next = document.getElementById("content") ?? document.querySelector("section:nth-of-type(2)");
+    const next = document.getElementById("product");
     if (next) {
       next.scrollIntoView({ behavior: "smooth" });
     } else {

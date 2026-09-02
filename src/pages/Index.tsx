@@ -43,9 +43,9 @@ const Index = () => {
 // per-page <title>, <meta name="description">, canonical, OG, and
 // Twitter tags into the prerendered HTML.
 export const head = {
-  title: "AntAtlas — The context layer for engineering systems",
+  title: "AntAtlas — The Live Context Layer for AI Coding Agents",
   description:
-    "AntAtlas spots docs drift after code and API changes. It shows what's affected, explains why, and suggests an update you can approve.",
+    "AntAtlas maps how features work across repositories and gives AI coding agents task-specific, source-backed context without repeated codebase exploration.",
   path: "/",
 };
 

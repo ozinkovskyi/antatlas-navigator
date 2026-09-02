@@ -1,156 +1,73 @@
-# AntAtlas — Full Product Reference for AI Crawlers
+# AntAtlas — Product Reference for AI Crawlers
 
 Source: https://antatlas.ai/
 
-## What is AntAtlas
+## What is AntAtlas?
 
-The context layer for engineering systems.
+AntAtlas is the live context layer for AI coding agents.
 
-AntAtlas spots docs drift after code and API changes. It shows what's
-affected, explains why, and suggests an update you can approve.
+It turns source code into structured, evidence-backed models of how software features work. These models help coding agents understand complex systems and retrieve the context relevant to a task without repeatedly exploring the entire codebase.
 
-It reads from your repositories and machine-readable contracts (OpenAPI,
-GraphQL schemas, Protobuf, configuration files), builds a single architecture
-graph, and pushes maps and updated docs to where your teams already look —
-Confluence, primarily.
+AntAtlas is not another coding agent, a file search tool, or a documentation platform. Existing agents such as Claude Code, Cursor, and Codex continue to plan and implement changes. AntAtlas supplies system understanding.
 
-## The problems we solve
+## The problem
 
-Distributed systems are powerful, but most teams run them on tribal knowledge
-and stale Confluence pages. AntAtlas builds a current, navigable map of how
-everything fits together.
+Coding agents often begin each task by rediscovering the same architecture, execution paths, dependencies, conditions, and tests. Keyword search can find matching files but often misses connections that cross modules, services, repositories, or asynchronous boundaries.
 
-- **Average onboarding time in distributed systems is weeks.** New engineers
-  spend weeks tracing service boundaries and data flows because docs are
-  outdated or non-existent.
-- **Incident resolution takes longer without system maps.** Without a
-  trustworthy view of dependencies, on-calls page the wrong team and chase
-  red herrings.
-- **80%+ of architecture docs become stale within 3 months.** Manual
-  documentation drifts from code the moment a PR merges. No one catches it
-  until it hurts.
+AntAtlas maintains structured knowledge of those connections so the relevant system context can be selected for each task.
 
-## Product pillars
+## Product model
 
-### 1. Living System Map
+### Evidence-backed Feature Models
 
-Switch layers to see architecture, team ownership, domains, and contracts.
-Scheduled analysis detects changes in repos and specs that affect the
-architecture graph.
+A Feature Model represents how one software feature is implemented and behaves. It can include:
 
-### 2. Feature Trails
+- purpose and entry points;
+- execution flows and branches;
+- conditions and state;
+- dependencies and API contracts;
+- constraints and side effects;
+- relevant tests;
+- source evidence and confidence.
 
-Trace a single feature end-to-end across services, owners, repos, specs, and
-docs. See blast radius before you ship.
+Meaningful facts are tied to a repository, commit, file, symbol, and location so agents can verify them against source.
 
-### 3. Auto-Updated Docs & PR Workflow
+### Cross-repository Feature Trails
 
-When AntAtlas detects drift, it opens a PR with the suggested update.
-Reviewers see cited commits and signal evidence — confirm or reject in
-seconds, then the doc lands in Confluence.
+A feature may span multiple independently deployed services. Feature Trails connect the per-repository models into one end-to-end path. Cross-repository handoffs are anchored on both sides, while private, unreadable, or unknown parts remain explicit rather than being guessed.
 
-## How it works
+### Task-specific AI Context
 
-1. **Connect your repos & specs.** Install the GitHub App; authorise
-   Confluence (OAuth, read-only by default). Specs are picked up from
-   conventional locations (`/openapi.yaml`, `proto/`, etc.).
-2. **Build the architecture graph.** Engine extracts dependencies, ownership
-   from CODEOWNERS, and service boundaries from spec endpoints.
-3. **Match docs to code.** Multi-signal evidence: repo URLs, file paths,
-   package names, service identifiers, LLM semantic support. Reviewers see
-   every signal and weight before confirming.
-4. **Score freshness.** Pages drift fresh → drifting → stale → dead as
-   upstream code changes accumulate without a corresponding doc update.
-5. **Detect drift & open PRs.** When a doc passes the drift threshold,
-   AntAtlas drafts an update with the relevant commits and pushes it as a
-   review queue item — or, with your consent, directly as a Confluence edit.
-6. **Publish to Confluence.** Approved updates flow to the spaces and pages
-   your teams already use. AntAtlas adds no new "yet another doc tool" — it
-   keeps the docs you already have honest.
+The full system model is an index, not a payload to paste into every prompt. Given an engineering task, AntAtlas identifies the relevant feature, flow, conditions, dependencies, contracts, and tests, then produces a compact context package backed by source evidence.
 
-## Use cases
+## How AntAtlas differs from code search or RAG
 
-- **Onboarding** — new hires get an accurate, scoped tour of the system in
-  hours instead of weeks.
-- **Incident response** — `who owns this?` and `what does this depend on?`
-  answered in one click.
-- **Cross-team alignment** — Platform, Payments, Web teams agree on a single
-  source of truth for what depends on what.
-- **Change impact analysis** — preview blast radius before merging a breaking
-  PR or deprecating a service.
-- **Migration & refactoring** — track which docs reference legacy APIs and
-  flip them as the migration progresses.
+Search retrieves files that match a query. AntAtlas models feature behavior and relationships, including connections that share no obvious keyword or direct function call. The model provides a structured retrieval surface for selecting context based on the engineering task.
 
-## Audience
+## Relationship to coding agents
 
-- Engineering organisations of 50+ engineers running multi-repo, multi-service
-  systems.
-- Staff and Principal engineers responsible for technical truth across teams.
-- Engineering Managers who own onboarding speed and incident-prevention.
-- DevEx and Platform Engineering leads who maintain internal developer
-  experience and rollout safety.
+AntAtlas does not generate or apply code changes on its own. It supplies context to the coding agents teams already use, including Claude Code, Cursor, Codex, and similar tools.
 
-## Integrations
+The intended workflow is:
 
-- **GitHub App** — read-only repo access for code, specs, CODEOWNERS, PRs.
-- **Confluence (Atlassian Cloud)** — OAuth, read for matching, write for
-  approved updates.
-- **Slack** — drift alerts and digest summaries (optional).
-- **Specs** — OpenAPI, GraphQL, Protobuf parsed automatically.
+1. An engineering task is provided.
+2. AntAtlas resolves the relevant feature and execution flow.
+3. It selects a task-specific subgraph.
+4. It enriches that context with source evidence.
+5. The coding agent uses the resulting context to plan and implement the change.
 
-## Security & data
+## Security and data
 
-- OAuth tokens encrypted at rest with per-org keys.
-- Read-only by default; write scopes (e.g. Confluence edit) opt-in per
-  workspace.
-- No source code retained at rest beyond the parsed graph and matching
-  evidence.
-- SOC 2-style audit log for every match decision (`who confirmed/rejected
-  what, when, with which signals`).
-- Pilot deployments isolated per customer; no shared multi-tenant data plane.
+- AntAtlas does not store customer source code or repository data.
+- System graphs are generated and stored on the client side.
+- The customer codebase remains under the customer's control.
 
-## Pricing (June 2026)
+## Availability
 
-Four-tier ladder, honest gated-features list. Full detail at https://antatlas.ai/pricing.
-
-- **Design Partner** — $0 for 4 weeks. First 3-5 pilots. Post-pilot price
-  (Team or Business) is named upfront in the agreement, so buyers pre-commit
-  to renewal price before signing.
-- **Team** — $390/mo launch price (list $500). For YC, Seed, or Series A
-  teams: up to 25 engineers, 25 repos, 5 Confluence spaces. Includes the AI
-  drafter (100 drafts + 500 summaries per month), Owner/Approver/Viewer
-  roles, audit log, repo diagnostics. Card billing, 30-day cancel.
-  YC alumni: 50% off the first 12 months.
-- **Business** — $1,490/mo. For Series B+ teams: 25-100 engineers, 25-100
-  repos. Adds Champion-per-service approval gating, route-file detection
-  (no OpenAPI required), 400 drafts + 2,000 summaries per month, up to 25
-  seats. ACH billing, quarterly or annual (15% off annual).
-- **Enterprise** — From $4,500/mo (negotiated to $15K) or $2,900/mo BYOK
-  (customer provides the Anthropic key and AntAtlas does not see tokens).
-  For 100+ engineers with SOC 2 / SSO / SCIM requirements. Adds SSO/SAML,
-  SCIM, audit export (CSV/JSON), MSA, DPA, dedicated AM, SLA. Annual PO.
-
-What's gated today (honest list, not yet shipped):
-
-- Route-file detection beyond OpenAPI ships Q3 2026; today's spec drift
-  requires OpenAPI / AsyncAPI files.
-- Architecture map and dependency graph ship post-pilot; today's product is
-  freshness-only.
-- SSO / SAML / SCIM is Enterprise tier on request; Clerk-based auth today.
-- Slack and email notifications ship post-pilot; today's review queue is
-  in-app only.
-
-Operation-based AI metering (drafts + summaries + match signals) rather than
-token-based — buyer thinks in operations, not tokens.
+AntAtlas is currently in development. Early access is available through the waitlist at https://antatlas.ai/.
 
 ## Pages
 
-- https://antatlas.ai/ — landing page (overview, pillars, pilot signup).
-- https://antatlas.ai/pricing — pricing tiers, gated-features list, decision tree.
+- https://antatlas.ai/ — product overview and early-access waitlist.
 - https://antatlas.ai/privacy — privacy policy.
 - https://antatlas.ai/terms — terms of service.
-
-## Contact
-
-Pilot signup form on the landing page. Direct enquiries go to the founder
-team via the form's email handler.

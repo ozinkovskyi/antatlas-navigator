@@ -1,32 +1,24 @@
 # AntAtlas
 
-> The context layer for engineering systems. AntAtlas spots docs drift after code and API changes — shows what's affected, explains why, and suggests an update you can approve. We connect GitHub repos and Confluence spaces, score doc-code freshness, surface coverage gaps, and open PRs with suggested updates when drift is detected.
+> The live context layer for AI coding agents. AntAtlas maps how software features work across repositories and gives coding agents task-specific, source-backed context without repeated codebase exploration, significantly reducing token usage.
 
 ## Product
 
-- [AntAtlas — landing page](https://antatlas.ai/): Overview, value props, and pilot signup.
-- [Pricing](https://antatlas.ai/pricing): 4-tier ladder with prices, gated features, and honest list of what's not built yet.
-- [Privacy policy](https://antatlas.ai/privacy): How we handle customer data and GitHub/Confluence tokens.
-- [Terms of service](https://antatlas.ai/terms): Pilot terms and acceptable use.
+- [AntAtlas](https://antatlas.ai/): Product overview and early-access waitlist.
+- [Privacy policy](https://antatlas.ai/privacy): How AntAtlas handles customer data.
+- [Terms of service](https://antatlas.ai/terms): Terms and acceptable use.
 
-## Pricing (June 2026)
+## Core concepts
 
-- **Design Partner** — $0 for 4 weeks. First 3-5 pilots. Post-pilot price (Team or Business) named upfront in the agreement.
-- **Team** — $390/mo launch price (list $500). For YC, Seed, or Series A teams with ≤25 engineers, ≤25 repos, ≤5 Confluence spaces. Includes AI drafter (100 drafts + 500 summaries / month). Card billing, 30-day cancel. YC alumni: 50% off first 12 months.
-- **Business** — $1,490/mo. For Series B+ with 25-100 engineers and 25-100 repos. Adds Champion-per-service approval gating, route-file detection (no OpenAPI required), 400 drafts + 2,000 summaries / month. ACH billing, quarterly or annual (15% off annual).
-- **Enterprise** — From $4,500/mo (negotiated to $15K) or $2,900/mo BYOK (you provide the Anthropic key). For 100+ engineers requiring SOC 2, SSO/SAML, SCIM, audit export, dedicated AM, SLA. Annual PO, MSA.
+- **Feature Models** describe how a feature works across entry points, execution flows, conditions, state, dependencies, contracts, constraints, and tests.
+- **Feature Trails** connect one feature across service and repository boundaries.
+- **Task-specific AI Context** selects the relevant part of the model for an engineering task.
+- **Source-backed evidence** ties meaningful facts to a repository, commit, file, symbol, and location.
 
-What's gated today (we don't promise what we haven't shipped): route-file detection beyond OpenAPI (Q3 2026); architecture map and dependency graph (post-pilot); SSO/SAML/SCIM (Enterprise tier, on request); Slack and email notifications (post-pilot).
+## Role
 
-## How it works
+AntAtlas does not replace a coding agent. Claude Code, Cursor, Codex, or another agent still plans and implements changes; AntAtlas provides the system context that agent would otherwise need to rediscover.
 
-- **Connect** — install the GitHub App and authorise Confluence (OAuth, read-only by default).
-- **Match** — engine links Confluence pages to repos/files/specs using multi-signal evidence (repo URL, file path, package name, LLM semantic support).
-- **Score freshness** — pages drift from "fresh" → "drifting" → "stale" → "dead" as upstream code changes accumulate without doc updates.
-- **Review** — humans confirm/reject auto-linked matches in a triage queue; freshness is recomputed on every decision.
-- **Propose** — when a doc drifts, AntAtlas suggests an update with cited commits.
+## Security
 
-## Audience
-
-- Engineering organisations (50+ engineers, multi-repo) where docs and code routinely diverge.
-- Staff/Principal engineers, Engineering Managers, DevEx and Platform teams.
+AntAtlas does not store customer source code or repository data. System graphs are generated and stored on the client side.
