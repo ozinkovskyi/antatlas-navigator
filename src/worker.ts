@@ -33,7 +33,7 @@ type NormalizedPilotSubmission = {
 type JsonHeaders = Record<string, string>;
 
 const ROUTE_PATH = "/api/pilot";
-const DEFAULT_SUBJECT = "AntAtlas — 4-week pilot request";
+const DEFAULT_SUBJECT = "AntAtlas — Waitlist request";
 
 const corsHeaders: JsonHeaders = {
     "Access-Control-Allow-Origin": "*",
@@ -149,7 +149,7 @@ function buildEmailHtml(data: NormalizedPilotSubmission): string {
 </head>
 <body style="font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.5;color:#111;margin:0;padding:24px;background:#f7f7f8;">
     <div style="max-width:680px;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:24px;">
-        <h2 style="margin:0 0 16px 0;font-size:22px;">AntAtlas — 4-week pilot request</h2>
+        <h2 style="margin:0 0 16px 0;font-size:22px;">AntAtlas — Waitlist request</h2>
         <table style="border-collapse:collapse;width:100%;">${tr}</table>
     </div>
 </body>
@@ -247,7 +247,7 @@ export default {
             const submission = normalizePilotBody(rawBody);
             const subject = buildEmailSubject(rawBody._subject);
 
-            logInfo("Pilot form received", {
+            logInfo("Waitlist form received", {
                 requestId,
                 hasFirstName: Boolean(submission.firstName),
                 hasLastName: Boolean(submission.lastName),
@@ -277,7 +277,7 @@ export default {
                 );
             }
 
-            logInfo("Pilot email sent", {
+            logInfo("Waitlist email sent", {
                 requestId,
                 resendEmailId: resendResult.data?.id,
             });

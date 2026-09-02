@@ -47,7 +47,7 @@ const WaitlistForm = ({ compact = false, source }: WaitlistFormProps) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email,
-          _subject: "AntAtlas waitlist signup",
+          _subject: "AntAtlas — Waitlist request",
         }),
       });
 
