@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { track } from "@/lib/track-lazy";
 import { Check, Loader2 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const WAITLIST_ENDPOINT =
   (import.meta.env.VITE_PILOT_FORM_ENDPOINT as string | undefined)?.trim() || "/api/pilot";
@@ -13,10 +13,28 @@ type WaitlistFormProps = {
 };
 
 const WaitlistForm = ({ compact = false, source }: WaitlistFormProps) => {
+  const emailInputRef = useRef<HTMLInputElement>(null);
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!compact) return;
+
+    const focusEmailFromWaitlistHash = () => {
+      if (window.location.hash !== "#waitlist") return;
+
+      window.requestAnimationFrame(() => {
+        emailInputRef.current?.focus({ preventScroll: true });
+      });
+    };
+
+    focusEmailFromWaitlistHash();
+    window.addEventListener("hashchange", focusEmailFromWaitlistHash);
+
+    return () => window.removeEventListener("hashchange", focusEmailFromWaitlistHash);
+  }, [compact]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -67,6 +85,8 @@ const WaitlistForm = ({ compact = false, source }: WaitlistFormProps) => {
     <form onSubmit={handleSubmit} className="w-full" noValidate={false}>
       <div className={compact ? "flex flex-col sm:flex-row gap-3 max-w-xl mx-auto" : "space-y-4"}>
         <Input
+          id="waitlist-email"
+          ref={emailInputRef}
           aria-label="Email address"
           autoComplete="email"
           className={compact ? "h-11 sm:flex-1 bg-background/80" : "h-12"}

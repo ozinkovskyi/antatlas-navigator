@@ -28,6 +28,14 @@ const Navbar = () => {
     return link.type === "route" ? link.href : isHome ? link.href : `/${link.href}`;
   };
 
+  const focusWaitlistEmail = () => {
+    if (!isHome) return;
+
+    window.requestAnimationFrame(() => {
+      document.querySelector<HTMLInputElement>("#waitlist-email")?.focus({ preventScroll: true });
+    });
+  };
+
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/60 backdrop-blur-2xl border-b border-border/20" : "bg-transparent border-b border-transparent"}`}>
       <div className="container-wide flex items-center justify-between h-16">
@@ -41,7 +49,7 @@ const Navbar = () => {
         </a>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden items-center gap-8">
           {links.map((l) => (
             <a
               key={l.label}
@@ -55,8 +63,8 @@ const Navbar = () => {
 
         <div className="hidden md:flex items-center gap-3">
           <Button variant="accent" size="sm" asChild>
-            <a href={linkHref("#waitlist")}>
-              Contact sales
+            <a href={linkHref("#waitlist")} onClick={focusWaitlistEmail}>
+              Book a demo
             </a>
           </Button>
         </div>
@@ -79,7 +87,7 @@ const Navbar = () => {
               <a
                 key={l.label}
                 href={linkHref(l)}
-                className="text-sm font-medium text-muted-foreground/80 hover:text-foreground uppercase tracking-[0.08em]"
+                className="hidden text-sm font-medium text-muted-foreground/80 hover:text-foreground uppercase tracking-[0.08em]"
                 onClick={() => setMobileOpen(false)}
               >
                 {l.label}
@@ -87,8 +95,14 @@ const Navbar = () => {
             ))}
             <div className="flex gap-3 pt-4">
               <Button variant="accent" className="flex-1" asChild>
-                <a href={linkHref("#waitlist")} onClick={() => setMobileOpen(false)}>
-                  Contact sales
+                <a
+                  href={linkHref("#waitlist")}
+                  onClick={() => {
+                    setMobileOpen(false);
+                    focusWaitlistEmail();
+                  }}
+                >
+                  Book a demo
                 </a>
               </Button>
             </div>
