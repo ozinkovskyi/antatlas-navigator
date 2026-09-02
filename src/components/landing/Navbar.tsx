@@ -55,7 +55,7 @@ const Navbar = () => {
 
         <div className="hidden md:flex items-center gap-3">
           <Button variant="accent" size="sm" asChild>
-            <a href={linkHref("#pilot")}>
+            <a href={linkHref("#waitlist")}>
               Contact sales
             </a>
           </Button>
@@ -87,7 +87,7 @@ const Navbar = () => {
             ))}
             <div className="flex gap-3 pt-4">
               <Button variant="accent" className="flex-1" asChild>
-                <a href={linkHref("#pilot")} onClick={() => setMobileOpen(false)}>
+                <a href={linkHref("#waitlist")} onClick={() => setMobileOpen(false)}>
                   Contact sales
                 </a>
               </Button>

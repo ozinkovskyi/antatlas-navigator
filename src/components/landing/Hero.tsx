@@ -1,11 +1,10 @@
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 import DeferredCanvas from "./DeferredCanvas";
 import ThemeToggle from "./ThemeToggle";
 import ScrollIndicator from "./ScrollIndicator";
+import WaitlistForm from "./WaitlistForm";
 
 const Hero = () => (
-  <section className="relative min-h-dvh flex flex-col overflow-hidden">
+  <section className="relative min-h-dvh flex flex-col overflow-hidden" id="waitlist">
     <DeferredCanvas loader={() => import("./AntConstellation")} />
     <div className="pointer-events-none absolute inset-0">
       <div className="absolute -left-32 top-16 w-[420px] h-[420px] rounded-full bg-accent/[0.07] blur-[120px]" />
@@ -81,33 +80,20 @@ const Hero = () => (
             className="text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-accent mb-5 md:mb-6 animate-fade-in-up"
             style={{ fontFamily: "'Clash Display', 'Lexend', system-ui, sans-serif", animationDelay: "0.12s" }}
           >
-            The context layer for engineering systems
+            The system context layer for AI coding agents
           </p>
 
           {/* Subheadline — LCP element. No animation/delay so it paints immediately. */}
           <p className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto mb-8 md:mb-10 leading-relaxed">
-            AntAtlas spots docs drift after code and API changes. It shows what's affected, explains why, and suggests an update you can approve.
+            Give every coding agent the context it needs, without repeatedly exploring the codebase or wasting tokens.
           </p>
 
           {/* CTA */}
           <div>
-            <Button variant="accent" className="px-6 py-2.5 h-auto text-sm font-semibold rounded-lg shadow-[0_0_30px_hsl(var(--neon-accent)/0.3)] hover:shadow-[0_0_50px_hsl(var(--neon-accent)/0.5)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 group" asChild>
-              <a href="#pilot">
-                Join the 4-week pilot
-                <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
-            </Button>
+            <WaitlistForm compact source="hero" />
             <p className="text-xs text-muted-foreground/60 mt-4 tracking-wide">
-              Free 4-week pilot · Then $390/mo Team or up · Read-only repo access
+              Early access · Product updates only · No spam
             </p>
-            <div className="mt-3">
-              <a
-                href="#freshness-preview"
-                className="text-xs md:text-sm text-muted-foreground/80 hover:text-foreground transition-colors underline-offset-4 hover:underline"
-              >
-                Prefer to look first? Watch the 2-min demo
-              </a>
-            </div>
           </div>
         </div>
       </div>

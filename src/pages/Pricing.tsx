@@ -4,7 +4,6 @@ import StarsBackground from "@/components/landing/StarsBackground";
 import FooterCTA from "@/components/landing/FooterCTA";
 import Pricing from "@/components/landing/Pricing";
 import PricingFAQ from "@/components/landing/PricingFAQ";
-import PilotOffer from "@/components/landing/PilotOffer";
 import { track } from "@/lib/track-lazy";
 
 const PricingPage = () => {
@@ -20,7 +19,6 @@ const PricingPage = () => {
         <main className="pt-16">
           <Pricing />
           <PricingFAQ />
-          <PilotOffer />
           <FooterCTA />
         </main>
       </div>

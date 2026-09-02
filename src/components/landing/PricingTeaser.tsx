@@ -9,7 +9,7 @@ const tiers = [
 ];
 
 const PricingTeaser = () => (
-  <section className="section-padding" id="pricing-teaser">
+  <section className="hidden section-padding" id="pricing-teaser">
     <div className="container-wide">
       <div className="text-center max-w-2xl mx-auto mb-12">
         <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">

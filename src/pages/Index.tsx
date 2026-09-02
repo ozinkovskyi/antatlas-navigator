@@ -8,7 +8,6 @@ import StarsBackground from "@/components/landing/StarsBackground";
 import ProductPillars from "@/components/landing/ProductPillars";
 import FreshnessShowcase from "@/components/landing/FreshnessShowcase";
 import PricingTeaser from "@/components/landing/PricingTeaser";
-import PilotOffer from "@/components/landing/PilotOffer";
 import FAQ from "@/components/landing/FAQ";
 import FooterCTA from "@/components/landing/FooterCTA";
 
@@ -32,7 +31,6 @@ const Index = () => {
           <FreshnessShowcase />
           <ProductPillars />
           <PricingTeaser />
-          <PilotOffer />
           <FAQ />
           <FooterCTA />
         </main>

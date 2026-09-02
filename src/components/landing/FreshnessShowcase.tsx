@@ -8,7 +8,7 @@ const FreshnessShowcase = () => {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <section className="section-padding" id="freshness-preview">
+    <section className="hidden section-padding" id="freshness-preview">
       <div className="container-wide">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">

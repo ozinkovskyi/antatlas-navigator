@@ -44,7 +44,7 @@ const tiers: Tier[] = [
       "1-page pilot report delivered at end",
     ],
     cta: "Apply for pilot",
-    href: "#pilot",
+    href: "#waitlist",
     note: "Limited to 5 active pilots at a time",
   },
   {
@@ -63,7 +63,7 @@ const tiers: Tier[] = [
       "Card billing, 30-day cancel",
     ],
     cta: "Start with free pilot",
-    href: "#pilot",
+    href: "#waitlist",
     highlight: true,
     badge: "Most teams start here",
     note: "YC alumni: 50% off first 12 months",
@@ -83,7 +83,7 @@ const tiers: Tier[] = [
       "ACH billing, quarterly or annual (15% off annual)",
     ],
     cta: "Start with free pilot",
-    href: "#pilot",
+    href: "#waitlist",
   },
   {
     name: "Enterprise",
@@ -100,7 +100,7 @@ const tiers: Tier[] = [
       "Dedicated AM, SLA, annual PO",
     ],
     cta: "Talk to us",
-    href: "#pilot",
+    href: "#waitlist",
   },
 ];
 
