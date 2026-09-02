@@ -80,7 +80,7 @@ const Hero = () => (
             className="text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-accent mb-5 md:mb-6 animate-fade-in-up"
             style={{ fontFamily: "'Clash Display', 'Lexend', system-ui, sans-serif", animationDelay: "0.12s" }}
           >
-            The system context layer for AI coding agents
+            The live context layer for AI coding agents
           </p>
 
           {/* Subheadline — LCP element. No animation/delay so it paints immediately. */}

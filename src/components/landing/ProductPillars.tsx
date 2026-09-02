@@ -1,40 +1,40 @@
-import { FileEdit, RefreshCcw, ClipboardCheck, Layers, GitPullRequest, Search } from "lucide-react";
+import { Layers, GitPullRequest, Search } from "lucide-react";
 
 const pillars = [
   {
-    icon: RefreshCcw,
-    title: "Doc freshness, not vibes",
-    subtitle: "AntAtlas reads your repos and tools like Confluence, and tells you exactly which pages went stale, where, and why.",
+    icon: Layers,
+    title: "Evidence-backed Feature Models",
+    subtitle: "See how a feature actually works across code, state, contracts, dependencies, and tests, not just where its files live.",
     bullets: [
-      "Scheduled analysis spots code, spec, and config changes that affect documented behavior.",
-      "Every stale page links back to the commit, file, or contract change that made it stale.",
-      "Coverage gaps surface the services and code paths your docs never covered in the first place.",
+      "Feature Flows capture execution paths, branches, side effects, and system boundaries.",
+      "Every meaningful fact stays anchored to a source file, symbol, and commit.",
+      "Explicit constraints and confidence make the model inspectable instead of magical.",
     ],
-    mockLabel: "12 stale pages · 4 coverage gaps · 1 commit changed payment routing",
+    mockLabel: "Scheduled Tasks · 8 execution flows · 130 source-backed connections",
     accent: true,
   },
   {
-    icon: ClipboardCheck,
-    title: "Trust the match before you trust the update",
-    subtitle: "Every doc↔service link shows the evidence. You confirm or reject. Auto-linked is never auto-published.",
+    icon: GitPullRequest,
+    title: "Cross-repository Feature Trails",
+    subtitle: "Follow behavior across services and repositories, even where no call graph can connect the pieces for you.",
     bullets: [
-      "Match review queue with auto-linked, needs review, confirmed, and unmapped states.",
-      "Each match shows the signals: path mention, code reference, owner overlap, prior human confirmations.",
-      "Updates are proposed for review: an in-app diff for Confluence pages, a pull request for repo docs. You approve before anything is published.",
+      "Feature Trails connect independently deployed services into one understandable path.",
+      "Cross-repository links are verified on both sides of every boundary.",
+      "Unknown and private parts of a flow stay visible instead of being guessed away.",
     ],
-    mockLabel: "Confluence: “Payments flow” ↔ packages/api/src/routes/payments.ts · auto-linked · 4 signals",
+    mockLabel: "Follow a transaction from ingestion to storage across all your repositories, with every service handoff linked to source.",
     accent: false,
   },
   {
-    icon: FileEdit,
-    title: "Reviewable AI drafts, never auto-published",
-    subtitle: "When drift crosses the threshold, AntAtlas drafts the update. You see the diff, approve or reject. Nothing lands in Confluence without your sign-off.",
+    icon: Search,
+    title: "Task-specific AI Context",
+    subtitle: "Turn each engineering task into the smallest relevant slice of the system, backed by the source it came from.",
     bullets: [
-      "Drafter fires on confirmed-stale pages, not on noise.",
-      "Diff view shows current vs proposed Confluence content side-by-side.",
-      "Approve writes to Confluence under your account; reject closes the proposal with a reason.",
+      "Resolve the relevant feature, flow, conditions, dependencies, and tests.",
+      "Reduce repeated repository exploration without hiding critical context.",
+      "Keep existing coding agents in the loop. AntAtlas provides understanding, not another agent.",
     ],
-    mockLabel: "Page \"Payments flow\" · 1 draft pending · 3 commits since last review · approve / reject",
+    mockLabel: "Task → relevant subgraph → evidence-backed AI context",
     accent: false,
   },
 ];
@@ -46,9 +46,9 @@ const ProductPillars = () => (
         <p className="text-xs font-medium uppercase tracking-widest text-accent mb-3">
           Product
         </p>
-        <h2 className="heading-lg mb-4">One graph. Living docs. Trustworthy updates.</h2>
+        <h2 className="heading-lg mb-4">One live model. The right context for every task.</h2>
         <p className="body-md text-muted-foreground">
-          Three pieces of the same system.
+          AntAtlas maps how your system works, keeps every connection tied to source, and gives coding agents only what matters now.
         </p>
       </div>
 
@@ -96,11 +96,11 @@ const ProductPillars = () => (
 
       {/* Integrations note */}
       <div className="mt-20 text-center surface-card p-8 max-w-2xl mx-auto">
-        <p className="text-sm font-semibold mb-2">Integrations</p>
+        <p className="text-sm font-semibold mb-2">Built for the agents you already use</p>
         <p className="text-sm text-muted-foreground">
-          Live today: <strong className="text-foreground">GitHub</strong> (repos and PRs, read-only) and{" "}
-          <strong className="text-foreground">Confluence</strong> (approval-gated writes). More integrations
-          are scoped per pilot. Tell us about your stack when you apply.
+          AntAtlas is the live system context layer. Your coding agent still does the work, whether that is{" "}
+          <strong className="text-foreground">Claude Code</strong>, <strong className="text-foreground">Cursor</strong>,{" "}
+          <strong className="text-foreground">Codex</strong>, or another agent in your workflow.
         </p>
       </div>
     </div>
