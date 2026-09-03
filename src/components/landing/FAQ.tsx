@@ -27,6 +27,10 @@ const faqs = [
     a: "No. Claude Code, Cursor, Codex, or another coding agent still plans and implements the change. AntAtlas supplies the system understanding and task-specific context that agent would otherwise have to rediscover.",
   },
   {
+    q: "Can teams share the same knowledge graph?",
+    a: "Yes. AntAtlas provides an MCP server that gives compatible AI tools and coding agents access to the same source-backed knowledge graph. Teams share one view of how the system works, so context discovered by one team can help every other team instead of staying trapped in separate tools or conversations.",
+  },
+  {
     q: "Does AntAtlas store our source code or repository data?",
     a: "No. AntAtlas does not store your source code or repository data. Your system graphs are generated and stored on the client side, so your codebase stays under your control.",
   },
